@@ -10,7 +10,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A biped about to turn on an unfamiliar floor can test its footing or start walking. Both movements reveal information, but only the second immediately advances the task. We ask whether an action-conditioned world model can predict, before either movement, the change in on-time task success attributable to probing. We define separate contrasts for the net value of probing and the incremental value of its sensory history. In an exactly solvable two-stage problem, a more informative probe raises success by 7.25 percentage points for a strict goal and lowers it by 3.875 points for a more forgiving goal, with identical initial uncertainty. We derive the decision boundary and evaluate a Bayesian reference in paired MuJoCo rollouts of MicroDuck. For one forward-turn goal, direct motion succeeded in 128 of 128 held-out cases and the probe in 87. The predicted gain of probing was $-31.85$ percentage points versus $-32.03$ observed. Both support settings are simulated. Learned world-model and hardware evaluations remain prospective.
+A biped about to turn on an unfamiliar floor can test its footing or start walking. Both movements reveal information, but only the second immediately advances the task. We ask whether an action-conditioned world model can predict, before either movement, the change in on-time task success attributable to probing. We define separate contrasts for the net value of probing and the incremental value of its sensory history. In an exactly solvable two-stage problem, a more informative probe raises success by 7.25 percentage points for a strict goal and lowers it by 3.875 points for a more forgiving goal, with identical initial uncertainty. We derive the decision boundary and evaluate a Bayesian reference in paired MuJoCo rollouts of MicroDuck. For one forward-turn goal, direct motion succeeded in 128 of 128 held-out cases and the probe in 87. The predicted gain of probing was $-31.85$ percentage points versus $-32.03$ observed. In a second simulation, a proprioceptive recurrent state-space model predicts a reversal when the commanded walking interval changes. At the shorter duration, its selector succeeds in 37 of 64 cases and a Bayesian selector in 62. Physical evaluation remains prospective.
 \end{abstract}
 
 \section{Introduction}
@@ -125,17 +125,63 @@ reuse the same 64 starts and two supports. Changing tolerance yielded
 29 negative differences and three ties.}
 \end{figure}
 
+\section{Learned world model on fresh simulated starts}
+We implemented a small categorical recurrent state-space model inspired by
+DreamerV3~\cite{dreamer}. The gait policy remained frozen. The encoder used
+means and standard deviations of 31 proprioceptive channels over each phase.
+Its recurrent state predicted future sensor summaries and its supervised
+readout estimated terminal success for the fixed primary goal. At decision
+time it sampled possible observations after walking or pivoting, chose a
+continuation for each, and valued that choice using fresh terminal draws.
+The blind variant committed to one continuation before the observation.
+Both variants used the same weights. Simulator pose and support were
+excluded from model inputs.
+
+The design used 32 training, eight validation and 32 fresh test starts.
+Each start branched over first movement, continuation and walking duration.
+Both durations included the same 0.5 s first movement and 0.5 s final hold.
+We evaluated the original three continuations and an expanded menu of five.
+The two training support settings were tested alongside a held-out 40 ms
+interpolation setting. All forecasts were reconstructed offline from
+pre-fork inputs on exhaustive paired trajectories.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{2.2 s total} & \multicolumn{2}{c}{2.6 s total}\\
+Method & Forecast $\Delta$ (pp) & Success & Forecast $\Delta$ (pp) & Success\\\midrule
+Always direct & --- & 19/64 & --- & 64/64\\
+Empirical table & +38.2 & 37/64 & $-41.2$ & 64/64\\
+Bayesian & +51.4 & 62/64 & $-23.6$ & 64/64\\
+RSSM, blind & +39.9 & 37/64 & $-36.3$ & 64/64\\
+RSSM, feedback & +43.9 & 37/64 & $-30.5$ & 64/64\\\bottomrule
+\end{tabular}
+\caption{Five continuations, two familiar supports, 32 paired test starts.
+Forecasts value each method's own downstream policy. Counts give success
+when following the selector.}
+\end{table}
+
+The feedback RSSM's observed probe-minus-direct gains were $+21.9$ and
+$-37.5$ points for the short and long schedules. After a short-schedule probe
+it chose the same continuation on both supports. On the 65 ms support this
+succeeded in 5/32 trials, versus 30/32 for the Bayesian choice. On the
+40 ms support both selectors succeeded in 29/32 short and 32/32 long
+trials. The blind and feedback RSSMs achieved identical selected success.
+These results use one fitted checkpoint, ideal simulated sensors and a
+single supervised goal. Shortening the schedule changes when stopping begins;
+it is not a pure relaxation of the scoring deadline.
+
 \section{Prospective evaluation}
-\paragraph{Predictor.} A proposed probabilistic world model will condition on onboard observations and past commands. For each candidate first movement, it will sample possible observations, update its belief separately for each sample, choose a continuation using that belief, and score it on independent conditional rollouts. The estimated difference in success probabilities will be logged before random assignment. A Bayesian dynamics estimator, a direct predictor of both branch values and an otherwise matched planner with imagined feedback updates disabled will test which part of this procedure matters. Every deployable comparator will have access to observations from ordinary motion.
+\paragraph{Predictor.} A future goal-conditioned extension will condition on onboard observations and past commands. For each candidate first movement, it will sample possible observations, update its belief separately for each sample, choose a continuation using that belief, and score it on independent conditional rollouts. The estimated difference in success probabilities will be logged before random assignment. A Bayesian dynamics estimator, a direct predictor of both branch values and an otherwise matched planner with imagined feedback updates disabled will test which part of this procedure matters. Every deployable comparator will have access to observations from ordinary motion.
 
 \paragraph{Feasibility pilot.} MicroDuck will walk, turn and settle at a target on visually matched rigid and compliant supports. An external camera will score motion independently. The proposed pilot comprises five randomized blocks of two supports, two first movements and three fixed continuations, across at least three days. These 60 fixed-continuation trials will characterize reset noise, timing and signal utility. The pilot has fixed continuations; it cannot measure the success of the final adaptive policy. A useful stopping result would be that ordinary motion reveals the relevant dynamics as reliably as probing before a different continuation can matter.
 
 \paragraph{Confirmatory design.} Use development episodes to freeze policies, deadlines, tolerances, forecast bands and meaningful effect sizes. Lock held-out sessions and specimens before slicing trajectories. Record both forecasts on every run, then randomize the first branch within blocks. Estimate the observed gain within each prespecified forecast band using assignment-probability weighting when needed. Report uncertainty at the block and session level and separate branch probability scores. Compare the deployed selector prospectively with the strongest baseline chosen on validation. Set the hardware sample size from pilot variability; repeated scoring of an episode across goals does not increase the number of independent trials.
 
 \section{Scope and outstanding evidence}
-The exact example shows that a change in goal tolerance alone can reverse the preferred first movement. Its independent timing penalty and symmetric binary signal make the boundary tractable. Real motions can change pose, timing and signal quality jointly. The next empirical result must establish that meaningful changes in continuation occur above the noise of physical resets. The simulated task supplies evidence for the direct-action regime. The clean sensors, limited action menu, two easily distinguished supports and a common pre-contact warm-up restrict this finding. Calibration under noisy observations, other dynamics and independent physical repeats remain open.
+The exact example shows that a change in goal tolerance alone can reverse the preferred first movement. Its independent timing penalty and symmetric binary signal make the boundary tractable. Real motions can change pose, timing and signal quality jointly. The next empirical result must establish that meaningful changes in continuation occur above the noise of physical resets. The first simulation favors direct action; the second exposes a schedule-dependent reversal already captured by an empirical table. The clean sensors, limited action menu, two easily distinguished supports and a common pre-contact warm-up restrict this finding. Calibration under noisy observations, other dynamics and independent physical repeats remain open.
 
 \begin{thebibliography}{9}
+\bibitem{dreamer} D. Hafner et al. \href{https://doi.org/10.1038/s41586-025-08744-2}{Mastering diverse control tasks through world models}. Nature, 2025.
 \bibitem{dual} E. D. Klenske and P. Hennig. \href{https://jmlr.org/papers/v17/15-162.html}{Dual Control for Approximate Bayesian Reinforcement Learning}. JMLR, 2016.
 \bibitem{liang} J. Liang, S. Saxena and O. Kroemer. \href{https://roboticsproceedings.org/rss16/p085.html}{Learning Active Task-Oriented Exploration Policies for Bridging the Sim-to-Real Gap}. RSS, 2020.
 \bibitem{aoyama} M. Y. Aoyama, J. Moura, J. Del Aguila Ferrandis and S. Vijayakumar. \href{https://proceedings.mlr.press/v305/aoyama25a.html}{Poke and Strike: Learning Task-Informed Exploration Policies}. CoRL, 2025.

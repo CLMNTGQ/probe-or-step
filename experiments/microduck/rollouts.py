@@ -88,6 +88,8 @@ class Bench:
                 self.motor.update()
                 mj.mj_step(self.m, self.d)
             # Read MuJoCo's last evaluated kinematics (up to one 5 ms substep old).
+            if getattr(self, "record_tick", None) is not None:
+                self.record_tick(cmd)
             rotation = self.d.xmat[self.root].reshape(3, 3)
             pose.append([*self.d.xpos[self.root, :2], np.arctan2(rotation[1, 0], rotation[0, 0]),
                          rotation[2, 2]])

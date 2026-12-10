@@ -1,0 +1,8 @@
+{
+  "train": [2000, 2032], "development": [3000, 3008], "test": [4000, 4032],
+  "train_support_ms": [20, 65], "test_support_ms": [20, 65, 40],
+  "continuations": [[0.18,0,0.35],[0.23,0,0.65],[0.28,0,1.0],[0.31,0,0.30],[0.16,0,1.15]],
+  "motion_ticks": [60,80], "hold_ticks": 25, "first_ticks": 25,
+  "goal": [0.15,0.04,25], "tolerance": [0.04,10], "primary_motion_ticks":80,
+  "fit_seed": 71, "epochs": 75, "imagination_draws": 24
+}
