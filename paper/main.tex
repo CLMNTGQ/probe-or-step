@@ -236,15 +236,43 @@ controller chose D (0.31 m/s, 0.30 rad/s). Each support uses the same
 32 held-out start IDs.}\label{fig:continuation}
 \end{figure}
 
+\section{Predicted and observed future representations}
+We ran a further 1,920 paired trajectories from 32 new starts, using the
+same five commands, two schedules and three support settings. For the
+short-schedule C/D comparison we evaluated a frozen RSSM on both its
+predicted terminal state and its terminal state updated with actual sensor
+measurements. The latter is an offline diagnostic. On the 65 ms support
+the native head selected a successful action in 13/32 cases with predicted
+states and 23/32 with observed states. A ridge readout fitted on observed
+training latents succeeded in 30/32 with either source. It reads mean
+categorical probabilities and recurrent features, while the native head
+scores sampled states. The predicted state retains information useful for
+this decision; these comparisons do not uniquely attribute error to one
+component.
+
+We also trained an action-conditioned encoder and transition on ordered
+20-tick proprioceptive windows from 24 starts, predicting either a
+moving-average target embedding or the future sensor window. Both used the
+same backbone and regularization. A frozen encoder supplied the input to
+a logistic success reader fitted on eight separate labeled starts. On the two
+familiar supports the latent selector achieved 16/64 successes short and
+0/64 long; the observation predictor achieved 0/64 and 1/64. Averaging over
+empirical fork-prediction residuals raised short-schedule latent success to
+34/64, with long-schedule success still 0/64. The Bayesian reference achieved
+62/64 and 64/64 on those same starts using 32 labeled training starts.
+Thus the label budgets differ. On the long schedule the latent controller's
+continuation choices failed after either first movement. A lower
+representation error for correctly matched commands establishes action
+sensitivity but gives no guarantee of successful planning.
+
 \section{Discussion and physical evaluation}
-The failure on the soft support admits two explanations with different
-implications. The RSSM may discard support information when it compresses
-the sensor trace into a latent state, or its success head may misrank
-continuations C and D despite encoding that information. The observed choices
-alone cannot distinguish them. A diagnostic would freeze the encoder, fit a
-support classifier to training latents, and compare the success rankings for
-C and D against held-out paired outcomes. Decodability and ranking should
-then be checked on fresh starts after any model revision.
+The C/D diagnostic and five-command decision expose distinct failure modes.
+A reader trained specifically to discriminate two continuations can extract
+useful information from a predicted state even when a general terminal
+success reader ranks the larger action menu poorly. A label-budget-matched
+comparison of predicted-state and observed-state readouts across the entire
+menu would separate readout distribution shift from insufficient task
+supervision.
 
 \paragraph{Feasibility pilot.} MicroDuck will walk, turn and settle at a target on visually matched rigid and compliant supports. An external camera will score motion independently. The proposed pilot comprises five randomized blocks of two supports, two first movements and three fixed continuations, across at least three days. These 60 fixed-continuation trials will characterize reset noise, timing and signal utility. The pilot has fixed continuations; it cannot measure the success of the final adaptive policy. A useful stopping result would be that ordinary motion reveals the relevant dynamics as reliably as probing before a different continuation can matter.
 
