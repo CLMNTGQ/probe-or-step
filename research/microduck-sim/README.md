@@ -25,6 +25,18 @@ Across two target poses and 16 tolerance pairs each, 29 comparisons favored dire
 - **Primitives.** First interval 0.5 s: forward 0.20 m/s or stationary left-turn command 1.0 rad/s. Then 1.6 s with one of three forward/yaw pairs (0.18, 0.35), (0.23, 0.65), (0.28, 1.0), followed by 0.5 s of zero command. Targets are relative to the pose at the initial fork. Success requires all ten final 50 Hz pose samples inside the positional and angular tolerances, with trunk up-axis projection at least 0.5 throughout the sampled task. No velocity threshold is imposed. Poses are simulator ground truth for scoring and read from last evaluated kinematics (up to 5 ms behind the integrated state). The second target is (18 cm, 8 cm, 43°). The menu and targets were selected following one separate smoke-test seed (999); the held-out comparison is exploratory.
 - **Independent units.** 64 training starts (0–63) and 64 held-out starts (1000–1063). Each start branches over both support settings, two first movements and three continuations. This yields 1,536 rollouts, 768 in each partition. Each branch's 128 held-out selected outcomes are clustered into 64 independent seed pairs. Bootstrap both supports and first movements together by seed, 5,000 replicates; intervals are pointwise. Tiny perturbations, ideal sensors and known support classes limit transfer. No runs were dropped.
 
+### Paired protocol and MuJoCo replay
+
+![Paired design from a shared reset to terminal scoring](protocol.svg)
+
+The six fixed-camera MuJoCo frames show the first held-out seed (1000) on the firm support (20 ms). Both branches use the same second command (0.23 m/s forward and 0.65 rad/s yaw). This choice isolates the first command in an illustrative pair.
+
+![Two rows of MicroDuck renders at 0.5, 2.1 and 2.6 seconds](mujoco-replay.jpg)
+
+![Trunk paths on the ground plane, relative to the starting pose](replay-paths.svg)
+
+Dots mark the end of the first motion. Squares mark the deadline. The shaded disk is the primary goal’s 4 cm position tolerance. Heading, dwell and uprightness are scored separately. The replay script checks the ten terminal pose samples of both branches against the saved data. Rendered with unmodified [Pollen Robotics MicroDuck meshes](https://github.com/pollen-robotics/microduck_rl). Rendered panels shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
 ## Bayesian estimator
 
 For each first movement fit a Gaussian likelihood of the four log-RMS sensor features (three trunk gyro axes and norm of policy-joint velocities) conditional on the support. Use an equal prior over the two supports, shrink each covariance 20% toward its diagonal and add a small numerical ridge. Estimate each primitive's on-time success with a Beta(1,1) prior in its training cell. Given early sensor history, select the primitive maximizing posterior-weighted success. The simulator support label is used for training and evaluation. At deployment neither the support label nor future trajectory is supplied to the selector.
@@ -59,3 +71,9 @@ python experiments/microduck/bayes.py /tmp/probe-rollouts.jsonl.gz /tmp/probe-sc
 ```
 
 The archive contains seed, support, branch, continuation, early features, sampled fall flag and final dwell poses. The compact record supports independent success scoring and other terminal tolerances. Full video and full sensor histories are not part of this archive. Branch restoration was checked by interleaving a different motion before replay at both contact settings. Re-running seed 1001 in a fresh process reproduced all twelve saved records byte for byte.
+
+With the dynamics dependencies and paths above, regenerate the protocol, fixed-camera frames and trajectory diagram using an EGL-capable MuJoCo installation:
+
+```sh
+MUJOCO_GL=egl python experiments/microduck/illustrate.py --rl /tmp/probe-microduck-rl --walk /tmp/probe-walk.onnx --output research/microduck-sim
+```

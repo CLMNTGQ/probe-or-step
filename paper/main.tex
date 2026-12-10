@@ -64,6 +64,36 @@ from each resulting state, each with 1.6 s of forward turning and 0.5 s of
 zero command. Success required the final ten pose samples to satisfy both
 tolerances and an upright trunk throughout the sampled motion.
 
+Figure~\ref{fig:protocol} shows the paired design. Figure~\ref{fig:replay}
+compares the two motions for the first held-out seed on the firm support.
+Holding the continuation fixed makes the effect of the first command visible.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{../research/microduck-sim/protocol.pdf}
+\caption{Paired rollout design. Both first movements start from the same
+saved state. Each resulting state is restored before each of three possible
+continuations. The Bayesian policy selects one continuation per branch.}
+\label{fig:protocol}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{../research/microduck-sim/mujoco-replay.jpg}
+
+\medskip
+\includegraphics[width=.73\linewidth]{../research/microduck-sim/replay-paths.pdf}
+\caption{MuJoCo replay of seed 1000 on the firm simulated support (20 ms).
+Top: six fixed-camera frames. Each branch uses the same continuation
+(0.23 m/s forward, 0.65 rad/s yaw). Bottom: trunk paths in the starting frame.
+Dots mark the end of the first motion and squares mark the deadline.
+The disk is the primary goal's positional tolerance; success also requires
+heading, dwell and uprightness. Terminal poses match the archived rollouts.
+Rendered model: \href{https://github.com/pollen-robotics/microduck_rl}{Pollen Robotics},
+\href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{CC BY-NC-SA 4.0}.}
+\label{fig:replay}
+\end{figure}
+
 We fit a Gaussian likelihood for each support and first movement to four
 log-RMS features of simulated trunk angular velocity and joint speed.
 Given an equal prior, the Bayesian controller picked the continuation with
