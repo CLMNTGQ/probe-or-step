@@ -1,0 +1,70 @@
+% Build from paper/ with tectonic main.tex or latexmk -pdf main.tex
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,pgfplots,hyperref}
+\pgfplotsset{compat=1.17}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal}
+\title{When Is an Exploratory Step Worth Taking?\\Measuring the Decision Value of Interaction on a Biped}
+\author{Working manuscript}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A biped about to turn on an unfamiliar floor can test its footing or start walking. Both movements reveal information, but only the second immediately advances the task. We ask whether an action-conditioned world model can predict, before either movement, the change in on-time task success attributable to probing. We define separate contrasts for the net value of probing and the incremental value of its sensory history. In an exactly solvable two-stage problem, a more informative probe raises success by 7.25 percentage points for a strict goal and lowers it by 3.875 points for a more forgiving goal, with identical initial uncertainty. We derive the boundary between the two decisions and specify a randomized MicroDuck study to test predicted gains. The quantitative results in this draft are analytic; learned-model and physical evaluations are prospective.
+\end{abstract}
+
+\section{Introduction}
+Suppose a robot needs to turn and stop inside a marked region. A short pivot could reveal how its feet respond to the floor. The same pivot spends time and changes the robot's pose. Even a perfectly informative sensor can therefore make probing a poor first decision. Conversely, observing ordinary walking might resolve the uncertainty before the robot needs to turn. A fair assessment must let the direct controller adapt as it walks.
+
+Dual control accounts for this dependence of future decisions on observations \cite{dual}. Task-oriented exploration can identify the dynamics that matter for pouring and dragging \cite{liang}. Poke and Strike uses a privileged policy's sensitivity to estimation errors and an uncertainty-based stopping rule \cite{aoyama}. SPI-Active optimizes the informativeness of commands for legged system identification \cite{spi}. Our empirical question concerns the signed gain forecast for a particular goal. Would a controller that predicts ten additional successes per hundred attempts by probing actually realize that gain on independently randomized runs? Changing the goal tolerance while holding the physical setup fixed tests whether the forecast captures decision value.
+
+\section{The pre-action prediction}
+Let $x=(h,g)$ contain the history available before the first movement and a goal specifying terminal pose, tolerances, dwell time and deadline. Let $Y=1$ indicate that the robot reaches the goal and completes its dwell on time. Fix the downstream policies, sensing interfaces and compute budget. Define $V_b(x)=\mathrm{E}[Y_b\mid x]$ for assignment to branch $b$. We consider a direct adaptive movement ($D$), a probe with its full sensory history ($P$), and the identical probe with reduced feedback ($R$). Our two estimands are
+\[
+  \Delta(x)=V_P(x)-V_D(x),\qquad I(x)=V_P(x)-V_R(x).
+\]
+The rich and reduced continuations receive the same pose estimate and clock. Only the rich continuation can use the transient probe trace at its first decision. Subsequent ordinary feedback is available to all three branches. Thus $I$ measures the contribution of the extra trace given pose and time. The pose can itself carry information. On hardware these contrasts pertain to specified policies and distributions of starts; a single episode supplies one outcome.
+
+A selector probes when its pre-action estimate $\widehat\Delta$ is positive. Its regret against the better of these two fixed branches is $|\Delta|$ on a wrong choice and zero on a correct one. A sign error entails $|\widehat\Delta-\Delta|\geq|\Delta|$. This elementary bound motivates measuring both forecast accuracy and realized policy value. A predictor that always reports the population mean may be calibrated in aggregate yet miss every useful change of decision.
+
+\section{Exact reference result}
+Two equally likely hidden regimes require different continuation commands. Movement $b$ returns a binary signal of accuracy $q_b\geq 1/2$ and independently leaves enough execution time with probability $s_b$. Given enough time, the matching command succeeds with probability one and the other with probability $t\in[0,1]$. A larger $t$ represents a more tolerant goal. The optimal continuation follows its signal by symmetry. Summing over matching and mismatching signals gives
+\[
+ V_b=s_b[q_b+(1-q_b)t].
+\]
+Set $s_D=1$, $s_P=s<1$ and $A=sq_P-q_D$. Then $\Delta(t)=(1-t)A-t(1-s)$. If $A>0$, probing is strictly better exactly when $t<A/(A+1-s)$. If $A\leq0$, it never strictly improves success. The result requires no learned dynamics and makes the informativeness of direct motion explicit.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.90\linewidth,height=5.6cm,xmin=0,xmax=1,ymin=-18,ymax=20,
+xlabel={Success probability of a mismatched continuation ($t$)},
+ylabel={Net gain (percentage points)},legend style={font=\small,draw=none},legend pos=north east,grid=major]
+\addplot[gray,forget plot] coordinates {(0,0)(1,0)};
+\addplot[teal,thick,domain=0:1]{17.25*(1-x)-15*x};\addlegendentry{$q_D=0.55$}
+\addplot[orange!80!black,thick,dashed,domain=0:1]{7.25*(1-x)-15*x};\addlegendentry{$q_D=0.65$}
+\addplot[violet,thick,dotted,domain=0:1]{-2.75*(1-x)-15*x};\addlegendentry{$q_D=0.75$}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact gain of probing over adaptive direct motion, with $q_P=s=0.85$. The zero crossing moves as ordinary motion becomes more informative. All three curves share a time penalty of 15 points when either continuation satisfies the goal.}
+\end{figure}
+
+For $q_D=0.65$, the crossing is $29/89\simeq0.326$. At $t=0$, net gain is 7.25 points, whereas using the probe signal instead of choosing blindly after that same probe gains 29.75 points. At $t=0.5$, direct success is 82.5\% and probe success is 78.625\%. These parameters illustrate the distinction between the two contrasts. No mapping from $t$ to a physical pose tolerance has yet been fitted.
+
+\section{Prospective evaluation}
+\paragraph{Predictor.} A proposed probabilistic world model will condition on onboard observations and past commands. For each candidate first movement, it will sample possible observations, update its belief separately for each sample, choose a continuation using that belief, and score it on independent conditional rollouts. The estimated difference in success probabilities will be logged before random assignment. A Bayesian dynamics estimator, a direct predictor of both branch values and an otherwise matched planner with imagined feedback updates disabled will test which part of this procedure matters. Every deployable comparator will have access to observations from ordinary motion.
+
+\paragraph{Feasibility pilot.} MicroDuck will walk, turn and settle at a target on visually matched rigid and compliant supports. An external camera will score motion independently. The proposed pilot comprises five randomized blocks of two supports, two first movements and three fixed continuations, across at least three days. These 60 fixed-continuation trials will characterize reset noise, timing and signal utility. The pilot has fixed continuations; it cannot measure the success of the final adaptive policy. A useful stopping result would be that ordinary motion reveals the relevant dynamics as reliably as probing before a different continuation can matter.
+
+\paragraph{Confirmatory design.} Use development episodes to freeze policies, deadlines, tolerances, forecast bands and meaningful effect sizes. Lock held-out sessions and specimens before slicing trajectories. Record both forecasts on every run, then randomize the first branch within blocks. Estimate the observed gain within each prespecified forecast band using assignment-probability weighting when needed. Report uncertainty at the block and session level and separate branch probability scores. Compare the deployed selector prospectively with the strongest baseline chosen on validation. Set the hardware sample size from pilot variability; repeated scoring of an episode across goals does not increase the number of independent trials.
+
+\section{Scope and outstanding evidence}
+The exact example shows that a change in goal tolerance alone can reverse the preferred first movement. Its independent timing penalty and symmetric binary signal make the boundary tractable. Real motions can change pose, timing and signal quality jointly. The next empirical result must establish that meaningful changes in continuation occur above the noise of physical resets. Held-out calibration on the simulated MicroDuck, transfer of the evaluation to a planar pushing task and independent physical repeats will determine how far the argument extends.
+
+\begin{thebibliography}{9}
+\bibitem{dual} E. D. Klenske and P. Hennig. \href{https://jmlr.org/papers/v17/15-162.html}{Dual Control for Approximate Bayesian Reinforcement Learning}. JMLR, 2016.
+\bibitem{liang} J. Liang, S. Saxena and O. Kroemer. \href{https://roboticsproceedings.org/rss16/p085.html}{Learning Active Task-Oriented Exploration Policies for Bridging the Sim-to-Real Gap}. RSS, 2020.
+\bibitem{aoyama} M. Y. Aoyama, J. Moura, J. Del Aguila Ferrandis and S. Vijayakumar. \href{https://proceedings.mlr.press/v305/aoyama25a.html}{Poke and Strike: Learning Task-Informed Exploration Policies}. CoRL, 2025.
+\bibitem{spi} N. Sobanbabu, G. He, T. He, Y. Yang and G. Shi. \href{https://proceedings.mlr.press/v305/sobanbabu25a.html}{Sampling-based System Identification with Active Exploration for Legged Sim2Real Learning}. CoRL, 2025.
+\end{thebibliography}
+\end{document}
