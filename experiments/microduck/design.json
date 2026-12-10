@@ -1,0 +1,9 @@
+{
+  "train_seeds": [0, 64],
+  "test_seeds": [1000, 1064],
+  "goals": {"turn25": [0.15, 0.04, 25], "turn43": [0.18, 0.08, 43]},
+  "position_cm": [2, 4, 8, 12],
+  "heading_deg": [5, 10, 20, 30],
+  "primary": ["turn25", 4, 10],
+  "prior_firm": 0.5
+}

@@ -1,7 +1,7 @@
 % Build from paper/ with tectonic main.tex or latexmk -pdf main.tex
 \documentclass[11pt]{article}
 \usepackage[margin=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,pgfplots,hyperref}
+\usepackage{amsmath,amssymb,booktabs,graphicx,pgfplots,hyperref}
 \pgfplotsset{compat=1.17}
 \hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal}
 \title{When Is an Exploratory Step Worth Taking?\\Measuring the Decision Value of Interaction on a Biped}
@@ -10,7 +10,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A biped about to turn on an unfamiliar floor can test its footing or start walking. Both movements reveal information, but only the second immediately advances the task. We ask whether an action-conditioned world model can predict, before either movement, the change in on-time task success attributable to probing. We define separate contrasts for the net value of probing and the incremental value of its sensory history. In an exactly solvable two-stage problem, a more informative probe raises success by 7.25 percentage points for a strict goal and lowers it by 3.875 points for a more forgiving goal, with identical initial uncertainty. We derive the boundary between the two decisions and specify a randomized MicroDuck study to test predicted gains. The quantitative results in this draft are analytic; learned-model and physical evaluations are prospective.
+A biped about to turn on an unfamiliar floor can test its footing or start walking. Both movements reveal information, but only the second immediately advances the task. We ask whether an action-conditioned world model can predict, before either movement, the change in on-time task success attributable to probing. We define separate contrasts for the net value of probing and the incremental value of its sensory history. In an exactly solvable two-stage problem, a more informative probe raises success by 7.25 percentage points for a strict goal and lowers it by 3.875 points for a more forgiving goal, with identical initial uncertainty. We derive the decision boundary and evaluate a Bayesian reference in paired MuJoCo rollouts of MicroDuck. For one forward-turn goal, direct motion succeeded in 128 of 128 held-out cases and the probe in 87. The predicted gain of probing was $-31.85$ percentage points versus $-32.03$ observed. Both support settings are simulated. Learned world-model and hardware evaluations remain prospective.
 \end{abstract}
 
 \section{Introduction}
@@ -51,6 +51,50 @@ ylabel={Net gain (percentage points)},legend style={font=\small,draw=none},legen
 
 For $q_D=0.65$, the crossing is $29/89\simeq0.326$. At $t=0$, net gain is 7.25 points, whereas using the probe signal instead of choosing blindly after that same probe gains 29.75 points. At $t=0.5$, direct success is 82.5\% and probe success is 78.625\%. These parameters illustrate the distinction between the two contrasts. No mapping from $t$ to a physical pose tolerance has yet been fitted.
 
+\section{MicroDuck simulation and Bayesian reference}
+We ran Pollen Robotics' ground-contact MicroDuck model with its published
+\texttt{velstand} walking policy, BAM M6 actuator dynamics and a seeded
+15--30 ms command delay. The gait controller ran at 50 Hz. Each start was
+settled on a common nominal surface. We restored the same physics,
+actuator and gait memory before branching. Two simulated supports had floor
+contact time constants of 20 and 65 ms. These are solver parameters chosen
+for this experiment. Each first movement lasted 0.5 s: a forward command of
+0.20 m/s or a pivot command of 1.0 rad/s. We paired all three continuations
+from each resulting state, each with 1.6 s of forward turning and 0.5 s of
+zero command. Success required the final ten pose samples to satisfy both
+tolerances and an upright trunk throughout the sampled motion.
+
+We fit a Gaussian likelihood for each support and first movement to four
+log-RMS features of simulated trunk angular velocity and joint speed.
+Given an equal prior, the Bayesian controller picked the continuation with
+maximum posterior-weighted success, using Beta-smoothed success estimates
+from training rollouts. Before the first movement it integrated this value
+over draws from the fitted sensor distribution. Only the scorer used the true
+held-out pose trajectory. The support label was available during training.
+The 64 fitting seeds and 64 held-out seeds each generated twelve rollouts.
+The target geometry and command menu followed a separate smoke run.
+
+For a target 15 cm forward, 4 cm left and $25^\circ$ from the initial
+heading, with tolerances of 4 cm and $10^\circ$, the forecast for probing
+minus direct motion was $-31.85$ percentage points. Observed paired success
+was $87/128$ versus $128/128$, a difference of $-32.03$ points (pointwise
+95\% paired seed-bootstrap interval $[-39.84,-24.22]$). The probe's best
+fixed continuation succeeded in $68/128$ cases. Feedback therefore helped
+after that pivot, even though taking the pivot cost success overall.
+Direct movement alone classified the two supports correctly in $127/128$
+cases. A fixed direct continuation also succeeded in all 128 primary cases.
+The feedback comparison uses a fixed-action reference; it does not yet
+estimate the matched-pose contrast $I$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{../research/microduck-sim/paired-gains.pdf}
+\caption{Paired held-out gain of the Bayesian probe over direct motion in
+MuJoCo. Targets in the start frame were (15, 4) and (18, 8) cm. All cells
+reuse the same 64 starts and two supports. Changing tolerance yielded
+29 negative differences and three ties.}
+\end{figure}
+
 \section{Prospective evaluation}
 \paragraph{Predictor.} A proposed probabilistic world model will condition on onboard observations and past commands. For each candidate first movement, it will sample possible observations, update its belief separately for each sample, choose a continuation using that belief, and score it on independent conditional rollouts. The estimated difference in success probabilities will be logged before random assignment. A Bayesian dynamics estimator, a direct predictor of both branch values and an otherwise matched planner with imagined feedback updates disabled will test which part of this procedure matters. Every deployable comparator will have access to observations from ordinary motion.
 
@@ -59,7 +103,7 @@ For $q_D=0.65$, the crossing is $29/89\simeq0.326$. At $t=0$, net gain is 7.25 p
 \paragraph{Confirmatory design.} Use development episodes to freeze policies, deadlines, tolerances, forecast bands and meaningful effect sizes. Lock held-out sessions and specimens before slicing trajectories. Record both forecasts on every run, then randomize the first branch within blocks. Estimate the observed gain within each prespecified forecast band using assignment-probability weighting when needed. Report uncertainty at the block and session level and separate branch probability scores. Compare the deployed selector prospectively with the strongest baseline chosen on validation. Set the hardware sample size from pilot variability; repeated scoring of an episode across goals does not increase the number of independent trials.
 
 \section{Scope and outstanding evidence}
-The exact example shows that a change in goal tolerance alone can reverse the preferred first movement. Its independent timing penalty and symmetric binary signal make the boundary tractable. Real motions can change pose, timing and signal quality jointly. The next empirical result must establish that meaningful changes in continuation occur above the noise of physical resets. Held-out calibration on the simulated MicroDuck, transfer of the evaluation to a planar pushing task and independent physical repeats will determine how far the argument extends.
+The exact example shows that a change in goal tolerance alone can reverse the preferred first movement. Its independent timing penalty and symmetric binary signal make the boundary tractable. Real motions can change pose, timing and signal quality jointly. The next empirical result must establish that meaningful changes in continuation occur above the noise of physical resets. The simulated task supplies evidence for the direct-action regime. The clean sensors, limited action menu, two easily distinguished supports and a common pre-contact warm-up restrict this finding. Calibration under noisy observations, other dynamics and independent physical repeats remain open.
 
 \begin{thebibliography}{9}
 \bibitem{dual} E. D. Klenske and P. Hennig. \href{https://jmlr.org/papers/v17/15-162.html}{Dual Control for Approximate Bayesian Reinforcement Learning}. JMLR, 2016.

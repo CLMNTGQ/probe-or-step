@@ -1,0 +1,10 @@
+{
+  "direct": {
+    "id_accuracy": 0.9921875,
+    "fallen_rollouts": 0
+  },
+  "probe": {
+    "id_accuracy": 1.0,
+    "fallen_rollouts": 0
+  }
+}
