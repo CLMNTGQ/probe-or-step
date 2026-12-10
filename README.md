@@ -6,6 +6,8 @@ Research and implementation plan · 10 December 2026 · Proposed experiments
 
 A MicroDuck must walk towards a target, turn and stop within a specified position and heading tolerance before a deadline. The support under its feet is uncertain. Before moving, a world model predicts the benefit of a short diagnostic motion over starting immediately. The same floor and target can justify different decisions when the required precision changes. This project will test whether that predicted benefit agrees with physical experiments and improves the robot's decisions.
 
+**First research result.** [Academic note and exact decision boundary](research/academic-note.md) · [Physical pilot protocol](research/pilot-protocol.md)
+
 ## 1. Publication claim and scope
 
 The intended contribution is a way to **predict and externally evaluate the goal-dependent value of a physical interaction before taking it**. Four elements belong in the paper together:
