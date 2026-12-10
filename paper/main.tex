@@ -4,19 +4,42 @@
 \usepackage{amsmath,amssymb,booktabs,graphicx,pgfplots,hyperref}
 \pgfplotsset{compat=1.17}
 \hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal}
-\title{When Is an Exploratory Step Worth Taking?\\Measuring the Decision Value of Interaction on a Biped}
+\title{When Is an Exploratory Step Worth Taking?\\Forecasting the Value of Probing in Simulated Biped Locomotion}
 \author{Working manuscript}
 \date{10 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-A biped about to turn on an unfamiliar floor can test its footing or start walking. Both movements reveal information, but only the second immediately advances the task. We ask whether an action-conditioned world model can predict, before either movement, the change in on-time task success attributable to probing. We define separate contrasts for the net value of probing and the incremental value of its sensory history. In an exactly solvable two-stage problem, a more informative probe raises success by 7.25 percentage points for a strict goal and lowers it by 3.875 points for a more forgiving goal, with identical initial uncertainty. We derive the decision boundary and evaluate a Bayesian reference in paired MuJoCo rollouts of MicroDuck. For one forward-turn goal, direct motion succeeded in 128 of 128 held-out cases and the probe in 87. The predicted gain of probing was $-31.85$ percentage points versus $-32.03$ observed. In a second simulation, a proprioceptive recurrent state-space model predicts a reversal when the commanded walking interval changes. At the shorter duration, its selector succeeds in 37 of 64 cases and a Bayesian selector in 62. Physical evaluation remains prospective.
+A biped can learn about its footing by pivoting or by walking toward its goal.
+Which first movement gives it a better chance of arriving on time?
+We evaluate forecasts of this difference by restoring a simulated MicroDuck
+to the same starting state and executing both branches. In a first experiment,
+direct motion reached a forward-turn target in 128 of 128 held-out cases;
+an exploratory pivot followed by a Bayesian continuation succeeded in 87.
+In a second experiment we shortened the commanded walking phase by 0.4 s.
+A proprioceptive recurrent state-space model (RSSM), a Bayesian controller
+and a frequency table all predicted the resulting reversal in the preferred
+first movement. With five continuations, the Bayesian controller succeeded
+in 62 of 64 short-schedule cases and the RSSM in 37. All 25 additional
+successes arose on one simulated support, where the controllers chose
+different continuations after the same pivot. The RSSM also made the same
+number of successful decisions when required to commit to its continuation
+before receiving feedback. These paired tests separate three capabilities:
+ranking first movements, forecasting their success difference, and using
+the resulting observation to select the next action.
 \end{abstract}
 
 \section{Introduction}
 Suppose a robot needs to turn and stop inside a marked region. A short pivot could reveal how its feet respond to the floor. The same pivot spends time and changes the robot's pose. Even a perfectly informative sensor can therefore make probing a poor first decision. Conversely, observing ordinary walking might resolve the uncertainty before the robot needs to turn. A fair assessment must let the direct controller adapt as it walks.
 
 Dual control accounts for this dependence of future decisions on observations \cite{dual}. Task-oriented exploration can identify the dynamics that matter for pouring and dragging \cite{liang}. Poke and Strike uses a privileged policy's sensitivity to estimation errors and an uncertainty-based stopping rule \cite{aoyama}. SPI-Active optimizes the informativeness of commands for legged system identification \cite{spi}. Our empirical question concerns the signed gain forecast for a particular goal. Would a controller that predicts ten additional successes per hundred attempts by probing actually realize that gain on independently randomized runs? Changing the goal tolerance while holding the physical setup fixed tests whether the forecast captures decision value.
+
+We examine these capabilities in two experiments. The first varies goal
+tolerances while retaining one movement schedule. The second keeps the
+primary target fixed and varies the walking schedule and continuation menu.
+An exact two-stage example distinguishes the cost of choosing the probe from
+the benefit of observing its outcome. We use repeated simulator states to
+measure policy-specific branch effects. Physical trials are planned.
 
 \section{The pre-action prediction}
 Let $x=(h,g)$ contain the history available before the first movement and a goal specifying terminal pose, tolerances, dwell time and deadline. Let $Y=1$ indicate that the robot reaches the goal and completes its dwell on time. Fix the downstream policies, sensing interfaces and compute budget. Define $V_b(x)=\mathrm{E}[Y_b\mid x]$ for assignment to branch $b$. We consider a direct adaptive movement ($D$), a probe with its full sensory history ($P$), and the identical probe with reduced feedback ($R$). Our two estimands are
@@ -114,7 +137,11 @@ after that pivot, even though taking the pivot cost success overall.
 Direct movement alone classified the two supports correctly in $127/128$
 cases. A fixed direct continuation also succeeded in all 128 primary cases.
 The feedback comparison uses a fixed-action reference; it does not yet
-estimate the matched-pose contrast $I$.
+estimate the matched-pose contrast $I$. As a retrospective ceiling, at least one of the three
+post-pivot continuations succeeded in 36 of 64 firm-support starts and 60 of
+64 soft-support starts. Even a selector given all outcomes could therefore
+recover only nine of the 41 successes lost to the direct branch. This bound
+applies to the tested action menu and schedule.
 
 \begin{figure}[ht]
 \centering
@@ -135,7 +162,12 @@ time it sampled possible observations after walking or pivoting, chose a
 continuation for each, and valued that choice using fresh terminal draws.
 The blind variant committed to one continuation before the observation.
 Both variants used the same weights. Simulator pose and support were
-excluded from model inputs.
+excluded from model inputs. The recurrent state had 32 deterministic units
+and four categorical groups with four classes each. We trained the observation
+decoder and success head jointly, selected the checkpoint by validation
+loss, and used 24 imagined early observations and 24 terminal draws per
+candidate. The blind ablation removed observation-dependent choice in both
+planning and execution. It does not isolate a planning-only effect.
 
 The design used 32 training, eight validation and 32 fresh test starts.
 Each start branched over first movement, continuation and walking duration.
@@ -143,7 +175,11 @@ Both durations included the same 0.5 s first movement and 0.5 s final hold.
 We evaluated the original three continuations and an expanded menu of five.
 The two training support settings were tested alongside a held-out 40 ms
 interpolation setting. All forecasts were reconstructed offline from
-pre-fork inputs on exhaustive paired trajectories.
+pre-fork inputs on exhaustive paired trajectories. We used 1,280 training,
+320 validation and 1,920 test trajectories. Within each split, many
+trajectories share their initial state. For uncertainty estimates we resampled
+entire test starts, retaining all paired supports and branches. The estimates
+condition on one fitted checkpoint.
 
 \begin{table}[htbp]\centering
 \begin{tabular}{lrrrr}\toprule
@@ -160,25 +196,77 @@ Forecasts value each method's own downstream policy. Counts give success
 when following the selector.}
 \end{table}
 
-The feedback RSSM's observed probe-minus-direct gains were $+21.9$ and
-$-37.5$ points for the short and long schedules. After a short-schedule probe
-it chose the same continuation on both supports. On the 65 ms support this
-succeeded in 5/32 trials, versus 30/32 for the Bayesian choice. On the
-40 ms support both selectors succeeded in 29/32 short and 32/32 long
-trials. The blind and feedback RSSMs achieved identical selected success.
-These results use one fitted checkpoint, ideal simulated sensors and a
-single supervised goal. Shortening the schedule changes when stopping begins;
-it is not a pure relaxation of the scoring deadline.
+\paragraph{First-action choice and forecast accuracy.}
+With five continuations, each learned or tabulated selector chose the pivot
+on every short-schedule start and direct motion on every long-schedule start.
+The feedback RSSM forecast gains of $+43.9$ and $-30.5$ percentage points on
+the familiar supports. Its observed gains were $+21.9$ (95\% paired
+seed-bootstrap interval $[9.4,34.4]$) and $-37.5$ ($[-45.3,-28.1]$).
+On the held-out 40 ms support, it achieved 29/32 successes on the short
+schedule and 32/32 on the long schedule. Yet its long-schedule gain forecast
+remained $-30.5$ points against an observed $-81.25$. A rule using only the
+schedule reproduces every first-action choice in this experiment.
 
-\section{Prospective evaluation}
-\paragraph{Predictor.} A future goal-conditioned extension will condition on onboard observations and past commands. For each candidate first movement, it will sample possible observations, update its belief separately for each sample, choose a continuation using that belief, and score it on independent conditional rollouts. The estimated difference in success probabilities will be logged before random assignment. A Bayesian dynamics estimator, a direct predictor of both branch values and an otherwise matched planner with imagined feedback updates disabled will test which part of this procedure matters. Every deployable comparator will have access to observations from ordinary motion.
+\paragraph{Where the gap arises.}
+With the original three continuations, both feedback controllers achieved
+37/64 short-schedule successes. Adding two commands raised Bayesian success
+to 62/64 while RSSM success remained 37/64. Figure~\ref{fig:continuation}
+localizes the entire difference to the 65 ms support. The RSSM minus Bayesian
+difference in selected success was $-39.1$ points (paired 95\% interval
+$[-46.9,-29.7]$). The blind and feedback RSSMs obtained identical selected
+success counts on both schedules. Their branch-specific forecasts and
+outcomes could still differ, including on branches the selector discarded.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.76\linewidth,height=5.1cm,ybar,bar width=17pt,
+ymin=0,ymax=39,ytick={0,8,16,24,32},ylabel={Successful trials (out of 32)},
+symbolic x coords={Firm,Soft},xtick=data,xticklabels={Firm (20 ms),Soft (65 ms)},
+enlarge x limits=.65,nodes near coords,grid=major,xmajorgrids=false,
+legend style={at={(.5,1.04)},anchor=south,legend columns=2,draw=none}]
+\addplot[fill=teal!70,draw=teal!80!black] coordinates {(Firm,32) (Soft,30)};
+\addplot[fill=orange!65,draw=orange!70!black] coordinates {(Firm,32) (Soft,5)};
+\legend{Bayesian,RSSM with feedback}
+\end{axis}
+\end{tikzpicture}
+\caption{Success after the short-schedule pivot, using five available
+continuations. Both controllers chose C on the firm support. On the soft
+support the RSSM again chose C (0.28 m/s, 1.0 rad/s), while the Bayesian
+controller chose D (0.31 m/s, 0.30 rad/s). Each support uses the same
+32 held-out start IDs.}\label{fig:continuation}
+\end{figure}
+
+\section{Discussion and physical evaluation}
+The failure on the soft support admits two explanations with different
+implications. The RSSM may discard support information when it compresses
+the sensor trace into a latent state, or its success head may misrank
+continuations C and D despite encoding that information. The observed choices
+alone cannot distinguish them. A diagnostic would freeze the encoder, fit a
+support classifier to training latents, and compare the success rankings for
+C and D against held-out paired outcomes. Decodability and ranking should
+then be checked on fresh starts after any model revision.
 
 \paragraph{Feasibility pilot.} MicroDuck will walk, turn and settle at a target on visually matched rigid and compliant supports. An external camera will score motion independently. The proposed pilot comprises five randomized blocks of two supports, two first movements and three fixed continuations, across at least three days. These 60 fixed-continuation trials will characterize reset noise, timing and signal utility. The pilot has fixed continuations; it cannot measure the success of the final adaptive policy. A useful stopping result would be that ordinary motion reveals the relevant dynamics as reliably as probing before a different continuation can matter.
 
 \paragraph{Confirmatory design.} Use development episodes to freeze policies, deadlines, tolerances, forecast bands and meaningful effect sizes. Lock held-out sessions and specimens before slicing trajectories. Record both forecasts on every run, then randomize the first branch within blocks. Estimate the observed gain within each prespecified forecast band using assignment-probability weighting when needed. Report uncertainty at the block and session level and separate branch probability scores. Compare the deployed selector prospectively with the strongest baseline chosen on validation. Set the hardware sample size from pilot variability; repeated scoring of an episode across goals does not increase the number of independent trials.
 
-\section{Scope and outstanding evidence}
-The exact example shows that a change in goal tolerance alone can reverse the preferred first movement. Its independent timing penalty and symmetric binary signal make the boundary tractable. Real motions can change pose, timing and signal quality jointly. The next empirical result must establish that meaningful changes in continuation occur above the noise of physical resets. The first simulation favors direct action; the second exposes a schedule-dependent reversal already captured by an empirical table. The clean sensors, limited action menu, two easily distinguished supports and a common pre-contact warm-up restrict this finding. Calibration under noisy observations, other dynamics and independent physical repeats remain open.
+\paragraph{Scope.}
+The analytic example isolates a tolerance effect. In MuJoCo, the change of
+sign arose when the forward-turn command and its scheduled stopping time
+changed together. This experiment cannot identify the effect of extra
+deadline slack alone. The 40 ms condition interpolates a single contact
+solver parameter between training settings. Ideal sensors, one supervised
+goal, one fit seed and a common warm-up limit extrapolation to other
+surfaces or robots. No hardware runs have been collected.
+
+\paragraph{Reproducibility.}
+The \href{https://github.com/CLMNTGQ/probe-or-step/tree/a8a6b1304dfd2c199a49c1bbbbfb4905ddde5b43/research/world-model-v1}{experiment archive}
+contains the frozen checkpoint, split design, sequence hashes and per-start
+forecasts, actions and outcomes for both menus. The
+\href{https://github.com/CLMNTGQ/probe-or-step/tree/a8a6b1304dfd2c199a49c1bbbbfb4905ddde5b43/research/microduck-sim}{first simulation archive}
+includes the paired rollout records and the pinned robot and walking policy.
+Offline forecasts use only observations available at the corresponding
+decision. Onboard inference latency remains unmeasured.
 
 \begin{thebibliography}{9}
 \bibitem{dreamer} D. Hafner et al. \href{https://doi.org/10.1038/s41586-025-08744-2}{Mastering diverse control tasks through world models}. Nature, 2025.
