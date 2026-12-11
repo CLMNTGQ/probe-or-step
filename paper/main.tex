@@ -684,6 +684,49 @@ also teach a reader to compensate for systematic errors in imagined
 states. Higher success therefore establishes a decision benefit for the
 tested selector; it does not establish improved dynamics fidelity.
 
+\paragraph{Adapting the world model at deployment.}
+We propose to freeze the encoder and transition weights and infer a
+low-dimensional dynamics context \(c\) from the onboard response to
+the first movement. Let \(h\) be the pre-action history, \(a\) the
+first command, and \(y\) its gyro and joint trace. A probabilistic
+observation head would support the update
+\[
+q(c\mid h,a,y)\propto p_\phi(y\mid h,a,c)\,q(c\mid h).
+\]
+The planner would then roll out each candidate continuation under
+this updated distribution and score the terminal pose and remaining
+time against goal \(g\). This is the robot equivalent of a diver
+testing the springboard: the measured response changes the forecast
+for the next movement. The same update applies after ordinary walking,
+so the probe must earn its time through a better downstream decision.
+The existing frozen RSSM experiment did not implement this explicit
+context update.
+
+\paragraph{Testing the adaptation mechanism.}
+For first-action selection, let \(U_g(h,a,y,b,c)\) denote the model's
+predicted success probability for continuation \(b\), with the deadline
+clock running from before \(a\). The proposed first-action score is
+\[
+V_g(a\mid h)=
+\mathbb E_{y\sim p_\phi(\cdot\mid h,a)}
+\left[\max_b \mathbb E_{c\sim q(\cdot\mid h,a,y)}
+ U_g(h,a,y,b,c)\right].
+\]
+Here the predictive trace distribution marginalizes the pre-action
+context. The maximization occurs after the imagined observation,
+and the estimate is formed before the first command. To isolate
+context adaptation, compare the full planner with an intervention
+that keeps \(q(c\mid h)\) fixed while supplying both planners the same
+post-action pose estimate, clock and candidate commands. To isolate
+anticipation, compare the full planner with a reactive policy that
+uses the same context update only after a fixed first command.
+Use held-out sessions to test three links separately: prediction of
+the measured response, changes in the selected continuation, and
+realized goal success. A better response forecast with unchanged
+continuations would establish prediction improvement only. The
+first-action claim requires a prospective improvement over adaptive
+walking under the same deadline.
+
 \paragraph{Feasibility pilot.} MicroDuck will walk, turn and settle at a target on visually matched rigid and compliant supports. An external camera will score motion independently. The proposed pilot comprises five randomized blocks of two supports, two first movements and three fixed continuations, across at least three days. These 60 fixed-continuation trials will characterize reset noise, timing and signal utility. The pilot has fixed continuations; it cannot measure the success of the final adaptive policy. A useful stopping result would be that ordinary motion reveals the relevant dynamics as reliably as probing before a different continuation can matter.
 
 \paragraph{Confirmatory design.} Use development episodes to freeze policies, deadlines, tolerances, forecast bands and meaningful effect sizes. Lock held-out sessions and specimens before slicing trajectories. Record both forecasts on every run, then randomize the first branch within blocks. Estimate the observed gain within each prespecified forecast band using assignment-probability weighting when needed. Report uncertainty at the block and session level and separate branch probability scores. Compare the deployed selector prospectively with the strongest baseline chosen on validation. Set the hardware sample size from pilot variability; repeated scoring of an episode across goals does not increase the number of independent trials.
