@@ -10,23 +10,22 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A biped can learn about its footing by pivoting or by walking toward its goal.
-Which first movement gives it a better chance of arriving on time?
-We evaluate forecasts of this difference by restoring a simulated MicroDuck
-to the same starting state and executing both branches. In a first experiment,
-direct motion reached a forward-turn target in 128 of 128 held-out cases;
-an exploratory pivot followed by a Bayesian continuation succeeded in 87.
-In a second experiment we shortened the commanded walking phase by 0.4 s.
-A proprioceptive recurrent state-space model (RSSM), a Bayesian controller
-and a frequency table all predicted the resulting reversal in the preferred
-first movement. With five continuations, the Bayesian controller succeeded
-in 62 of 64 short-schedule cases and the RSSM in 37. All 25 additional
-successes arose on one simulated support, where the controllers chose
-different continuations after the same pivot. The RSSM also made the same
-number of successful decisions when required to commit to its continuation
-before receiving feedback. These paired tests separate three capabilities:
-ranking first movements, forecasting their success difference, and using
-the resulting observation to select the next action.
+When should a biped spend its first movement testing its footing? We estimate
+the success difference between pivoting and walking directly, allowing both
+branches to use subsequent sensor feedback. We restore matched MicroDuck
+states in MuJoCo to execute both first movements and five continuations.
+A geometry decoder maps action-conditioned latent futures to correlated
+samples of terminal position and heading, allowing the same futures to
+be scored against different goals. On 32 new starts, four support settings
+and two schedules, the adaptive latent selector succeeded in 247/256
+primary-goal cases, versus 234/256 for direct geometry prediction and
+249/256 for a support-aware Bayesian reference. For the short schedule,
+pivoting improved measured success over walking by 32.0 percentage points
+with feedback and 43.8 points with precommitted continuations. Feedback
+improved the selected policy, but anticipating it changed no first-action
+choices on this grid. We distinguish a valuable exploratory movement from
+evidence that its informational benefit caused the robot to select it.
+Physical validation remains prospective.
 \end{abstract}
 
 \section{Introduction}
@@ -315,6 +314,65 @@ illustrate the action menu independently of the readers' choices. Model by
 \href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{CC BY-NC-SA 4.0}.}
 \end{figure}
 
+\section{When does the pivot pay? Paired geometry forecasts}
+On the previous 40 ms long-schedule failure set, an alternative continuation
+succeeded in all 32 cases without changing the selected first movement.
+We therefore fitted a ridge decoder per command to the ten terminal trunk
+poses and minimum uprightness. For each candidate we added entire
+calibration residual vectors to the predicted mean, retaining temporal and
+cross-coordinate dependence before applying the exact success criterion.
+Direct prediction from the ordered fork window and prediction from its
+frozen embedding (without rolling forward) used the same labeled pairs.
+Eight starts fitted the decoders, eight independent starts calibrated their
+residuals, and eight further starts supplied an empirical distribution of
+possible early sensor histories under each first movement. Each first-action
+forecast averages over this distribution at an equal support prior. One
+calibration fold chose continuations and the other scored them. The adaptive
+selector may condition its continuation on the imagined history; the fixed
+selector commits before seeing it. Actual branch values use paired test
+trajectories and the corresponding deployed continuation rule. Direct Future Prediction motivates reusing predicted measurements across goals
+\cite{dfp}; our paired evaluation measures the signed gain of buying a
+particular observation. Let $J_b=V_b^{\rm adaptive}-V_b^{\rm fixed}$.
+Then $\Delta^{\rm adaptive}=\Delta^{\rm fixed}+J_P-J_D$. A positive
+$J_P$ alone cannot establish that anticipating feedback changes the first
+movement. We additionally cross the two forecast rules with the same
+adaptive execution rule to measure that change directly.
+
+The test used 32 fresh starts, two familiar supports and two interpolated
+settings (35 and 55 ms), equally weighted with two schedules. This produced
+2,560 trajectories and 256 paired comparisons per goal. Primary-goal
+success counts were 247 for adaptive latent geometry, 239 using only the
+fork embedding, 234 for direct geometry, and 249 for the Bayesian reference
+with training support labels. The paired latent minus direct difference was
+$+5.1$ points (95\% reset-bootstrap interval $[2.3,7.8]$); versus Bayes it
+was $-0.8$ points ($[-2.3,0.8]$). Feedback raised latent success from
+221 to 247. All 26 extra successes came from continuation choices. Holding
+the adaptive continuation policy fixed and switching the first-action
+forecast from fixed to adaptive changed no decisions.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\linewidth]{../research/geometry-probe/probe-gain.pdf}
+\caption{Value of the pivot in simulation for the latent geometry planner.
+Dots show paired branch differences on the same starts; crosses show
+forecasts made before moving. Positive values favor the pivot. Both branches
+receive the same feedback interface within each comparison. Intervals
+resample complete starts and condition on the fitted model.}
+\end{figure}
+
+For the primary target, adaptive pivot-minus-direct success was $+32.0$
+points at 2.2 s and $-36.7$ at 2.6 s, versus forecasts of $+54.7$
+and $-45.3$. At 2.2 s the fixed-continuation probe gain was already
+$+43.8$ points. Giving both branches access to feedback narrowed the gain
+by 11.7 points (paired interval $[-20.3,-3.1]$). With a second target
+(17 cm forward, 6.5 cm left, $38^\circ$; tolerances 3.5 cm and $9^\circ$)
+the same geometry predictions led to walking first on the short schedule
+and pivoting on the long one. The latent and Bayesian selectors each
+succeeded in 182/256 cases. The new goal required no model refit. This
+transfer is limited to one additional target and interpolated simulated
+contacts. Schedules change the commanded walk duration as well as the
+deadline. The experiment identifies policy-specific total branch effects,
+not the isolated mechanical effect of spending 0.5 s on a pivot.
+
 \section{Discussion and physical evaluation}
 Changing the reader's training inputs can recover successful decisions
 without updating the encoder or transition model. The preferred reader
@@ -346,6 +404,7 @@ Offline forecasts use only observations available at the corresponding
 decision. Onboard inference latency remains unmeasured.
 
 \begin{thebibliography}{9}
+\bibitem{dfp} A. Dosovitskiy and V. Koltun. \href{https://openreview.net/forum?id=rJLS7qKel}{Learning to Act by Predicting the Future}. ICLR, 2017.
 \bibitem{dreamer} D. Hafner et al. \href{https://doi.org/10.1038/s41586-025-08744-2}{Mastering diverse control tasks through world models}. Nature, 2025.
 \bibitem{dual} E. D. Klenske and P. Hennig. \href{https://jmlr.org/papers/v17/15-162.html}{Dual Control for Approximate Bayesian Reinforcement Learning}. JMLR, 2016.
 \bibitem{liang} J. Liang, S. Saxena and O. Kroemer. \href{https://roboticsproceedings.org/rss16/p085.html}{Learning Active Task-Oriented Exploration Policies for Bridging the Sim-to-Real Gap}. RSS, 2020.

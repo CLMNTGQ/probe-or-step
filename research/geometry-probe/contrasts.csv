@@ -1,0 +1,13 @@
+goal,contrast,estimate,ci_low,ci_high
+primary,latent_minus_direct,0.05078125,0.0234375,0.078125
+primary,latent_minus_bayes,-0.0078125,-0.0234375,0.0078125
+primary,latent_minus_fork_only,0.03125,0.0078125,0.05859375
+primary,latent_feedback,0.1015625,0.0625,0.13671875
+primary,direct_feedback,0.05078125,0.0078125,0.08984375
+primary,bayesian_feedback,0.109375,0.07421875,0.14453125
+transfer,latent_minus_direct,0.0703125,0.03515625,0.109375
+transfer,latent_minus_bayes,0.0,0.0,0.0
+transfer,latent_minus_fork_only,0.00390625,0.0,0.01171875
+transfer,latent_feedback,0.0,0.0,0.0
+transfer,direct_feedback,-0.0703125,-0.109375,-0.03515625
+transfer,bayesian_feedback,0.0,0.0,0.0
