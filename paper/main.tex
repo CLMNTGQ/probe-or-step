@@ -754,6 +754,34 @@ controller to spend the recovered time on continued motion. The
 hindsight diagnostic gives a menu ceiling; it does not establish an
 improvement in a deployed first-action policy.
 
+\subsection{A shared choice of when to stop}
+We then gave all four first movements the same ten continuations:
+five commands crossed with active durations of 1.00 and 1.20~s.
+Each branch then held until the same absolute deadline. We verified
+identical fork observations for the two available continuation lengths.
+No goal--prior pair passed the three-point development reversal gate.
+On 64 independent resets at the frozen boundary goal, the extra stop
+option increased hindsight reachability after the short roll from
+153/256 to 180/256. Yet support-informed continuation attained
+146/256 after that roll, versus 159/256 after long walking.
+The full Bayesian selector chose the long roll over long walking by
+less than \(0.001\) predicted percentage points. With the same full
+continuation on both branches, it succeeded in 160/256 cases versus
+159/256 for the pose-only first choice. The paired gain was
+\(0.4\) points (95\% interval \([-7.0,8.2]\)).
+Using the trace after the same long roll recovered ten net successes.
+
+The latent model chose the short walk with either information set,
+achieving 132/256 versus 160/256 for the Bayesian selector.
+In a post hoc ablation, immediately reconstructing the raw fit
+trajectories through the same 12-component PCA basis without
+regression or residual redistribution flipped 5.1\% of fit rollout
+labels and yielded the same first choice and 28-success deficit.
+Thus the encoding and decoding alone was sufficient to degrade
+the decision at this boundary. Forecast accuracy should be checked
+at the terminal tolerance and dwell thresholds as well as over
+complete trajectories.
+
 \section{What does the world model contribute?}
 On the primary goal, rolling the latent state forward improved success
 by eight cases relative to reading the current embedding with matched
