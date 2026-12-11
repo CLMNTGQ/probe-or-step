@@ -1,0 +1,12 @@
+{
+ "goal":[0.15,0.04,25,0.04,10], "primary_ticks":60,"secondary_ticks":80,
+ "test":[9000,9064],"preview":[10000,10064],"supports_ms":[20,65],
+ "channels":["masked","matched","independent"],"preview_motion":"independent previous direct 0.5 s trial; last 20 gyro/joint-speed samples",
+ "matched":"test support = previous support","independent":"exact average over both possible previous supports for each fixed test support",
+ "prior":"equal prior, training-only regularized LDA posterior for matched; equal prior for masked and known-independent",
+ "forecast_rules":["precommit","anticipate"],"primary_execution":"same adaptive post-motion geometry rule under either first-action forecast",
+ "primary_endpoint":"at fixed primary target and 2.2 s, matched minus masked change in anticipation value (anticipated minus precommit first-action rule, same adaptive execution); paired reset/preview bootstrap",
+ "secondary_endpoints":["matched minus masked pivot frequency and success","each branch's matched-transient value","short versus long","classical Bayes control with prior-aware continuation"],
+ "tie":"direct first; lowest continuation index","bootstrap_draws":5000,"bootstrap_seed":1563,
+ "frozen_inputs":"geometry-probe fit, calibration and scenario splits, ridge penalty, checkpoint and original menu unchanged; no tuning on new starts"
+}
