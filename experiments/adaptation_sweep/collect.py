@@ -115,7 +115,7 @@ if __name__ == "__main__":
         cli.add_argument("--" + key, type=int, required=True)
     cli.add_argument("--first-ticks", type=int, choices=(15, 25), default=25)
     cli.add_argument("--walk-and-roll", action="store_true")
-    cli.add_argument("--continuation-ticks", type=int, choices=(60, 70))
+    cli.add_argument("--continuation-ticks", type=int, choices=(50, 60, 70))
     args = cli.parse_args()
     if args.continuation_ticks is not None and args.first_ticks + args.continuation_ticks > 85:
         cli.error("The schedule must leave at least 25 hold ticks")
