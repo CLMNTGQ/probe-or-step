@@ -50,3 +50,49 @@ Use the pinned environment in the [simulation archive](microduck-sim/README.md),
 python experiments/adaptation_sweep/collect.py --rl /tmp/probe-microduck-rl --walk /tmp/probe-walk.onnx --out /tmp/adaptation-sweep --start 15000 --count 40 --shards 1 --shard 0
 python experiments/adaptation_sweep/analyze.py /tmp/adaptation-sweep
 ```
+
+## Independent start check at the selected goal
+
+The development grid crossed headings 0–60° in 5° increments, position
+radii 2.5/4/5.5 cm, heading tolerances 5/10/15° and deadlines
+1.9/2.0/2.1/2.2 s, with unchanged position target and 10-tick dwell.
+For each goal and each roll, the minimum of three paired success-count
+margins had to be positive: over the same roll with a common continuation,
+over informed walking, and over the best common-continuation gesture.
+37 goal–probe pairs qualified on the 16 development starts. We selected
+the largest minimum margin, then the largest summed margin, with
+deterministic tuple ordering for remaining ties. Continuation maps were
+fit on the first 24 starts. The selected +10° roll uses continuation 1
+at 20 ms / 0.6 friction and continuation 2 elsewhere. Its target is
+(15 cm, 4 cm, 20°), with 4 cm and 10° tolerances and a 2.1 s deadline.
+The target and maps were fixed before collecting seeds 16000–16015.
+
+| Gesture | Common | Support oracle | Sensor-selected |
+|---|---:|---:|---:|
+| Walk | 24/64 | 29/64 | 29/64 |
+| Roll +10° | 47/64 | 57/64 | 57/64 |
+| Roll −10° | 30/64 | 35/64 | 35/64 |
+
+The +10° roll oracle gained 10/64 over its own common continuation
+(11 wins, one loss; +15.6 pp, 95% seed bootstrap interval +7.8 to +21.9 pp).
+It gained 28/64 over informed walking (30 wins, two losses; +43.8 pp,
+interval +29.7 to +56.3 pp). Sensor-selected scores use the roll study's
+per-gesture shrinkage LDA on log-RMS features of the last 20 first-action
+ticks, fit on seeds 15000–15023 with one class per support combination.
+Support recognition was 64/64, 63/64 and 64/64 in gesture order.
+These comparisons use the same four simulator conditions as development.
+They establish a continuation opportunity and a probe branch advantage.
+The fixed roll already beats adaptive walking. Testing whether a planner
+must anticipate feedback to select its first movement requires varying
+goals or priors and comparing against a validated fixed-first adaptive
+policy. The LDA reference leaves little room to improve support recognition
+under these conditions. A learned world model must be evaluated on
+decision transfer or value forecasting, with the same observations.
+
+Run the collector with start 16000 and count 16 in a separate output
+directory. Select before reading fresh outcomes, then score:
+
+```sh
+python experiments/adaptation_sweep/search.py /tmp/adaptation-sweep /tmp/selected.json
+python experiments/adaptation_sweep/search.py /tmp/adaptation-sweep /tmp/selected.json --fresh /tmp/adaptation-fresh
+```
