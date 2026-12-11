@@ -25,6 +25,8 @@ With identical adaptive execution, success changed from 126/128 to 124/128
 after the pivot itself recovered 54 successes over a fixed continuation.
 The observed value of responding after a movement can thus be large even
 when anticipating it changes decisions without improving net task success.
+In a signed body-roll development study, the support was identifiable after
+every gesture, yet both supports favored the same continuation after rolling.
 Physical validation remains prospective.
 \end{abstract}
 
@@ -534,6 +536,82 @@ relative to the paired zero-command trace. B: trunk endpoint displacement
 from the shared start. C: first-action choices of the two latent forecast
 rules with the preview masked. Both execute the same adaptive continuation
 policy after the first movement.}
+\end{figure}
+
+\section{Does a measurable diagnostic motion change the next command?}
+A diver can use an initial bounce to estimate the response of an unfamiliar
+board. For MicroDuck, ordinary walking can reveal the support as well, and
+a probe consumes part of the same deadline. Figure~\ref{fig:roll-choice}
+shows the alternatives at a shared reset. We substituted signed body-roll
+commands for the weak lateral-velocity stimulus of the previous experiment.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.90\linewidth]{../research/roll-probe/decision.pdf}
+\caption{MicroDuck at 0.50 s in three MuJoCo replays from reset 14024
+on the 65 ms support. The signed angles are requested trunk commands.
+Only one branch would be executed on a physical trial.}
+\label{fig:roll-choice}
+\end{figure}
+
+\paragraph{Decision quantity.}
+For history $h$, first gesture $g$, its onboard response $Z_g$, and
+continuation $u$, let $Y_{g,u}$ denote target success at the common
+deadline. With expectations conditional on $h$, define
+\begin{align}
+ A_g(h)&=\mathrm{E}_{Z_g\mid h}\!\left[\max_u
+       \mathrm{E}[Y_{g,u}\mid h,Z_g]\right],&
+ C_g(h)&=\max_u \mathrm{E}[Y_{g,u}\mid h],\\
+ I_g(h)&=A_g(h)-C_g(h),&
+ \Delta_{g,w}(h)&=(C_g-C_w)+(I_g-I_w).
+\end{align}
+Here $w$ is walking. The first term compares movements with continuations
+committed in advance. The second isolates their differential value of
+feedback. The maxima describe population decision values. We estimate
+achievable returns with choices fitted on separate starts. Inferring the
+support perfectly can still yield $I_g=0$ when the same continuation
+maximizes success under either support.
+
+\paragraph{Development protocol.}
+We branched 40 reset seeds across two contact time constants, three first
+movements and five continuations (1,200 trajectories), plus zero-command
+mechanical references. A 0.5 s movement, 1.2 s continuation and 0.5 s
+hold shared the original target and tolerances. The signed roll occupied
+the body-pose input and was cleared before the continuation. On 24 fit
+starts we selected fixed and support-specific continuations by their mean
+task success and fitted one shrinkage linear discriminant per gesture to
+31 log-RMS gyro, joint-position and joint-velocity features. The remaining
+16 paired starts were reserved for development evaluation. Support labels
+were available during training. At inference the sensor-based selector
+used the last 20 control ticks of the first movement.
+
+\paragraph{Results and stopping decision.}
+Mean paired RMS deviations in left-sole load share from the zero command
+were 3.38 points for walking, 13.60 for positive roll and 12.70 for
+negative roll. All three classifiers identified the simulated support on
+32/32 development cases. Positive roll was the preferred roll on both
+supports in the fit split. On development it succeeded in 16/16 starts on
+each support with the same fixed continuation. Negative roll succeeded in
+11/16 and 13/16, also with a common continuation. Walking succeeded in
+15/16 and 0/16 with the fixed continuation, or 15/16 and 2/16 with sensor
+feedback. Thus the positive-roll advantage over adaptive walking was
+1/16 at 20 ms and 14/16 at 65 ms. The reversal required by the
+design did not occur, and neither roll required support-specific
+continuations. The large task advantage on the 65 ms support was already
+available with a fixed roll sequence. This menu yielded no evidence that
+anticipating information was required. Figure~\ref{fig:roll-result}
+reports development measurements, conditional on one controller and one
+goal. We stopped before the history intervention, recurrent-policy
+comparison and independent physical transfer test for this menu.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../research/roll-probe/results.pdf}
+\caption{Development set. A: mean paired left-foot share of normal load
+relative to zero command. B: support identification from onboard channels
+on 16 starts crossed with two supports. C: task successes when the true
+support selects a continuation fitted on separate starts. The sensor-based
+selector attains identical counts. Roll direction changes the mechanical
+response, but the positive-roll continuation is shared across supports.}
+\label{fig:roll-result}
 \end{figure}
 
 \section{Discussion and physical evaluation}
