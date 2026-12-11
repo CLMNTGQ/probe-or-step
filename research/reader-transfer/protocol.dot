@@ -1,0 +1,19 @@
+digraph protocol {
+graph [rankdir=TB,bgcolor="white",pad=.15,nodesep=.43,ranksep=.30]
+node [shape=box,style="rounded,filled",color="#48706d",fillcolor="#f2f6f5",fontname="Helvetica",fontsize=12,margin=".14,.09"]
+edge [color="#49616b",arrowsize=.7]
+data [label="Eight labeled training starts · identical outcomes"]
+obs [label="Encode recorded\nterminal sensors"]
+pre [label="Predict terminal state\nbefore first movement"]
+post [label="Predict terminal state\nafter first movement"]
+data -> {obs pre post}
+r0 [label="Observed-state reader",fillcolor="#f5e8dc"]
+r1 [label="Pre-action reader",fillcolor="#d6eae7"]
+r2 [label="Post-action reader",fillcolor="#d6eae7"]
+obs->r0; pre->r1; post->r2
+b [label="Choose walk or pivot\nfrom predicted futures"]
+a [label="Rank five continuations\nafter actual sensor feedback"]
+r0->b; r1->b; r2->a; r0->a
+end [label="Score selected trajectory on paired MuJoCo starts"]
+{a b}->end
+}

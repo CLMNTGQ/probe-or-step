@@ -1,0 +1,20 @@
+digraph architecture {
+graph [rankdir=TB,bgcolor="white",pad=.15,nodesep=.27,ranksep=.42]
+node [shape=box,style="rounded,filled",fillcolor="#f2f6f5",color="#48706d",fontname="Helvetica",fontsize=13,margin=".14,.10"]
+edge [color="#49616b",arrowsize=.7,fontname="Helvetica",fontsize=11]
+sense [label="Gyro + joint feedback\n20 samples × 31 channels"]
+enc [label="Window encoder\n620 → 64 → 24"]
+step [label="Transition MLP\n24 latent + 4 control inputs"]
+future [label="Predicted future\n24 coordinates",fillcolor="#d6eae7"]
+teacher [label="Future window\nEMA target encoder"]
+loss [label="Prediction error"]
+sense -> enc -> step -> future -> loss
+{rank=same; enc; cmd}
+{rank=same; future; teacher}
+reg [label="Variance / covariance\nregularization"]
+enc -> reg
+{rank=same; reg; step}
+teacher -> loss [label="target"]
+cmd [label="Command\nvelocity, yaw, duration"]
+cmd -> step
+}

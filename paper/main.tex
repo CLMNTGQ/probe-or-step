@@ -6,7 +6,7 @@
 \hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal}
 \title{When Is an Exploratory Step Worth Taking?\\Forecasting the Value of Probing in Simulated Biped Locomotion}
 \author{Working manuscript}
-\date{10 December 2026}
+\date{11 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -265,14 +265,63 @@ continuation choices failed after either first movement. A lower
 representation error for correctly matched commands establishes action
 sensitivity but gives no guarantee of successful planning.
 
+\section{Matching reader training to imagined futures}
+Figure~\ref{fig:encoder-detail} shows the latent training objective.
+We froze both prediction models. For each encoder we fitted logistic readers
+on exactly the same eight labeled starts (320 branch outcomes). Each reader
+received either the encoded terminal observation or a predicted terminal
+state paired with the same outcome. For predicted states we fitted separate
+readers for the two decision times: before the first movement, and after
+observing its sensor trace. Both readers used training-only standardization
+and the same regularization. We crossed the fitting domains for first-action
+selection and for continuation selection (Figure~\ref{fig:reader-design}).
+At test time every reader scored imagined futures using only information
+available at that decision time.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.73\linewidth]{../research/reader-transfer/architecture.pdf}
+\caption{Action-conditioned latent prediction. The encoder flattens an
+ordered sensor window. A velocity command and its duration condition each
+transition. A moving-average encoder supplies the training target.}
+\label{fig:encoder-detail}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.84\linewidth]{../research/reader-transfer/protocol.pdf}
+\caption{Reader-transfer experiment. Readers fitted to recorded or imagined
+terminal states are interchanged separately at the two decision stages.
+All variants have access to the same candidate commands and labels.}
+\label{fig:reader-design}\end{figure}
+
+Each of 32 fresh starts (7000--7031) branched into 60 trajectories. In the
+latent model, fitting both readers to predicted states changed short-schedule
+success from 17/64 to 24/64 on familiar supports (paired difference
+$+10.9$ points, 95\% seed-bootstrap interval $[-4.7,26.6]$). Long-schedule
+success rose from 0/64 to 24/64 ($+37.5$ points, $[26.6,48.4]$).
+Changing only the continuation reader raised long-schedule success to
+33/64; changing only the first-action reader left it at 0/64. At the
+intermediate support the fully matched latent readers achieved 31/32 short
+and 0/32 long. For the observation-prediction backbone the same switch
+raised familiar-support success from 0/64 to 44/64 at both durations.
+These are within-checkpoint, paired comparisons across fitting domains.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../research/reader-transfer/mujoco-cd.jpg}
+\caption{Two fixed continuations after the same pivot on the 65 ms support
+(seed 7000). Rows show C and D at three instants and their trunk paths
+in the start frame. The disk marks the 4 cm position tolerance and squares
+mark final positions. During the final dwell, maximum position errors were
+5.17 cm for C and 0.75 cm for D. D met both pose tolerances. The snapshots
+illustrate the action menu independently of the readers' choices. Model by
+\href{https://github.com/pollen-robotics/microduck_rl}{Pollen Robotics},
+\href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{CC BY-NC-SA 4.0}.}
+\end{figure}
+
 \section{Discussion and physical evaluation}
-The C/D diagnostic and five-command decision expose distinct failure modes.
-A reader trained specifically to discriminate two continuations can extract
-useful information from a predicted state even when a general terminal
-success reader ranks the larger action menu poorly. A label-budget-matched
-comparison of predicted-state and observed-state readouts across the entire
-menu would separate readout distribution shift from insufficient task
-supervision.
+Changing the reader's training inputs can recover successful decisions
+without updating the encoder or transition model. The preferred reader
+combination varies by schedule and support. Training on predictions can
+also teach a reader to compensate for systematic errors in imagined
+states. Higher success therefore establishes a decision benefit for the
+tested selector; it does not establish improved dynamics fidelity.
 
 \paragraph{Feasibility pilot.} MicroDuck will walk, turn and settle at a target on visually matched rigid and compliant supports. An external camera will score motion independently. The proposed pilot comprises five randomized blocks of two supports, two first movements and three fixed continuations, across at least three days. These 60 fixed-continuation trials will characterize reset noise, timing and signal utility. The pilot has fixed continuations; it cannot measure the success of the final adaptive policy. A useful stopping result would be that ordinary motion reveals the relevant dynamics as reliably as probing before a different continuation can matter.
 

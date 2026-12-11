@@ -1,0 +1,9 @@
+encoder,group,ticks,gain,ci_low,ci_high
+latent,familiar,60,0.109375,-0.046875,0.265625
+latent,familiar,80,0.375,0.265625,0.484375
+latent,intermediate,60,0.5625,0.40625,0.75
+latent,intermediate,80,0.0,0.0,0.0
+observation,familiar,60,0.6875,0.609375,0.765625
+observation,familiar,80,0.6875,0.5625,0.796875
+observation,intermediate,60,0.90625,0.78125,1.0
+observation,intermediate,80,0.6875,0.53125,0.84375
