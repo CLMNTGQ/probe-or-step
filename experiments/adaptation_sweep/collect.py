@@ -18,7 +18,7 @@ FIRST = [((0.20, 0, 0), 0), ((0, 0, 0), np.deg2rad(10)),
 CONDITIONS = [(tau, scale) for tau in (20, 65) for scale in (0.6, 1.0)]
 
 
-def collect(bench, seed, out, gestures=None):
+def collect(bench, seed, out, gestures=None, first_ticks=25):
     if gestures is None:
         gestures = FIRST
     bench.p.body_cmd[:] = 0
@@ -34,6 +34,7 @@ def collect(bench, seed, out, gestures=None):
     all_load = []
     all_pose = []
     all_up = []
+    recorded_gestures = len(gestures) + 1
     paths = []
     nominal_friction = bench.m.geom_friction[bench.floor].copy()
     for support, scale in CONDITIONS:
@@ -66,7 +67,7 @@ def collect(bench, seed, out, gestures=None):
 
             bench.p.body_cmd[3] = roll
             bench.record_tick = record
-            p, _ = bench.run(cmd, 25)
+            p, _ = bench.run(cmd, first_ticks)
             bench.record_tick = None
             all_obs.append(obs)
             all_load.append(load)
@@ -79,11 +80,11 @@ def collect(bench, seed, out, gestures=None):
             fork = bench.snapshot()
             for u in ACTIONS:
                 bench.restore(fork)
-                m, _ = bench.run(u, 60)
+                m, _ = bench.run(u, 85 - first_ticks)
                 h, _ = bench.run((0, 0, 0), 25)
                 z = np.concatenate((p, m, h))
-                z[:25, :2] = z[:25, :2] @ basis.T + origin
-                z[:25, 2] += yaw
+                z[:first_ticks, :2] = z[:first_ticks, :2] @ basis.T + origin
+                z[:first_ticks, 2] += yaw
                 z[:, :2] = (z[:, :2] - origin) @ basis
                 z[:, 2] = np.arctan2(np.sin(z[:, 2] - yaw), np.cos(z[:, 2] - yaw))
                 paths.append(z)
@@ -92,14 +93,14 @@ def collect(bench, seed, out, gestures=None):
     bench.m.geom_solref[bench.floor] = nominal_solref
     np.savez_compressed(
         out / f"{seed}.npz",
-        obs=np.array(all_obs, dtype="f4").reshape(len(CONDITIONS), 4, 25, 31),
-        normal=np.array(all_load, dtype="f4").reshape(len(CONDITIONS), 4, 25, 2),
-        pose=np.array(all_pose, dtype="f4").reshape(len(CONDITIONS), 4, 25, 4),
+        obs=np.array(all_obs, dtype="f4").reshape(len(CONDITIONS), recorded_gestures, first_ticks, 31),
+        normal=np.array(all_load, dtype="f4").reshape(len(CONDITIONS), recorded_gestures, first_ticks, 2),
+        pose=np.array(all_pose, dtype="f4").reshape(len(CONDITIONS), recorded_gestures, first_ticks, 4),
         conditions=np.array(CONDITIONS),
         trajectories=np.array(paths, dtype="f4").reshape(
             len(CONDITIONS), len(gestures), len(ACTIONS), 110, 4
         ),
-        up=np.array(all_up, dtype="f4").reshape(len(CONDITIONS), 3, 5),
+        up=np.array(all_up, dtype="f4").reshape(len(CONDITIONS), len(gestures), len(ACTIONS)),
     )
 
 
@@ -109,8 +110,11 @@ if __name__ == "__main__":
         cli.add_argument("--" + key, type=Path, required=True)
     for key in ["start", "count", "shards", "shard"]:
         cli.add_argument("--" + key, type=int, required=True)
+    cli.add_argument("--first-ticks", type=int, choices=(15, 25), default=25)
+    cli.add_argument("--walk-and-roll", action="store_true")
     args = cli.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
     bench = Bench(args.rl.resolve(), args.walk)
     for seed in range(args.start + args.shard, args.start + args.count, args.shards):
-        collect(bench, seed, args.out)
+        gestures = FIRST[:2] if args.walk_and_roll else FIRST
+        collect(bench, seed, args.out, gestures, args.first_ticks)
