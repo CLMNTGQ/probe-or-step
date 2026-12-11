@@ -154,6 +154,21 @@ def evaluate(development, evaluation, selection, start, count):
     return dict(actions=NAMES, seed_start=start, seed_count=count, rows=rows)
 
 
+def continuation_control(development, control, selection):
+    """Post-hoc menu reachability with the same short first movement."""
+    anchor = json.loads(selection.read_text())["scenarios"][0]
+    results = {}
+    for active_ticks, directory in ((70, development / "15"), (60, control)):
+        paths, _ = read(directory, 18024, 24)
+        results[active_ticks] = score(paths, anchor["goal"]).any(-1).mean(1)
+    return {
+        "hindsight_ceiling": {ticks: rates.mean(0).tolist() for ticks, rates in results.items()},
+        "change_60_minus_70_ticks": [
+            estimate(delta) for delta in (results[60] - results[70]).T
+        ],
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("development", type=Path)
@@ -165,9 +180,14 @@ if __name__ == "__main__":
     confirm.add_argument("evaluation", type=Path)
     confirm.add_argument("--start", type=int, default=19000)
     confirm.add_argument("--count", type=int, default=64)
+    control = commands.add_parser("control")
+    control.add_argument("diagnostic", type=Path)
     args = parser.parse_args()
     if args.command == "discover":
         discovery(args.development, args.selection, args.table)
+    elif args.command == "control":
+        print(json.dumps(continuation_control(args.development, args.diagnostic, args.selection),
+                         indent=2))
     else:
         print(json.dumps(evaluate(args.development, args.evaluation, args.selection,
                                   args.start, args.count), indent=2))
