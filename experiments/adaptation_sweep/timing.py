@@ -48,8 +48,8 @@ def outcomes(likelihood, geometry, success, prior):
     return np.einsum("rscg,c->rsg", rewards, prior)
 
 
-def discovery(directory, selection, table):
-    paths, features = load(directory, 18000, 48)
+def discovery(directory, selection, table, *, loader=load, fit_start=18000):
+    paths, features = loader(directory, fit_start, 48)
     training = sliced(features, slice(12))
     imagined = fit_likelihood(training, sliced(features, slice(12, 24)))
     measured = fit_likelihood(training, sliced(features, slice(24, None)))
@@ -99,9 +99,9 @@ def estimate(values):
     return dict(mean=values.mean().item(), ci95=interval(values[None])[0].tolist())
 
 
-def evaluate(development, evaluation, selection, start, count):
-    paths, features = load(development, 18000, 24)
-    fresh, fresh_features = load(evaluation, start, count)
+def evaluate(development, evaluation, selection, start, count, *, loader=load, fit_start=18000):
+    paths, features = loader(development, fit_start, 24)
+    fresh, fresh_features = loader(evaluation, start, count)
     training = sliced(features, slice(12))
     imagined = fit_likelihood(training, sliced(features, slice(12, 24)))
     measured = fit_likelihood(training, fresh_features)
