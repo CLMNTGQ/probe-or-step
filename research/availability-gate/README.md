@@ -1,0 +1,7 @@
+# Announcing whether transient feedback will be available
+
+The candidate is the prior secondary goal (4.5 cm, 18°, 2.20 s, uninformative cue). The forecast can anticipate either pose-only or full feedback. To isolate the first choice, both chosen movements subsequently receive full feedback. The original 24 development resets select the strongest adaptive walking duration, 0.50 s for both models. Full-feedback development counts were 89/96 for long walking, 87/96 for the Bayesian long roll and 89/96 for the task-model long roll. The Bayesian first choice switched from short walking to long rolling when told the trace would be available; the task model chose long rolling under both announcements.
+
+As a retrospective check, previously examined seeds 22000–22063 and 23000–23063 were scored jointly, preserving pairing by reset. The Bayesian switch recovered 47/512 compared with short walking but only 3/512 compared with long walking (+0.6 pp, paired 95% interval −3.7 to +4.7 pp). The task-model long roll gained 10/512 over long walking (+2.0 pp, −1.8 to +5.7 pp), with zero gain from the announcement itself. The three-point development gate failed. No fresh confirmatory sample was opened for this candidate.
+
+Reproduce with `python experiments/adaptation_sweep/availability_gate.py FIT DEVELOPMENT FIRST SECOND` using symmetric stop-menu directories for seed starts 20000, 20024, 22000 and 23000 respectively. [Full estimates](gate.json).
