@@ -6,6 +6,8 @@ Research and implementation plan · 10 December 2026 · Proposed experiments
 
 A MicroDuck must walk towards a target, turn and stop within a specified position and heading tolerance before a deadline. The support under its feet is uncertain. Before moving, a world model predicts the benefit of a short diagnostic motion over starting immediately. The same floor and target can justify different decisions when the required precision changes. This project will test whether that predicted benefit agrees with physical experiments and improves the robot's decisions.
 
+**Prior-information intervention.** [Frozen design, measured effects and the prior decision boundary](research/prior-intervention/README.md)
+
 **When does probing pay?** [Geometry forecasts, paired first-action gains and feedback attribution](research/geometry-probe/README.md)
 
 **Learned world model.** [RSSM checkpoint, held-out decisions, Bayesian comparison and physical pilot schedule](research/world-model-v1/README.md)

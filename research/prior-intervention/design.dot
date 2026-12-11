@@ -1,0 +1,14 @@
+digraph experiment {
+graph [rankdir=TB,bgcolor="white",nodesep=.35,ranksep=.30,pad=.12]
+node [fontname="Helvetica",fontsize=12,style="rounded,filled",shape=box,color="#53736e",fillcolor="#edf4f2",margin=".16,.09"]
+edge [color="#49616b",arrowsize=.65]
+preview [label="Previous simulated walk\nSeparate reset, 0.5 s"]
+masked [label="Hidden or known independent\nPrior stays at 1/2"]
+matched [label="Same backing, trace revealed\nUpdate support probability"]
+preview -> {masked matched}
+adapt [label="Anticipate feedback\nChoose continuation per imagined observation"]
+fixed [label="Precommit forecast\nChoose one continuation per branch"]
+{masked matched} -> {fixed adapt}
+f [label="Select walk or pivot, then use the same adaptive controller\nScore both branches from the same saved task start",fillcolor="#e8ecef"]
+{fixed adapt} -> f
+}

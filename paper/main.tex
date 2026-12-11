@@ -14,18 +14,19 @@ When should a biped spend its first movement testing its footing? We estimate
 the success difference between pivoting and walking directly, allowing both
 branches to use subsequent sensor feedback. We restore matched MicroDuck
 states in MuJoCo to execute both first movements and five continuations.
-A geometry decoder maps action-conditioned latent futures to correlated
-samples of terminal position and heading, allowing the same futures to
-be scored against different goals. On 32 new starts, four support settings
-and two schedules, the adaptive latent selector succeeded in 247/256
-primary-goal cases, versus 234/256 for direct geometry prediction and
-249/256 for a support-aware Bayesian reference. For the short schedule,
-pivoting improved measured success over walking by 32.0 percentage points
-with feedback and 43.8 points with precommitted continuations. Feedback
-improved the selected policy, but anticipating it changed no first-action
-choices on this grid. We distinguish a valuable exploratory movement from
-evidence that its informational benefit caused the robot to select it.
-Physical validation remains prospective.
+A latent geometry planner succeeded in 247/256 primary-goal cases, versus
+234/256 for direct geometry prediction and 249/256 for a Bayesian reference.
+To isolate the role of information, we then varied access to an independent
+previous walk while fixing the target, command schedule and current robot
+state. Across 64 new paired starts, the preview identified the simulated
+support in 128/128 cases. At the primary schedule, a precommitted pivot
+continuation improved from 82/128 to 122/128 with the preview. Yet anticipating
+feedback changed no first-action choices. For the fitted geometry policy,
+we show that pivot advantage is affine in the binary support prior and has
+the same sign at both endpoints within each schedule. A positive measured
+pivot advantage therefore coexists with useful sensor feedback and zero
+observed benefit from anticipating that feedback when choosing the first
+movement. Physical validation remains prospective.
 \end{abstract}
 
 \section{Introduction}
@@ -372,6 +373,103 @@ transfer is limited to one additional target and interpolated simulated
 contacts. Schedules change the commanded walk duration as well as the
 deadline. The experiment identifies policy-specific total branch effects,
 not the isolated mechanical effect of spending 0.5 s on a pivot.
+
+\section{Does prior information change the decision to probe?}
+The previous experiments varied the goal or the schedule. Here we held both
+fixed within each comparison and intervened on what the planner knew before
+the first movement. We committed the
+\href{https://github.com/CLMNTGQ/probe-or-step/blob/cbef1ab90772a6db1995f6f36281160f11263c71/research/prior-intervention/design.json}{design, seeds and primary endpoint}
+before collecting the new test data. Each of 64 new task resets supplied
+both supports, actions, schedules and five continuations (2,560 trajectories).
+A separate paired reset supplied a preview: the final 20 gyro and joint-speed
+samples of a 0.5 s previous walk. The preview carries no current-episode
+time cost. All information channels replay the same current trajectories.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.9\linewidth]{../research/prior-intervention/design.pdf}
+\caption{Prior-information intervention. In the matched channel the previous
+walk shares the current support but uses a different reset. In the independent
+channel the planner knows the two supports were drawn independently. The
+primary comparison holds the deployed continuation rule fixed.}
+\label{fig:prior-design}\end{figure}
+
+Let $S\in\{0,1\}$ encode firm and soft support, $U$ the preview and
+$q=\Pr(S=1\mid U)$. The masked and known-independent channels use $q=1/2$.
+For matched previews a training-only discriminant estimates
+\[
+ q(u)=\frac{\pi\,p(u\mid S=1)}
+ {\pi\,p(u\mid S=1)+(1-\pi)\,p(u\mid S=0)},\qquad \pi=1/2.
+\]
+Let $O_b$ be the early observation after candidate first motion $b$.
+For a common conditional action-value model $Q_b(o,a;q)$ the idealized
+adaptive and committed forecasts have the forms
+\[
+ F_b^A(q)=\mathrm{E}_{O_b\mid q}\!\left[\max_a Q_b(O_b,a;q)\right],
+ \qquad F_b^C(q)=\max_a\mathrm{E}_{O_b\mid q}\!\left[Q_b(O_b,a;q)\right].
+\]
+In implementation we use one residual fold to choose each continuation and a
+disjoint fold to score the resulting choices. The ideal max inequality need
+not hold for measured outcomes of approximate policies. Write $b_A,b_C$ for
+the first actions selected by the two forecasts (ties go to direct motion)
+and $Y_{b,A}$ for the outcome when the same adaptive controller executes
+branch $b$. With $h$ denoting a preview channel, define
+\[
+ T_h=\mathrm{E}[Y_{b_A,A}-Y_{b_C,A}\mid h],
+ \qquad \Psi=T_{\rm matched}-T_{\rm masked}.
+\]
+This contrasts planning for future feedback with merely having access to it
+during execution. Both outcomes are directly scoreable on the paired grid.
+
+\paragraph{Prespecified outcome.}
+The preview identified 128/128 support instances. At 2.2 s, both forecast
+rules selected the pivot in every matched and masked case. Executed with
+feedback, the pivot succeeded in 118/128 cases and walking in 54/128.
+The primary geometric estimate of $\Psi$ was zero. All 64 paired contrasts
+were zero, giving a degenerate conditional bootstrap interval. As a sensitivity
+description, zero of 64 independent reset pairs had any first-action
+switch; the one-sided 95\% exact upper bound for that event under repeated
+independent reset pairs is $1-0.05^{1/64}=4.57\%$. This bounds switch
+frequency under the fixed policy and test distribution, not the population
+interaction across robots. At the secondary 2.6 s schedule both rules
+always walked (128/128 successes). The Bayesian control also had zero
+observed first-action switches due to anticipation. The known-independent
+channel reproduces the masked decisions by construction.
+
+\paragraph{Information changed the continuation.}
+On the primary schedule, a precommitted pivot continuation succeeded in
+82/128 cases with the preview hidden and 122/128 when it was matched.
+The adaptive geometry continuation, which conditions on current motion but
+does not fuse the preview into its terminal decoder, succeeded in 118/128
+under either channel. The preview therefore changed how useful it was to
+wait for feedback. The empirical cost of using the adaptive continuation
+with a matched preview was 4/128. These results concern specified
+approximate controllers; a decision maker free to ignore observations
+could retain the better continuation.
+
+\paragraph{A structural diagnostic (post hoc).}
+For this geometry forecast, $q$ changes the weights of the support scenarios;
+the adaptive continuation mapping within each scenario is fixed. Let $d_s$
+be the fitted pivot-minus-walk gain conditional on support $s$. Then
+\[
+ \widehat\Delta_A(q)=(1-q)d_0+q d_1.
+\]
+With strict opposite endpoint signs the predicted decision boundary is
+$q^*=-d_0/(d_1-d_0)\in(0,1)$. Equal strict signs exclude a reversal for
+every prior. At 2.2 s the endpoints were $+14.1$ and $+95.3$ percentage
+points; at 2.6 s they were $-79.7$ and $-10.9$. These are fitted forecasts,
+not confidence bounds on the true physical gains. This affine argument does
+not apply to a continuation policy that itself updates with $q$. Nor does
+an absence of prior-induced reversals alone prove that $b_A=b_C$; the
+crossed policy evaluation tests the latter empirically.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../research/prior-intervention/prior-response.pdf}
+\caption{Left: measured simulated yaw-rate traces from the first independent
+preview reset on both supports. Center: empirical distributions of the inferred
+soft-support probability across all previews. Right: fitted adaptive pivot
+gain over the full prior range. Dots mark pure supports and the equal mixture.
+The prior changes the predicted margin while preserving its sign.}
+\label{fig:prior-response}\end{figure}
 
 \section{Discussion and physical evaluation}
 Changing the reader's training inputs can recover successful decisions
