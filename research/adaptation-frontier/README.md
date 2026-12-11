@@ -54,7 +54,11 @@ In the reversal candidate, roll success improved from 133/256 with pose
 to 149/256 with pose and trace. Walk success was 152/256 with either
 input. The measured full-information gap had a 95% paired interval of
 −7.8 to +5.9 pp. The predicted switch from walking to rolling was therefore
-unconfirmed on the independent sample.
+unconfirmed on the independent sample. A post hoc check supplied the true
+support to the same fitted continuation table at each fork. At this goal
+that yielded 151/256 for roll and 152/256 for walking. This oracle uses the
+true label with a fixed learned continuation mapping; it does not know
+future outcomes.
 
 The Bayesian full-information first-action selector gained 30.9 pp against
 the development-selected fixed roll, with a 95% interval of +29.7 to +31.9
