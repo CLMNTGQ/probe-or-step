@@ -727,6 +727,33 @@ continuation fork, the gain was \(-0.4\) points
 after the roll did not translate into a confirmed gain from
 anticipating it before the roll.
 
+\subsection{Does reducing the first movement's duration help?}
+We crossed walking and positive roll with first-movement durations of
+0.30 and 0.50~s. The continuation ended at the same absolute time
+(1.70~s), so the short condition spent the recovered 0.20~s on
+additional active continuation. No scenario on the 2,340-cell
+development grid met the prespecified three-point reversal margin.
+At the previous boundary goal, evaluated on 64 fresh starts, the
+Bayesian reference scored 32/256 for the short roll and 44/256 for
+the short walk with full feedback. For the 0.50~s gestures, the full
+roll scored 164/256 against 163/256 for walking, a difference of
+\(0.4\) points (95\% paired interval \([-7.8,8.6]\)). Trace access
+recovered 12 roll successes at 0.50~s. The Bayesian reference selected
+the long roll under both information sets, while the latent predictor
+selected the long walk under both. Neither selector changed its first
+movement when it anticipated the transient.
+
+A post hoc control on 24 discovery starts held the first movement
+at 0.30~s and moved the recovered time from active continuation to the
+terminal hold. The 2.20~s goal deadline and first-movement observations
+were identical. Under hindsight continuation selection the fraction
+of reachable trials rose from 18/96 to 52/96 for walking and from
+14/96 to 58/96 for rolling. Thus the shorter first movement's low
+success under the initial schedule depended in part on forcing the
+controller to spend the recovered time on continued motion. The
+hindsight diagnostic gives a menu ceiling; it does not establish an
+improvement in a deployed first-action policy.
+
 \section{What does the world model contribute?}
 On the primary goal, rolling the latent state forward improved success
 by eight cases relative to reading the current embedding with matched
