@@ -1,0 +1,13 @@
+{
+ "goal_m_deg":[0.15,0.04,25], "tolerance_m_deg":[0.04,10], "seconds":[0.5,1.2,0.5],
+ "gestures":["walk","pivot","lateral"],"velocity_commands":[[0.2,0,0],[0,0,1.0],[0,0.08,0]],"force_control":"paired zero command, mechanics only",
+ "fit":[11000,11024],"scenarios":[11024,11032],"development":[11032,11048],"test":[12000,12064],
+ "development_preview":[10000,10016],"test_preview":[13000,13064],
+ "supports_ms":[20,65],"primary_model":"frozen proprioceptive encoder + regularized Gaussian discriminant in latent space + prior update + per-support primitive successes",
+ "conditions":["masked","matched"],"execution":"adaptive continuation for both first-action rules",
+ "development_gate":"At least one condition has first-action disagreement on >=20% of development pairs and >=5 percentage points realized advantage of anticipating feedback at that condition. The lateral action must be selected by the anticipation rule on at least one such discordant case.",
+ "if_gate_fails":"Report the tested range and stop positive-claim development. Run the predeclared independent replication as a negative feasibility test without changing policy.",
+ "primary_contrast":"selected success under feedback-anticipating first decision minus precommit first decision, same adaptive execution, masked history",
+ "secondary":"matched minus masked anticipation gain, preview-only switching, per-gesture feedback value and cost, raw-sensor Bayes and development-selected uncertainty heuristic",
+ "interval":"paired percentile bootstrap over reset + independent preview pairs, 5000 resamples, seed 1941"
+}
