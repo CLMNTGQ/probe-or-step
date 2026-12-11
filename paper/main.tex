@@ -24,10 +24,11 @@ and 249/256 with a Bayesian reference. Allowing feedback recovered 26
 successes through better continuations. Anticipating that feedback changed
 no first choices in this experiment. In a separate three-gesture test, a
 latent belief planner changed all 128 first choices with history masked,
-yielding two wins and four losses. These paired tests locate the demonstrated
-benefit of latent prediction in choosing how to continue. Whether a world
-model can reliably choose when to acquire information on a physical robot
-remains open.
+yielding two wins and four losses. At a goal selected for a possible reversal, transient feedback recovered
+16 net roll successes in 256 paired trials, while a predicted change in
+the preferred first movement did not replicate on fresh starts.
+These paired tests establish a continuation benefit and leave the
+first-action benefit of anticipating feedback open.
 \end{abstract}
 
 \section{Introduction}
@@ -660,6 +661,71 @@ selector attains identical counts. Roll direction changes the mechanical
 response, but the positive-roll continuation is shared across supports.}
 \label{fig:roll-result}
 \end{figure}
+
+\section{Does the transient change the first movement?}
+We compared walking with a positive body roll while controlling the
+information available at the continuation fork. Both selectors receive
+the post-movement pose, uprightness, clock and continuation menu.
+The full selector also receives the transient gyro and joint trace.
+Let \(V_I(a)\) be realized success with first movement \(a\) and
+information set \(I\), and write
+\(\Delta_I=V_I(\mathrm{roll})-V_I(\mathrm{walk})\).
+The history intervention changes the relative value of the branches by
+\[
+\Delta_F-\Delta_R =
+  [V_F(\mathrm{roll})-V_R(\mathrm{roll})]
+ -[V_F(\mathrm{walk})-V_R(\mathrm{walk})].
+\]
+The reversal criterion is \(\Delta_R<0<\Delta_F\).
+
+The discrete-context reference marginalizes continuation success over a
+posterior for each imagined response, maximizes over continuations, and
+then averages over possible responses before the first action.
+The likelihood fit and response dictionary use disjoint subsets of
+24 fit starts. A trajectory predictor replaces the empirical
+continuation score with goal scoring on decoded samples from a
+12-dimensional, action- and context-conditioned trajectory model.
+Both methods use the same response dictionary and likelihoods.
+
+We searched 2,340 goal--prior pairs on 16 development starts and found
+two candidates that met a two-point reversal margin in both forecasts
+and observed branch values. We froze three regimes, including one
+reversal candidate, before collecting 64 independent reset seeds
+crossed with the four familiar contact conditions. Table~\ref{tab:frontier}
+reports the reference's branch values. Each row scores 256 outcomes per
+first movement; uncertainty is clustered by reset.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Frozen regime & Pose only & Pose and trace & Full forecast \\
+\midrule
+Walking favored              & $-92.6$ & $-92.6$ & $-96.8$ \\
+Roll already favored         & $+88.7$ & $+89.8$ & $+89.5$ \\
+Candidate trace reversal     & $-7.4$  & $-1.2$  & $+2.1$ \\
+\bottomrule
+\end{tabular}
+\caption{Roll minus walking success, in percentage points. The first two
+columns report observed branch differences on fresh starts. The forecast
+was frozen before collection.}
+\label{tab:frontier}
+\end{table}
+
+In the candidate reversal, trace access improved roll success from
+133/256 to 149/256 while walking remained at 152/256. The observed full
+gap was \(-1.2\) points (95\% paired reset-bootstrap interval
+\([-7.8,5.9]\)). The latent comparator forecast an even more negative
+full gap (\(-17.1\) points); it selected walking with either information
+set. Across the three equally weighted goals, the reference's adaptive
+first-action selector gained 30.9 points over the development-selected
+fixed roll, with full continuation feedback for both. Almost all of the
+gain came from the goal that clearly favored walking. Against a
+pose-only first-action selector that also receives the trace at the
+continuation fork, the gain was \(-0.4\) points
+(\([-2.6,2.0]\)). Thus the observed improvement from using the trace
+after the roll did not translate into a confirmed gain from
+anticipating it before the roll.
 
 \section{What does the world model contribute?}
 On the primary goal, rolling the latent state forward improved success
