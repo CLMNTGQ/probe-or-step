@@ -1,0 +1,5 @@
+model,channel,n,switches,switched_to_lateral,anticipate,commit,heuristic,heuristic_success,choose_walk,choose_pivot,choose_lateral
+latent,masked,128,128,0,124,126,pivot,124,0,128,0
+latent,matched,128,47,0,124,124,pivot,124,0,128,0
+raw,masked,128,128,0,124,126,lateral,126,0,128,0
+raw,matched,128,24,17,124,124,pivot,124,0,71,57

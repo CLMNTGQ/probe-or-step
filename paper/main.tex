@@ -10,23 +10,22 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-When should a biped spend its first movement testing its footing? We estimate
-the success difference between pivoting and walking directly, allowing both
-branches to use subsequent sensor feedback. We restore matched MicroDuck
-states in MuJoCo to execute both first movements and five continuations.
+When should a biped spend its first movement testing its footing? We restore
+matched MicroDuck states in MuJoCo to execute alternative first movements
+and five continuations, allowing ordinary walking to provide feedback too.
 A latent geometry planner succeeded in 247/256 primary-goal cases, versus
 234/256 for direct geometry prediction and 249/256 for a Bayesian reference.
-To isolate the role of information, we then varied access to an independent
-previous walk while fixing the target, command schedule and current robot
-state. Across 64 new paired starts, the preview identified the simulated
-support in 128/128 cases. At the primary schedule, a precommitted pivot
-continuation improved from 82/128 to 122/128 with the preview. Yet anticipating
-feedback changed no first-action choices. For the fitted geometry policy,
-we show that pivot advantage is affine in the binary support prior and has
-the same sign at both endpoints within each schedule. A positive measured
-pivot advantage therefore coexists with useful sensor feedback and zero
-observed benefit from anticipating that feedback when choosing the first
-movement. Physical validation remains prospective.
+In a two-movement experiment a previous walk identified the support in
+128/128 cases, yet anticipating feedback changed no first choices.
+We then added a lateral command and a belief filter combining prior and
+current proprioception. On 64 fresh paired resets with the preview masked,
+anticipation switched all 128 first decisions from lateral motion to pivoting.
+With identical adaptive execution, success changed from 126/128 to 124/128
+($-1.6$ percentage points; paired 95\% interval $[-5.5,2.3]$). Feedback
+after the pivot itself recovered 54 successes over a fixed continuation.
+The observed value of responding after a movement can thus be large even
+when anticipating it changes decisions without improving net task success.
+Physical validation remains prospective.
 \end{abstract}
 
 \section{Introduction}
@@ -470,6 +469,72 @@ soft-support probability across all previews. Right: fitted adaptive pivot
 gain over the full prior range. Dots mark pure supports and the equal mixture.
 The prior changes the predicted margin while preserving its sign.}
 \label{fig:prior-response}\end{figure}
+
+\section{Can a lateral command make exploration worthwhile?}
+We added one first command (0.08 m/s lateral for 0.5 s), preserving the
+target, 2.2 s schedule and five continuations. A zero command supplied a
+mechanical reference; it was excluded from the planning menu. An additional
+128 previous walks supplied independent matched preview observations. The
+\href{https://github.com/CLMNTGQ/probe-or-step/blob/47690f3e8e2bf8d2f1d397044e62c2fcfbc14bb9/research/weight-shift/design.json}{frozen design}
+specified an independent feasibility replication even if development failed
+to show a useful switch to the lateral action. Development did fail that
+criterion. We retained the original command and controller for the test.
+
+\paragraph{Belief update.} Let $q$ denote the probability of the soft
+support from the preview (one half if masked). For gesture $b$ the frozen
+proprioceptive encoder supplies the final 20-sample embedding $z_b$.
+A regularized discriminant fitted with balanced support labels provides
+log likelihood ratios $\ell_b$. Given a realized or imagined observation,
+\[
+  q_b=\sigma(\operatorname{logit}(q)+\ell_b(z_b)),\quad
+  Q_b(a,z_b;q)=(1-q_b)r_{0ba}+q_b r_{1ba}.
+\]
+Here $r_{sba}$ is the Beta-smoothed empirical success of a continuation
+conditional on support, gesture and action. This discrete support model
+uses the latent encoder for sensing and fitted outcome tables for planning.
+The masked/matched preview classifier uses the same raw sensor summaries
+for both compared encoders. We fit on 24 starts and integrate over eight
+separate imagined-observation starts. Both planning rules receive the
+same posterior, candidate outcomes and integration budget; their first
+decisions use committed versus observation-contingent continuation values.
+Execution always updates its belief. A channel-specific constant gesture
+selected on the development split provides a simple comparator.
+
+\paragraph{Manipulation check.}
+At each control tick we summed the floor-normal contact force over each
+sole. Relative to the paired zero-command trace, the mean RMS difference
+in the left foot's share of normal load was 2.21 percentage points under
+the lateral command, 3.40 under walking and 8.35 under pivoting. The
+mean lateral-command endpoint displacement was 0.038 cm; the zero-command
+reference drifted 0.046 cm. Thus the lateral velocity request produced a
+small contact perturbation under the frozen gait. These measurements do
+not establish a substantial deliberate load transfer on hardware.
+
+\paragraph{Independent test.}
+On 64 test starts and two supports (1,920 task trajectories), the latent
+planner with masked preview predicted success probabilities of 96.2\%
+for adaptive pivoting and 94.1\% for the adaptive lateral branch.
+The committed forecast ranked the lateral command first. Anticipating
+feedback changed all 128 first actions from lateral to pivot; both rules
+then had access to the actual observations. There were two paired wins,
+four losses and 122 ties ($-1.56$ points, paired reset-bootstrap 95\%
+interval $[-5.47,2.34]$). Conditioning on pivot alone, adaptive
+continuations succeeded in 124/128 cases versus 70/128 with a fixed
+continuation. Conditioning on the lateral action, both achieved 126/128.
+A matched preview reduced first-action switches to 47/128, with identical
+success (124/128). A raw-feature belief filter yielded the same masked
+aggregate success, as did a development-selected constant pivot with
+the latent adaptive controller. These results condition on the tested
+gesture, one target, a single fit and two simulated surfaces.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../research/weight-shift/gesture-test.pdf}
+\caption{Held-out three-gesture test. A: left-sole normal-load share
+relative to the paired zero-command trace. B: trunk endpoint displacement
+from the shared start. C: first-action choices of the two latent forecast
+rules with the preview masked. Both execute the same adaptive continuation
+policy after the first movement.}
+\end{figure}
 
 \section{Discussion and physical evaluation}
 Changing the reader's training inputs can recover successful decisions

@@ -1,0 +1,5 @@
+model,channel,win,loss,tie,first_changed
+latent,masked,2,4,122,128
+latent,matched,0,0,128,47
+raw,masked,2,4,122,128
+raw,matched,0,0,128,24
