@@ -1,10 +1,10 @@
 # Probe or Step
 
-**When is an exploratory step worth taking? Measuring the decision value of interaction on a real biped.**
+**When Is an Exploratory Step Worth Taking? Testing an Action-Conditioned World Model on MicroDuck**
 
-Research and implementation · 11 December 2026 · MuJoCo experiments and prospective physical evaluation
+MicroDuck can walk immediately or spend its first movement testing the support. A frozen world model encodes gyro and joint measurements, predicts the consequences of candidate commands in latent space, and scores the predicted terminal poses against a target. We test two decisions separately. Does imagination improve the next command after sensing? Can the planner foresee that benefit early enough to choose a diagnostic gesture?
 
-A MicroDuck must walk towards a target, turn and stop within a specified position and heading tolerance before a deadline. The support under its feet is uncertain. Before moving, a world model predicts the benefit of a short diagnostic motion over starting immediately. The same floor and target can justify different decisions when the required precision changes. This project will test whether that predicted benefit agrees with physical experiments and improves the robot's decisions.
+On the primary simulated goal, the latent rollout planner succeeded in 247/256 cases, compared with 239/256 using the same encoder without a rollout, 234/256 for direct geometry prediction and 249/256 for the Bayesian reference. Feedback recovered 26 successes through continuation choices. Anticipating that feedback changed no first choices in this experiment. Physical transfer remains an open test.
 
 **Body-roll diagnostic.** [Simulation illustration, value decomposition and paired development results](research/roll-probe/README.md)
 

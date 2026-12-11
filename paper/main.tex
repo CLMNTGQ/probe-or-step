@@ -4,30 +4,30 @@
 \usepackage{amsmath,amssymb,booktabs,graphicx,pgfplots,hyperref}
 \pgfplotsset{compat=1.17}
 \hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal}
-\title{When Is an Exploratory Step Worth Taking?\\Forecasting the Value of Probing in Simulated Biped Locomotion}
+\title{When Is an Exploratory Step Worth Taking?\\Testing an Action-Conditioned World Model on MicroDuck}
 \author{Working manuscript}
 \date{11 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-When should a biped spend its first movement testing its footing? We restore
-matched MicroDuck states in MuJoCo to execute alternative first movements
-and five continuations, allowing ordinary walking to provide feedback too.
-A latent geometry planner succeeded in 247/256 primary-goal cases, versus
-234/256 for direct geometry prediction and 249/256 for a Bayesian reference.
-In a two-movement experiment a previous walk identified the support in
-128/128 cases, yet anticipating feedback changed no first choices.
-We then added a lateral command and a belief filter combining prior and
-current proprioception. On 64 fresh paired resets with the preview masked,
-anticipation switched all 128 first decisions from lateral motion to pivoting.
-With identical adaptive execution, success changed from 126/128 to 124/128
-($-1.6$ percentage points; paired 95\% interval $[-5.5,2.3]$). Feedback
-after the pivot itself recovered 54 successes over a fixed continuation.
-The observed value of responding after a movement can thus be large even
-when anticipating it changes decisions without improving net task success.
-In a signed body-roll development study, the support was identifiable after
-every gesture, yet both supports favored the same continuation after rolling.
-Physical validation remains prospective.
+Can a world model predict when a biped should spend its first movement
+testing its footing? We evaluate an action-conditioned latent dynamics
+model on paired MicroDuck trajectories in MuJoCo. From a short
+proprioceptive window, the model rolls candidate commands forward in
+representation space. A decoder maps each imagined outcome to terminal
+pose and uprightness so the same forecasts can score different goals.
+On the primary target, the planner succeeded in 247/256 cases, compared
+with 239/256 when the decoder received the current embedding without a
+rollout (paired difference $+3.1$ percentage points, 95\% reset-bootstrap
+interval $[0.8,5.9]$), 234/256 with direct sensor-to-geometry prediction
+and 249/256 with a Bayesian reference. Allowing feedback recovered 26
+successes through better continuations. Anticipating that feedback changed
+no first choices in this experiment. In a separate three-gesture test, a
+latent belief planner changed all 128 first choices with history masked,
+yielding two wins and four losses. These paired tests locate the demonstrated
+benefit of latent prediction in choosing how to continue. Whether a world
+model can reliably choose when to acquire information on a physical robot
+remains open.
 \end{abstract}
 
 \section{Introduction}
@@ -35,12 +35,59 @@ Suppose a robot needs to turn and stop inside a marked region. A short pivot cou
 
 Dual control accounts for this dependence of future decisions on observations \cite{dual}. Task-oriented exploration can identify the dynamics that matter for pouring and dragging \cite{liang}. Poke and Strike uses a privileged policy's sensitivity to estimation errors and an uncertainty-based stopping rule \cite{aoyama}. SPI-Active optimizes the informativeness of commands for legged system identification \cite{spi}. Our empirical question concerns the signed gain forecast for a particular goal. Would a controller that predicts ten additional successes per hundred attempts by probing actually realize that gain on independently randomized runs? Changing the goal tolerance while holding the physical setup fixed tests whether the forecast captures decision value.
 
-We examine these capabilities in two experiments. The first varies goal
-tolerances while retaining one movement schedule. The second keeps the
-primary target fixed and varies the walking schedule and continuation menu.
-An exact two-stage example distinguishes the cost of choosing the probe from
-the benefit of observing its outcome. We use repeated simulator states to
-measure policy-specific branch effects. Physical trials are planned.
+We test two uses of a world model at different decision times. Once a
+foot has moved, does rolling the observed state forward under candidate
+commands improve the next command? Before the foot moves, can the planner
+anticipate this benefit well enough to choose between probing and walking?
+A controller can succeed at the first task even when it fails at the second.
+We evaluate both on restored simulator states, so each choice can be scored
+against the outcome of its alternative. The signed-roll experiment tests
+whether identifying the support could change the best command in the first
+place.
+
+\paragraph{What the world model predicts.}
+Figure~\ref{fig:wm-overview} summarizes the latent geometry planner.
+Let $o_b$ be the 20-tick sensor window following first movement $b$.
+The encoder $E$ maps it to a 24-dimensional state. For a continuation
+command sequence $u_{1:K}$, the frozen transition $F$ predicts
+\[
+ z_0=E(o_b),\qquad \hat z_{k+1}=F(\hat z_k,u_{k+1}),\quad
+ \hat z_0=z_0,\qquad
+ \hat p_g(u\mid o_b)=\Pr_{\varepsilon}
+ \!\left[D_u(\hat z_K)+\varepsilon\in\mathcal G_g\right].
+\]
+Here $D_u$ decodes the final ten planar poses and minimum uprightness,
+$\varepsilon$ is sampled from held-out calibration residuals, and
+$\mathcal G_g$ is the goal's success region. The latent transition was
+trained to predict future embeddings of proprioception. Geometry labels
+fit the decoder separately. Before moving, we evaluate candidate first
+movements over empirical sensor windows collected on separate scenario
+starts. After moving, the robot's actual sensor window replaces those
+scenarios in the continuation decision. In this planner the first-window
+distribution is empirical; the learned dynamics roll forward from each
+window. No model weights change during evaluation.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,
+ stage/.style={draw=teal!65!black,rounded corners,align=center,inner sep=5pt},
+ flow/.style={->,thick,teal!65!black}]
+\node[stage] (prior) at (-3.35,1.15) {Before moving\\Scenario windows for each gesture};
+\node[stage] (real) at (3.35,1.15) {After moving\\Observed gyro and joint window};
+\node[stage] (encode) at (0,0) {Encode a 24-dimensional state};
+\node[stage] (roll) at (-3.5,-1.15) {Roll forward under each\\candidate continuation};
+\node[stage] (decode) at (3.5,-1.15) {Decode terminal geometry\\and score the goal};
+\draw[flow] (prior.south) -- (encode.north west);
+\draw[flow] (real.south) -- (encode.north east);
+\draw[flow] (encode.south west) -- (roll.north);
+\draw[flow] (roll.east) -- (decode.west);
+\end{tikzpicture}
+\caption{The same frozen transition evaluates continuations before and
+after the first movement. Beforehand, scenario scores are averaged to rank
+gestures. At execution, the observed window determines which continuation
+to send to the gait controller. The fork-only ablation bypasses the
+transition and fits the same type of decoder on the encoded window.}
+\label{fig:wm-overview}
+\end{figure}
 
 \section{The pre-action prediction}
 Let $x=(h,g)$ contain the history available before the first movement and a goal specifying terminal pose, tolerances, dwell time and deadline. Let $Y=1$ indicate that the robot reaches the goal and completes its dwell on time. Fix the downstream policies, sensing interfaces and compute budget. Define $V_b(x)=\mathrm{E}[Y_b\mid x]$ for assignment to branch $b$. We consider a direct adaptive movement ($D$), a probe with its full sensory history ($P$), and the identical probe with reduced feedback ($R$). Our two estimands are
@@ -614,7 +661,22 @@ response, but the positive-roll continuation is shared across supports.}
 \label{fig:roll-result}
 \end{figure}
 
-\section{Discussion and physical evaluation}
+\section{What does the world model contribute?}
+On the primary goal, rolling the latent state forward improved success
+by eight cases relative to reading the current embedding with matched
+geometry labels. On the second goal the gap was one case in 256.
+The same predictions could be reused for a different target, but the
+advantage of the transition depended on which terminal poses counted
+as success. The Bayesian reference matched or exceeded the latent
+planner on both goals. The body-roll development study sharpens the
+interpretation: the two supports were distinguishable from either roll,
+yet a fixed continuation already succeeded after positive roll on every
+development start. Even perfect identification offered no further success
+on that branch. A physical test of first-action planning should therefore
+include regimes requiring different continuations and compare against a
+reactive controller with the same observations and deadline.
+
+\paragraph{Representation and readout.}
 Changing the reader's training inputs can recover successful decisions
 without updating the encoder or transition model. The preferred reader
 combination varies by schedule and support. Training on predictions can
