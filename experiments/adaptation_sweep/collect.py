@@ -18,9 +18,12 @@ FIRST = [((0.20, 0, 0), 0), ((0, 0, 0), np.deg2rad(10)),
 CONDITIONS = [(tau, scale) for tau in (20, 65) for scale in (0.6, 1.0)]
 
 
-def collect(bench, seed, out, gestures=None, first_ticks=25):
+def collect(bench, seed, out, gestures=None, first_ticks=25, continuation_ticks=None):
     if gestures is None:
         gestures = FIRST
+    if continuation_ticks is None:
+        continuation_ticks = 85 - first_ticks
+    hold_ticks = 110 - first_ticks - continuation_ticks
     bench.p.body_cmd[:] = 0
     sole = [bench.m.geom(s + "_foot_collision").id for s in ["left", "right"]]
     bench.record_tick = None
@@ -80,8 +83,8 @@ def collect(bench, seed, out, gestures=None, first_ticks=25):
             fork = bench.snapshot()
             for u in ACTIONS:
                 bench.restore(fork)
-                m, _ = bench.run(u, 85 - first_ticks)
-                h, _ = bench.run((0, 0, 0), 25)
+                m, _ = bench.run(u, continuation_ticks)
+                h, _ = bench.run((0, 0, 0), hold_ticks)
                 z = np.concatenate((p, m, h))
                 z[:first_ticks, :2] = z[:first_ticks, :2] @ basis.T + origin
                 z[:first_ticks, 2] += yaw
@@ -112,9 +115,12 @@ if __name__ == "__main__":
         cli.add_argument("--" + key, type=int, required=True)
     cli.add_argument("--first-ticks", type=int, choices=(15, 25), default=25)
     cli.add_argument("--walk-and-roll", action="store_true")
+    cli.add_argument("--continuation-ticks", type=int, choices=(60, 70))
     args = cli.parse_args()
+    if args.continuation_ticks is not None and args.first_ticks + args.continuation_ticks > 85:
+        cli.error("The schedule must leave at least 25 hold ticks")
     args.out.mkdir(exist_ok=True, parents=True)
     bench = Bench(args.rl.resolve(), args.walk)
     for seed in range(args.start + args.shard, args.start + args.count, args.shards):
         gestures = FIRST[:2] if args.walk_and_roll else FIRST
-        collect(bench, seed, args.out, gestures, args.first_ticks)
+        collect(bench, seed, args.out, gestures, args.first_ticks, args.continuation_ticks)
