@@ -16,7 +16,10 @@ ACTIONS = json.loads(
 FIRST = [(0.20, 0, 0), (0, 0, 1.0), (0, 0.08, 0)]
 
 
-def collect(bench, seed, out):
+def collect(bench, seed, out, gestures=None):
+    if gestures is None:
+        gestures = [(cmd, 0.0) for cmd in FIRST]
+    bench.p.body_cmd[:] = 0
     sole = [bench.m.geom(s + "_foot_collision").id for s in ["left", "right"]]
     bench.record_tick = None
     start = bench.reset(seed)
@@ -30,7 +33,7 @@ def collect(bench, seed, out):
     all_dwell = []
     all_up = []
     for support in [20, 65]:
-        for cmd in [*FIRST, (0, 0, 0)]:
+        for index, (cmd, roll) in enumerate([*gestures, ((0, 0, 0), 0.0)]):
             bench.restore(start)
             bench.m.geom_solref[bench.floor] = [support / 1000, 1]
             obs = []
@@ -56,6 +59,7 @@ def collect(bench, seed, out):
                             f[j] += w[0]
                 load.append(f)
 
+            bench.p.body_cmd[3] = roll
             bench.record_tick = record
             p, _ = bench.run(cmd, 25)
             bench.record_tick = None
@@ -64,7 +68,8 @@ def collect(bench, seed, out):
             p[:, :2] = (p[:, :2] - origin) @ basis
             p[:, 2] = np.arctan2(np.sin(p[:, 2] - yaw), np.cos(p[:, 2] - yaw))
             all_pose.append(p)
-            if cmd == (0, 0, 0):
+            bench.p.body_cmd[:] = 0
+            if index == len(gestures):
                 continue
             fork = bench.snapshot()
             for u in ACTIONS:
