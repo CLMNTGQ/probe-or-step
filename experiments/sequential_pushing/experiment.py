@@ -101,8 +101,8 @@ def rollout(model, world, initial, later, cue_prior, goals, noise, first,
         context = initial if t < 4 else later
         goal = goals[:, t // 2]
         if switch and t == 4:
-            belief = (1 - belief) / 3
-            alternate = (1 - alternate) / 3
+            belief = (1 - belief) / (belief.shape[1] - 1)
+            alternate = (1 - alternate) / (alternate.shape[1] - 1)
         if informed:
             belief = np.eye(4)[context]
         if t == 0 and first is not None:
@@ -129,20 +129,24 @@ def rollout(model, world, initial, later, cue_prior, goals, noise, first,
     return np.stack(horizons, 1), np.stack(counts, 1)
 
 
-def plans(model, goal, belief, switch, key):
+def plan_scores(model, goal, belief, switch, key):
     # All first commands receive the same future draws. The model anticipates
     # a possible change at the midpoint only when the scenario announces it.
     rng = np.random.default_rng(4400 + key)
     n = 384
-    state = rng.choice(4, n, p=belief)
-    later = (state + rng.integers(1, 4, n)) % 4 if switch else state
+    state = rng.choice(len(belief), n, p=belief)
+    later = (state + rng.integers(1, len(belief), n)) % len(belief) if switch else state
     args = (model, model, state, later, np.tile(belief, (n, 1)), np.tile(goal, (n, 1)),
             rng.normal(size=(n, 8, 3)))
     scores = []
     for masked in (False, True):
         scores.append(np.stack([rollout(*args, a, mask=masked, switch=switch)[0].mean(0)
                                 for a in range(len(COMMANDS))]))
-    full, reduced = scores
+    return scores
+
+
+def plans(model, goal, belief, switch, key):
+    full, reduced = plan_scores(model, goal, belief, switch, key)
     return [int(full[:, -1].argmax()), int(reduced[:, -1].argmax()),
             int(full[:PROBE, -1].argmax())], float(full[PROBE,-1] - full[:PROBE,-1].max())
 
