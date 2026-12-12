@@ -73,3 +73,9 @@ Applied [JEPA lots 0 and 1](JEPA_PLAN.md). [Archive diagnostics and synthetic me
 The user approved a separate development diagnostic on action consequences, recoverability and dynamics transfer. [Results and controls](CONSEQUENCES.md) cover 40 small neural fits, 6,144 replayed and 8,192 fresh walking branches. The JEPA-style rollout passes the original pushing screen but loses to a post hoc physics grid. On shifted walking floors it succeeds in 9.38% of cases against 54.69% for a fixed sequence. The failure occurs at different command stages. Retain the failed walking comparison and both discrete and continuous physics results.
 
 **STOP for review.** No purchase-model training, test allocation, freeze, manuscript change or higher score.
+
+## 2026-12-12 · Phase 3 · One feedback update
+
+The user approved adapting the state after the first command. [Paired suffix comparison](FEEDBACK.md) reconstructs all ten original predictors and reuses the inspected development banks. Under shift the error update changes walking success by −3.44 points and pushing by +2.17. Neither clears the feedback criteria. The pushing grid with privileged physics gains 3.39 points from the same observation. [Additional diagnostics](feedback_check.json) record rescues, spoiled successes and within-setting rankings.
+
+**STOP for review.** No new task, primary, freeze, test collection, manuscript edit or score increase.

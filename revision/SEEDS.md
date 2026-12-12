@@ -71,3 +71,9 @@ Consumed all 64 walking development starts. ID 2026122100 also served for prefli
 Reuse 2026121900–2026121947 solely for training and sensor recovery. Reserve 2026122200–2026122231 for walking development validation. Reserve [20261212,3,0,160–179] for this diagnostic. Use 160 for training pulse noise, 161 for validation noise, 162–166 for five training initializations, 167–168 for paired descriptive resampling. No test allocation.
 
 Consumed all 32 reserved validation starts. Preflight replay used 2026121900. Independent sensor-window checks reused 2026121900, 2026122200 and 2026122231. Streams 160–168 used as specified. Training seeds 265892955, 766225661, 1632150836, 1668660879 and 2010924130 were shared across tasks and neural methods. Same-seed replays verify integrity only. Keep 169–179 reserved.
+
+## Phase 3 amendment 11 · feedback replay
+
+Reuse only amendment 10 train and development validation observations, archived initializations 162–166 and pulse streams 160–161. Reserve 180–184 for paired adapter and recurrent fits and 185–186 for paired intervals in the same [20261212,3,0,stream] namespace. No new test or simulation IDs.
+
+Used streams 180–184 (662962742, 154680447, 1097715667, 2116454434, 1615371594) and 185–186. Same-seed replay is for internal verification. No additional starts were collected.

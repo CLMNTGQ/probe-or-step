@@ -1,9 +1,10 @@
 # Measurement timing in simulation
 
-**Current status.** [The consequence study](CONSEQUENCES.md) found poor walking transfer and a pushing advantage sensitive to the physics reference. The measurement purchase study remains on hold.
+**Current status.** [The feedback study](FEEDBACK.md) did not establish reliable recovery through prediction error. Measurement purchase remains on hold.
 
 | Question | Record |
 |---|---|
+| Can feedback rescue the plan? | [One update](FEEDBACK.md) · [Paired results](FEEDBACK_TABLES.md) |
 | Which command prevents recovery? | [Consequence prediction](CONSEQUENCES.md) · [Tables](CONSEQUENCE_TABLES.md) |
 | Does prior load order improve timing? | [JEPA plan](JEPA_PLAN.md) · [Memory results](MEMORY.md) · [Earlier contact study](PREFIX.md) |
 | Does correction remain possible? | [Recovery screen and reproduction](RECOVERY.md) |

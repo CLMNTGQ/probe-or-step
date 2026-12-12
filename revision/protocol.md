@@ -162,3 +162,7 @@ See [same packet, one decision later](TIMING.md) for the pilot design before col
 ## Amendment 10 · Predicting loss of recoverability
 
 [Development specification](CONSEQUENCES.md) for action-dependent forecasts under parameter shift. This is separate from the stopped purchase experiment. No freeze.
+
+## Amendment 11 · One feedback update
+
+[Exploratory suffix replanning](FEEDBACK.md) uses previously inspected development data and fixed first commands. No new primary or freeze.

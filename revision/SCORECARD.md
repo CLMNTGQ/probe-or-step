@@ -36,3 +36,7 @@ The [contact prefix comparison](PREFIX.md) does not establish a robust planning 
 ## Phase 3 · Action consequences
 
 [The transfer diagnostic](CONSEQUENCES.md) uses five paired initializations and resamples fits and starts. Its shifted walking result fails, while the pushing comparison depends on the physical reference. The six baseline ratings remain provisional. No confirmatory evidence, independent reproduction or hardware trial.
+
+## Phase 3 · One feedback update
+
+[Paired feedback replay](FEEDBACK.md) leaves the six ratings unchanged. The learned state update does not establish robust adaptation under shift. A known-physics controller benefits from the second pushing packet on these reused simulation settings. The evidence remains exploratory and lacks independent replication.

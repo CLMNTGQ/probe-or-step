@@ -52,7 +52,7 @@ class Predictor(nn.Module):
         return logits,states,start
 
 
-def train(bank,name,seed):
+def train(bank,name,seed,*,return_model=False):
     x,y,future,v,_ = bank
     size = y[0].shape[-1]
     mu,sd = x.mean((0,1,2)),x.std((0,1,2)).clip(1e-8)
@@ -101,6 +101,8 @@ def train(bank,name,seed):
         rolled = np.roll(np.arange(size**3).reshape((size,)*3),1,axis=(0,1,2)).ravel()
         change = np.abs(pred[-1]-pred[-1][...,rolled]).mean()
         diagnostic = np.array([sum(p.numel() for p in model.parameters()),z.std(0).mean(),rank,change])
+    if return_model:
+        return pred,diagnostic,model,target
     return pred,diagnostic
 
 
