@@ -12,3 +12,11 @@ The baseline scores below are the author's supplied assessment, retained provisi
 | Reproducibility | 3 | Archived rows regenerate the primary estimate. Missing individual pushing outcomes, training banks and force measurements prevent full regeneration from archives. No independent clean-clone reproduction yet. |
 
 All evidence concerns simulation. See [audit](AUDIT.md) and [ledger](claims.csv).
+
+## Phase 3 checkpoint
+
+The table above records the initial assessment. A is now the sole primary question and B is secondary. Retain the provisional scores until the article and evidence change. The new walking screen failed, pushing passed only with imposed packet losses, joint power is unknown and independent review has not occurred. See [development findings](protocol.md).
+
+## Phase 3 · Measurement access
+
+A1 is the selected primary. [The menu study](MENUS.md) gives no basis to raise the initial scores. A calibrated simple baseline approaches Bayesian utility. Seven pushing model pools fail the eligibility gate, and transfer beyond known primitives is untested. Independent review, a frozen protocol, full replication and the manuscript rewrite are pending.

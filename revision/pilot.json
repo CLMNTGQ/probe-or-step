@@ -1,0 +1,441 @@
+{
+  "walk": {
+    "choice": [
+      "turn25",
+      4,
+      10
+    ],
+    "design_rank": [
+      0.0,
+      0.09375,
+      -0.59375
+    ],
+    "native": {
+      "branches": [
+        {
+          "raw": 0.984375,
+          "decoding": 0.984375,
+          "constant": 1.0,
+          "oracle": 1.0,
+          "gain": 0.0,
+          "optimal": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "disjoint": false,
+          "policy": 1.0,
+          "oracle_over_policy": 0.0
+        },
+        {
+          "raw": 1.0,
+          "decoding": 1.0,
+          "constant": 0.578125,
+          "oracle": 0.65625,
+          "gain": 0.078125,
+          "optimal": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "disjoint": true,
+          "policy": 0.65625,
+          "oracle_over_policy": 0.0
+        }
+      ],
+      "net": [
+        -0.35375,
+        -0.74375
+      ],
+      "original": {
+        "branches": [
+          {
+            "raw": 0.984375,
+            "decoding": 0.984375,
+            "constant": 1.0,
+            "oracle": 1.0,
+            "gain": 0.0,
+            "optimal": [
+              [
+                1
+              ],
+              [
+                1
+              ]
+            ],
+            "disjoint": false,
+            "policy": 1.0,
+            "oracle_over_policy": 0.0
+          },
+          {
+            "raw": 1.0,
+            "decoding": 1.0,
+            "constant": 0.578125,
+            "oracle": 0.65625,
+            "gain": 0.078125,
+            "optimal": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "disjoint": true,
+            "policy": 0.65625,
+            "oracle_over_policy": 0.0
+          }
+        ],
+        "net": [
+          -0.35375,
+          -0.74375
+        ]
+      },
+      "precision": {
+        "cells": [
+          2048,
+          0,
+          0
+        ],
+        "mean": 0.0,
+        "distinct_starts_with_nonzero_d": 0,
+        "status": "unidentified"
+      }
+    },
+    "intermittent": {
+      "branches": [
+        {
+          "raw": 0.984375,
+          "decoding": 0.6937500000000001,
+          "constant": 1.0,
+          "oracle": 1.0,
+          "gain": 0.0,
+          "optimal": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "disjoint": false,
+          "policy": 1.0,
+          "oracle_over_policy": 0.0
+        },
+        {
+          "raw": 1.0,
+          "decoding": 0.9500000000000001,
+          "constant": 0.578125,
+          "oracle": 0.65625,
+          "gain": 0.078125,
+          "optimal": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "disjoint": true,
+          "policy": 0.6484375000000001,
+          "oracle_over_policy": 0.007812499999999889
+        }
+      ],
+      "net": [
+        -0.3615624999999999,
+        -0.7515624999999999
+      ],
+      "original": {
+        "branches": [
+          {
+            "raw": 0.984375,
+            "decoding": 0.6937500000000001,
+            "constant": 1.0,
+            "oracle": 1.0,
+            "gain": 0.0,
+            "optimal": [
+              [
+                1
+              ],
+              [
+                1
+              ]
+            ],
+            "disjoint": false,
+            "policy": 1.0,
+            "oracle_over_policy": 0.0
+          },
+          {
+            "raw": 1.0,
+            "decoding": 0.9500000000000001,
+            "constant": 0.578125,
+            "oracle": 0.65625,
+            "gain": 0.078125,
+            "optimal": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "disjoint": true,
+            "policy": 0.6484375000000001,
+            "oracle_over_policy": 0.007812499999999889
+          }
+        ],
+        "net": [
+          -0.3615624999999999,
+          -0.7515624999999999
+        ]
+      },
+      "precision": {
+        "cells": [
+          2048,
+          0,
+          0
+        ],
+        "mean": 0.0,
+        "distinct_starts_with_nonzero_d": 0,
+        "status": "unidentified"
+      }
+    }
+  },
+  "push": {
+    "choice": 0.13,
+    "design_rank": [
+      0.5,
+      1.0,
+      -0.0
+    ],
+    "native": {
+      "branches": [
+        {
+          "raw": 0.98828125,
+          "decoding": 0.98828125,
+          "constant": 0.5,
+          "oracle": 1.0,
+          "gain": 0.5,
+          "optimal": [
+            [
+              0
+            ],
+            [
+              2
+            ]
+          ],
+          "disjoint": true,
+          "policy": 0.98828125,
+          "oracle_over_policy": 0.01171875
+        },
+        {
+          "raw": 0.9931640625,
+          "decoding": 0.9931640625,
+          "constant": 0.5,
+          "oracle": 1.0,
+          "gain": 0.5,
+          "optimal": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "disjoint": true,
+          "policy": 0.9931640625,
+          "oracle_over_policy": 0.0068359375
+        }
+      ],
+      "net": [
+        -0.0051171875,
+        -0.3951171875
+      ],
+      "precision": {
+        "cells": [
+          32768,
+          0,
+          0
+        ],
+        "mean": 0.0,
+        "distinct_starts_with_nonzero_d": 0,
+        "status": "unidentified"
+      }
+    },
+    "intermittent": {
+      "branches": [
+        {
+          "raw": 0.98828125,
+          "decoding": 0.6953125,
+          "constant": 0.5,
+          "oracle": 1.0,
+          "gain": 0.5,
+          "optimal": [
+            [
+              0
+            ],
+            [
+              2
+            ]
+          ],
+          "disjoint": true,
+          "policy": 0.6953125,
+          "oracle_over_policy": 0.3046875
+        },
+        {
+          "raw": 0.9931640625,
+          "decoding": 0.9438476562500001,
+          "constant": 0.5,
+          "oracle": 1.0,
+          "gain": 0.5,
+          "optimal": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "disjoint": true,
+          "policy": 0.9438476562500001,
+          "oracle_over_policy": 0.05615234374999989
+        }
+      ],
+      "net": [
+        0.2385351562500001,
+        -0.1514648437499999
+      ],
+      "precision": {
+        "cells": [
+          19136,
+          2506,
+          11126
+        ],
+        "mean": 0.0002660370657804706,
+        "distinct_starts_with_nonzero_d": 213,
+        "columns": [
+          "K",
+          "N",
+          "null",
+          "power"
+        ],
+        "simulation": [
+          [
+            8,
+            128,
+            0.0325,
+            0.6565
+          ],
+          [
+            8,
+            256,
+            0.0295,
+            0.823
+          ],
+          [
+            8,
+            512,
+            0.0215,
+            0.9585
+          ],
+          [
+            8,
+            1024,
+            0.019,
+            0.996
+          ],
+          [
+            8,
+            2048,
+            0.0225,
+            1.0
+          ],
+          [
+            8,
+            4096,
+            0.019,
+            1.0
+          ],
+          [
+            16,
+            128,
+            0.066,
+            0.6855
+          ],
+          [
+            16,
+            256,
+            0.0515,
+            0.874
+          ],
+          [
+            16,
+            512,
+            0.048,
+            0.984
+          ],
+          [
+            16,
+            1024,
+            0.043,
+            0.9995
+          ],
+          [
+            16,
+            2048,
+            0.0305,
+            1.0
+          ],
+          [
+            16,
+            4096,
+            0.0335,
+            1.0
+          ],
+          [
+            32,
+            128,
+            0.0785,
+            0.702
+          ],
+          [
+            32,
+            256,
+            0.0535,
+            0.897
+          ],
+          [
+            32,
+            512,
+            0.0555,
+            0.992
+          ],
+          [
+            32,
+            1024,
+            0.0545,
+            0.9995
+          ],
+          [
+            32,
+            2048,
+            0.041,
+            1.0
+          ],
+          [
+            32,
+            4096,
+            0.037,
+            1.0
+          ]
+        ]
+      }
+    }
+  }
+}

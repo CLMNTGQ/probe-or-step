@@ -21,3 +21,23 @@ Treat the following inclusive ranges as consumed or reserved. This inventory cov
 | 37000–37023 | Reserved by transfer-protocol.md with schedule IDs 31000–31023 and goal RNG offset 81000. No corresponding transfer results at this commit. Do not assume unused |
 
 Other namespaces include pushing evaluation seeds 92401–92407, delayed releases 90512, planners 312, 550, 4400 + key and 92115, delayed fitting 1160 + k, RSSM fitting 71, latent fitting 843, and recurrent, memory and JEPA fitting 11, 29 and 47. Robot memory uses 11 alone. The planned physical allocation uses 7419 and contains no hardware measurements. Resampling and noise streams are not independent test starts.
+
+## Phase 3 development only, 2026-12-12
+
+Also exclude smoke reset 999 documented in research/microduck-sim/README.md. Reused original training resets 0–31 for design and 32–63 for validation. New MuJoCo dense menu used 2026121200–2026121231 for design and 2026121232–2026121263 for validation. Reset 2026121200 was also replayed for integrity. NumPy SeedSequence [20261212,3,0,stream] uses stream 1 for pushing noise, 10–15 for calibration and crossed pilot fits and 20–25 reserved for resampling (only 23 needed the power simulation). No new test streams allocated.
+
+## Phase 3 amendment 2 · development only
+
+Exclude new reset IDs 2026121300–2026121363. The first 32 determine the alternative approach and the last 32 validate it. B subdivides the first 32 into two groups of 16 for fitting and selection. Reserve [20261212,3,0,stream] for streams 30–49, with 30–33 for A calibration and validation, 34–37 for precision when identified, 40–42 for B contexts and pools, and 44–47 for paired intervals. No evaluation seed allocated for the confirmatory study.
+
+## Phase 3 amendment 3 · development only
+
+Exclude 2026121400–2026121431 for mechanical screening and 2026121432–2026121463 for independent validation of 0.20 versus 0.22 m/s. Streams 50–51 for calibration and validation, 52–53 for precision and 54–55 for paired intervals in the same namespace. The first amendment 2 reset 2026121300 was also replayed for integrity.
+
+## Phase 3 amendment 4 · A1 development only
+
+Reuse ordinary branches 2026121300–2026121363 for fitting and 2026121400–2026121463 for calibration. Exclude new development validation resets 2026121500–2026121627, with 2026121500 replayed for integrity. Reserve streams 60–79 in the same namespace. Stream 60 generates pushing noise, 61–62 priors, 63–64 fits, 65–66 power simulations and 67–68 crossed pilot intervals. No confirmatory test seed allocated.
+
+## Phase 3 amendment 5 · development only
+
+Exclude walking 2026121700–2026121827. First reset also replayed for integrity. Reuse A1 fitting and calibration banks and the old development validation slice for neural selection only (first 128 of the 512 earlier push validation draws). Reserve streams 80–99. Stream 80 creates new pushing sensor noise, 81–82 teacher transforms, 83–84 neural initializations, 85–90 calibration, selection and validation priors, and 91–92 diagnostic resampling. No test seeds chosen.

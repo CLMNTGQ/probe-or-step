@@ -17,3 +17,29 @@ The ledger has 308 entries. 152 were numerically recomputed and 80 checked as de
 Prior work substantially narrows the claim. Task-directed probing, exploration stopping and solver sensitivity already have precedents. The options concern attribution under planner refinement, world model selection under altered feedback, and the timing of information use after changes. A deterministic two-state example demonstrates an apparent probe preference caused by nearest-node projection. It is an illustration, not new robot evidence. No fresh data, selected thesis, protocol freeze or manuscript edit.
 
 **STOP for human selection of A, B or C.**
+
+## 2026-12-12 · Phase 3 · Development checkpoint
+
+The user chose A as primary and B as secondary. [Draft and development findings](protocol.md) record the initial screen, the separate dense-menu amendment and the failed gates. [Original and pushing scores](pilot.json) and [dense scores](dense.json) are exploratory. A new [MuJoCo bank](dense.jsonl.gz) contains 4,096 trajectories across 64 development resets. Only intermittent pushing clears the gates. The dense walk removes the direct ceiling but the pivot is still dominated on average. Neither walking pilot yields the switches needed for power. No joint sample size, no B result and no score increase. The manuscript and prior archives are unchanged.
+
+**STOP for design review.** Do not freeze, commit, register or run a test. No test seeds chosen.
+
+## 2026-12-12 · Phase 3 · A1 + A2 + B development
+
+Human approval covered development. [Evidence, limitations and commands](DEVELOPMENT.md) cover 13,312 new MuJoCo branches across 128 development starts. The 96 branches for the first start also replayed byte for byte. All three scoring outputs matched on repeated runs. A1 gained 39.06 points before cost at fixed motion. Both A2 comparisons missed the mechanical match on validation. The final pair's apparent benefit requires differential packet loss. Stability failed to improve pilot prediction on that pair and null calibration failed. B exercised a physical-state proxy only. No score increase.
+
+**STOP.** No further velocity search, protocol freeze, test, manuscript change, commit or push. A change to a measurement-purchase primary requires human choice.
+
+## 2026-12-12 · Phase 3 · A1 recentered on measurement purchase
+
+Human approval selected the measurement question. [A1 draft and evidence](A1.md) compare a prior-dependent Bayesian purchase threshold with a calibrated price-only rule. Both pilots gain about 1.6 points. The [ideal binary example](packet_limit.py) gives 1.5625 points without learning. This limits novelty. The 16 × 8 conditional power design needs a final rehearsal. B has no neural result. A2 remains exploratory. No score increase.
+
+**STOP for review.** No freeze, test, manuscript edit, commit or push.
+
+## 2026-12-12 · Phase 3 · Same signal across action sets
+
+[Development study](MENUS.md) paired 120 walking and 21 pushing action sets, with 4,096 additional walking branches, 512 new pushing contexts and 128 one-step neural fits. The extremes differ sharply in measurement value. Average Bayesian gains over information gain calibrated per pair are about 0.016 points on each task. Only one pushing pair met the viability screen. B shows no clear walking benefit and cannot be estimated under the pushing matching rule. Keep A1 intact. No freeze, test, manuscript edit, commit or push.
+
+## 2026-12-12 · Phase 3 · Direction approved
+
+The user approved [early versus delayed access](WORLD_MODEL_PROPOSAL.md), the first two development experiments and a branch push. Preserve all earlier exploratory failures. The new comparison with and without latent rollouts remains a proposal for a later protocol. No confirmatory freeze or release.
