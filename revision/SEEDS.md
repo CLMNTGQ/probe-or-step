@@ -85,3 +85,9 @@ Reuse the amendment 10 training and validation starts, forcing the same first ac
 Stream 199 is reserved for the post hoc paired pulse-grid control, with the same starts and noises.
 
 Amendment 12 consumed streams 190–199 as recorded. All prior reset IDs were reused, with 2026121900 for preflight and 2026121900, 2026122200 and 2026122231 for independent replay of selected sequences. The repeated neural fits used identical seeds for verification only.
+
+## Phase 3 amendment 13 · hybrid development
+
+Retain previous first-action proposal fits 162–166 and all earlier exclusions. Reserve development streams [20261212,3,0,200–219]. Use 200 for interior physical pairs, 201 for exterior pairs, 202 for common fresh sensor innovations, 203 for the earlier four-mode pulse replication, 204–208 for paired neural initializations, 209 for randomized quadrature, 210 for paired resampling and 211 for the replication intervals. No new test starts or seeds.
+
+Consumed 200–211 for development. The five paired initializations were 2144690261, 707853297, 396216242, 372726114 and 2028559896. The wider grid and repeatability checks reused these streams. Streams 212–219 remain reserved.

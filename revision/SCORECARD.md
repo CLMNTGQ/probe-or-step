@@ -44,3 +44,7 @@ The [contact prefix comparison](PREFIX.md) does not establish a robust planning 
 ## Phase 3 · Three alternative futures
 
 [The three-way selector](BRANCHES.md) failed the joint screen. The exact-physics pushing result is post hoc, with reused development settings and no walking replication. The original six ratings remain provisional.
+
+## Phase 3 · Hybrid physics pilot
+
+The [hybrid screen](HYBRID.md) failed. The prior-range diagnostic and crossed policies are exploratory. The observation matters under known physics on four reused settings, while the incremental embedding effect remains unresolved. The original ratings stand pending matched-budget replication, independent novelty assessment and review.

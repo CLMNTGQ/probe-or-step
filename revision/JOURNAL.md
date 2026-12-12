@@ -85,3 +85,9 @@ The user approved adapting the state after the first command. [Paired suffix com
 Approved development follow-up. [Three counterfactual branches](BRANCHES.md) added 14,336 walking continuations and 40 selector fits. Under shift the JEPA-style selector trails the training-best constant by 7.89 points on walking and 3.95 on pushing. A post hoc pushing control using exact physics gains 2.71 net points from a fixed extra pulse, while hiding its packet gives −4.84. Fixed-policy gains change sign across settings. Neither selective probing nor a JEPA advantage is established. Original results and the roundoff check are documented.
 
 **STOP for review.** No new primary, test allocation, freeze, manuscript change or higher score.
+
+## 2026-12-12 · Phase 3 · Hybrid pulse prediction
+
+[Amendment 13](HYBRID.md) failed the planned pushing criterion. Fresh noise on four reused objects supports paying for one fixed pulse under known physics. The auxiliary JEPA loss showed no clear advantage. Post hoc, most of the wider grid's gain at calibrated exterior settings came from continuation commands. The number of hypotheses also increased. The local refit matched archived arrays and summaries.
+
+**STOP for review.** No walking extension, new test, change to A1, freeze, manuscript edit or score increase.

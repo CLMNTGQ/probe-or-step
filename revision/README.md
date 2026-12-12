@@ -1,9 +1,10 @@
 # Measurement timing in simulation
 
-**Current status.** [The three-way selector](BRANCHES.md) missed the joint screen. A post hoc pushing control found a benefit for an extra pulse with a known physics model.
+**Current status.** [Hybrid pushing](HYBRID.md) missed the development criterion. Wider physical hypotheses mostly improved the subsequent commands in a post hoc comparison. The auxiliary JEPA loss has no demonstrated advantage.
 
 | Question | Record |
 |---|---|
+| Does a learned pulse model help time the measurement? | [Hybrid pilot](HYBRID.md) · [Results and crossed policies](HYBRID_TABLES.md) |
 | Keep, correct or probe? | [Paired interventions](BRANCHES.md) · [Results](BRANCH_TABLES.md) |
 | Can feedback rescue the plan? | [One update](FEEDBACK.md) · [Paired results](FEEDBACK_TABLES.md) |
 | Which command prevents recovery? | [Consequence prediction](CONSEQUENCES.md) · [Tables](CONSEQUENCE_TABLES.md) |

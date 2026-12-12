@@ -170,3 +170,7 @@ See [same packet, one decision later](TIMING.md) for the pilot design before col
 ## Amendment 12 · Three counterfactual branches
 
 [Development specification](BRANCHES.md) for keeping, correcting or taking an extra movement. Reuses exposed simulation starts. No new primary, test allocation or freeze.
+
+## Amendment 13 · Hybrid physics pilot
+
+[Hybrid development plan](HYBRID.md) specifies pushing first, under imperfect dynamics, with the original simulation goal and price. No new primary, freeze or test allocation.
