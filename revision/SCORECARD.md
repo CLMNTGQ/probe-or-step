@@ -20,3 +20,7 @@ The table above records the initial assessment. A is now the sole primary questi
 ## Phase 3 · Measurement access
 
 A1 is the selected primary. [The menu study](MENUS.md) gives no basis to raise the initial scores. A calibrated simple baseline approaches Bayesian utility. Seven pushing model pools fail the eligibility gate, and transfer beyond known primitives is untested. Independent review, a frozen protocol, full replication and the manuscript rewrite are pending.
+
+## Phase 3 · Correction rights
+
+[Three-command screen](RECOVERY.md) demonstrates decision reversals on development. The proposed margin against simple calibration failed in both simulations. No evidence yet supports higher scores or an advantage for a neural rollout.

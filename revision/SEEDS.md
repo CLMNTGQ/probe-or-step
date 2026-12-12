@@ -47,3 +47,9 @@ Exclude walking 2026121700–2026121827. First reset also replayed for integrity
 Reserved 2026121800–2026121831 for design and 2026121832–2026121863 for validation, only for the two-decision MicroDuck bank. Development streams [20261212,3,0,100–109] reserved for pushing sensor noise and paired descriptive intervals. No confirmatory seeds.
 
 The timing pilot consumed all 64 reserved development resets, including an integrity replay of 2026121800. Stream 100 supplied pushing noise and 101–102 supplied paired intervals.
+
+## Phase 3 amendment 7 · development only
+
+Reserve 2026121900–2026121947 for design and 2026121948–2026121995 for validation. Use [20261212,3,0,110] for common pushing noise, 111–112 for resampling, reserve through 119. Every physics variant of a given start shares the same reset ID. No test seed.
+
+All 96 amendment 7 development resets were consumed. IDs 2026121900 and 2026121948 were also replayed for integrity. Streams 110, 111 and 112 were used as specified.

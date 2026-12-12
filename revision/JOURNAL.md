@@ -49,3 +49,9 @@ The user approved [early versus delayed access](WORLD_MODEL_PROPOSAL.md), the fi
 [Two development experiments](TIMING.md) used 4,608 new MuJoCo branches and two simulated pushing modes. Delaying the same packet changes the optimal purchase decision across the selected pushing cases. On walking all nine viable conditions favor buying on design and the predicted ordering reverses on validation. The planner ties always buying in walking and gains 0.78 points over distance on pushing. Exhaustive checks pass on all 130 conditions. No neural training, confirmatory freeze, held-out test or change to the article. The authorized publication of development commits on a revision branch leaves repository visibility unchanged.
 
 **STOP for review.** Current evidence fails the two-task discrimination requirement.
+
+## 2026-12-12 · Phase 3 · Three-command recovery screen
+
+At the user's request the five revision commits through cb2ce22 were advanced onto main without rewriting history. [Recovery results](RECOVERY.md) cover 96 new simulation resets and 18,432 walking branches. Revision rights reverse purchase decisions in both tasks. Against the distance comparator, the fitted planner loses 0.46 points on walking and gains 0.48 on pushing. A post hoc diagnostic places the remaining margin below one point on this finite bank at fixed downstream policies and inputs. No neural training, new test, manuscript change or freeze.
+
+**STOP for review.** Preserve this failed discrimination screen. Further research would need a different source of variation or a different decision problem.

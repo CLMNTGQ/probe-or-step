@@ -1,9 +1,10 @@
 # Measurement timing in simulation
 
-**Current status.** Development only. Read [the two delivery experiments](TIMING.md) first. Early access is valuable but selective payment only distinguishes the pushing conditions. No learned world model advantage has been established.
+**Current status.** [The three-command recovery screen](RECOVERY.md) shows that the opportunity to correct a plan can reverse the purchase decision. Neither task clears the proposed margin over simple local calibration. No neural rollout advantage has been established.
 
 | Question | Record |
 |---|---|
+| Does correction remain possible? | [Recovery screen and reproduction](RECOVERY.md) |
 | When does one command of delay matter? | [Proposal](WORLD_MODEL_PROPOSAL.md) · [Evidence and reproduction](TIMING.md) |
 | What if the actions available later change? | [Action sets and outcome models](MENUS.md) |
 | Should the robot pay for a measurement at all? | [A1 and the analytic reference](A1.md) |

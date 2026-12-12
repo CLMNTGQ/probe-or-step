@@ -146,3 +146,7 @@ See [A1, A2 and the B proxy](DEVELOPMENT.md). No validated movement pair, no cal
 ## Amendment 6 · Two-decision development screen
 
 See [same packet, one decision later](TIMING.md) for the pilot design before collection. No protocol freeze.
+
+## Amendment 7 · Correction opportunities
+
+[Development specification](RECOVERY.md) for a fixed three-command horizon, varying delivery time, feedback rights and physical conditions separately. No freeze.
