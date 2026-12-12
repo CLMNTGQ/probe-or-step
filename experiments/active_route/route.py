@@ -71,14 +71,14 @@ class World(Planner):
         return self.q(t, self.branches(prior[None], blind), self.cache[blind][horizon-1,t+1])[0]
 
 
-def mission(bench, model, seed, arm, friction, intervention=None):
+def mission(bench, model, seed, arm, friction, intervention=None, schedule_seed=None):
     bench.p.body_cmd[:] = 0
     bench.m.geom_friction[bench.floor] = friction
     bench.reset(seed)
     belief = np.full(4, .25)
     rows = []
     upright = True
-    for t, (tau, scale) in enumerate(schedule(seed)):
+    for t, (tau, scale) in enumerate(schedule(seed if schedule_seed is None else schedule_seed)):
         bench.m.geom_solref[bench.floor] = [tau/1000, 1.]
         bench.m.geom_friction[bench.floor, 0] = friction[0]*scale
         block_origin = current(bench)

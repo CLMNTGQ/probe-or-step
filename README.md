@@ -2,6 +2,8 @@
 
 **When Is an Exploratory Step Worth Taking? Memory and Information Value in Locomotion and Pushing**
 
+**[Neural contact JEPA](research/contact-jepa/README.md)** An action-conditioned neural model predicts three future motion embeddings. On 24 fresh MicroDuck starts, forecasting roll feedback changed decisions without a clear utility gain. [Architecture](research/contact-jepa/architecture.pdf) · [Paired evidence](research/contact-jepa/comparison.pdf) · [Manuscript §16](paper/main.pdf)
+
 **[Does a controller roll to learn or to move?](research/active-route/README.md)** In continuous 35.2 s MuJoCo missions, mixing walking and rolling beat either fixed gesture family. Forecasting roll feedback showed no clear advantage. Replaying all 15 additional rolls selected by the latent model exposed sensitivity to planning resolution. [Manuscript, section 15](paper/main.pdf)
 
 **[When should a controller forget a contact?](research/two-timescale/README.md)** After a hidden change, adaptive memory improved late pushing utility by 0.208 over fixed smoothing. In continuous walking, predicting an independent reset on the same support improved control even with only the latest contact. Selective testing succeeded in a controlled delayed-release task. Its benefit remains unproven for robot first movements.

@@ -27,7 +27,9 @@ After hidden object replacement, adaptive memory gained 0.208 in
 late pushing utility over fixed smoothing. In walking, changing the
 prediction target helped even a memoryless contact encoder.
 On 35.2~s routes, mixing walking and rolling beat either fixed
-gesture family, but anticipating roll feedback yielded no clear gain. Across
+gesture family. With a neural joint-embedding predictor, anticipating
+roll feedback changed actions but gave no clear utility gain
+($+0.0027$ per block, $[-0.0114,0.0154]$). Across
 these simulations, we find evidence for the value of history and
 limits on attributing successful first movements to information seeking.
 \end{abstract}
@@ -1207,6 +1209,122 @@ the informativeness of ordinary motion while holding its mechanics
 fixed, then check whether the preferred continuation actually depends
 on the additional signal.
 
+\section{Can a neural predictive representation improve testing?}
+\label{sec:contact-jepa}
+A linear model may discard the very part of a contact response that
+would make a test useful. We replaced its representation with a small
+action-conditioned joint-embedding predictive architecture (JEPA).
+We borrow the moving target encoder from I-JEPA~\cite{ijepa} and the idea
+of action-conditioned latent prediction from V-JEPA~2~\cite{vjepa}.
+Our inputs are proprioception and simulated pose. We train from scratch
+without images, pretrained weights or support labels.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../research/contact-jepa/architecture.pdf}
+\caption{The deployment path uses only the top row and stored prototypes.
+The target path sees disjoint future pose windows during fitting. An
+auxiliary next-window predictor shares the online pose encoder.}
+\end{figure}
+
+\paragraph{Predicting residual motion.}
+For each observed gesture $g$ we have a packet $x$ comprising local
+position, yaw, uprightness and 31 motion features. Each of ten candidate
+continuations $a$ leads to three mean pose windows $y_{gak}$ of 0.20~s
+ending 1.10, 1.60 and 2.20~s from block start. We standardize each
+target coordinate separately for $(g,a,k)$ using fitting starts. This
+removes the typical motion of the command, leaving the model to predict
+deviations from that motion. Denote the residual by $\tilde y_{gak}$.
+The context encoder $C_\theta$ combines a shared pose encoder
+$E_\theta$, a sensor network and the gesture. A predictor $P_\phi$
+outputs three 16-dimensional embeddings per candidate:
+\[
+ \hat z_{ak}=P_\phi(C_\theta(x,g),a)_k,\qquad
+ z_{ak}=\operatorname{sg}\!\left[E_{\bar\theta}(\tilde y_{gak})\right],
+ \qquad \bar\theta\leftarrow0.99\bar\theta+0.01\theta_E .
+\]
+Here $\operatorname{sg}$ stops gradients and $\theta_E$ denotes the
+online pose weights. The primary loss averages squared coordinate
+differences between $\hat z$ and $z$. During training, the same online
+pose encoder also predicts the next target embedding from each of the
+first two future windows via an auxiliary head. We add variance and
+off-diagonal covariance penalties to discourage collapse. Future
+windows never enter the deployed packet.
+
+\paragraph{From predictions to actions.}
+The \href{https://github.com/CLMNTGQ/probe-or-step/blob/f3a023f429b29570b35b115aa02d55fe2db9d730/research/contact-jepa/protocol.md}{evaluation plan}
+kept the preceding route, observation budget and planner.
+Twelve fitting resets each yielded four support forks. We grouped
+their complete target banks into four prototypes by $k$-means.
+At execution the nearest prototype is chosen using only its slice for
+the observed gesture and the ten predicted continuations. Twelve other
+resets calibrate the resulting observation channel. All 24 contribute
+to empirical rewards. Neural prediction therefore ends at 2.20~s
+from block start. Planning to 13.2~s propagates a discrete belief.
+The direct model predicts standardized pose coordinates with the same
+inputs and downstream procedure. It uses 14,896 trainable parameters
+versus 18,976 for JEPA. An exploratory control holds the initial
+random target encoder fixed at the JEPA parameter count.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../research/contact-jepa/comparison.pdf}
+\caption{A. Frozen linear readouts of predictions on 64 isolated
+starts, compared with using only the training mean for each gesture,
+action and window. B. Closed-loop utility on 24 fresh continuous
+starts. Points average three neural fits within start before bootstrap
+resampling. The linear and labelled controls each use one fit.
+Intervals are pointwise 95\% estimates conditional on training.}
+\end{figure}
+
+\paragraph{What the representation predicts.}
+The predicted embeddings had mean effective covariance rank 6.36
+of 16. At the final window, mean squared latent error was 0.490,
+rising to 0.668 when we shifted predictions by one action index and
+0.927 when we exchanged contact packets across supports within reset.
+A ridge readout fitted on calibration starts gave 6.81~mm position
+error versus 8.24~mm for the action mean. The corresponding direct
+readout gave 6.75~mm (JEPA minus direct $+0.059$~mm,
+$[-0.042,0.157]$). These isolated starts were used in earlier work.
+The readouts serve only to measure prediction quality.
+
+\paragraph{What the controller gains.}
+We paired 24 new resets with the previous support schedules, retaining
+all 16 decisions per run. Our primary contrast, full versus blind
+roll forecast with real feedback in both arms, was
+$+0.0027\ [-0.0114,0.0154]$ per block. The three fit differences
+were $-0.0085$, $+0.0062$ and $+0.0104$. On the old resets the
+first fit had given $+0.0172\ [0.0068,0.0276]$, illustrating the
+risk of relying on one familiar cohort. On fresh resets, JEPA scored
+below direct prediction by 0.0147 and below labelled Bayesian
+planning by 0.0312. Neither the difference from linear prediction
+nor that from the fixed target resolved a positive gain.
+All 1,152 full JEPA checkpoints met the original tolerance. The
+continuous error and roll cost still distinguish policies.
+
+\paragraph{When did the information affect behaviour?}
+At identical live priors, anticipating feedback added 99 rolls across
+the three fits and removed none. We replayed each event twice, once
+taking the blind forecast's walk and once keeping the roll while
+erasing its single observation update. Removing the measurement
+changed the immediate continuation once. The first action difference
+appeared one block later in 50 cases and two blocks later in 20.
+The remaining 28 had identical commands throughout the available
+window. Over at most six blocks, retaining the measurement gained
+$0.041\ [-0.082,0.192]$ in summed utility. Rolling versus the
+alternative walk gained $0.097\ [-0.070,0.262]$. We averaged events
+within each reset before resampling. These exploratory replays
+condition on the full policy having chosen an additional roll.
+
+\paragraph{Numerical control.}
+With simplex interpolation instead of nearest-grid values, only six
+of the 99 extra rolls persisted on the original priors. The interpolated
+controller chose seven extra rolls in total on those priors. In 144
+live runs with interpolation across all three fits and both arms,
+the full forecast added six rolls at its own visited priors, with
+utility difference $-0.0025\ [-0.0083,0.0031]$. Thus an observation
+can change later actions while its value remains unresolved. Counting
+diagnostic movements alone would substantially overstate the evidence
+for selective information seeking.
+
 \section{What does the world model contribute?}
 On the primary goal, rolling the latent state forward improved success
 by eight cases relative to reading the current embedding with matched
@@ -1296,6 +1414,8 @@ Offline forecasts use only observations available at the corresponding
 decision. Onboard inference latency remains unmeasured.
 
 \begin{thebibliography}{9}
+\bibitem{ijepa} M. Assran et al. \href{https://arxiv.org/abs/2301.08243}{Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture}. 2023.
+\bibitem{vjepa} M. Assran et al. \href{https://arxiv.org/abs/2506.09985}{V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning}. 2025.
 \bibitem{dfp} A. Dosovitskiy and V. Koltun. \href{https://openreview.net/forum?id=rJLS7qKel}{Learning to Act by Predicting the Future}. ICLR, 2017.
 \bibitem{dreamer} D. Hafner et al. \href{https://doi.org/10.1038/s41586-025-08744-2}{Mastering diverse control tasks through world models}. Nature, 2025.
 \bibitem{dual} E. D. Klenske and P. Hennig. \href{https://jmlr.org/papers/v17/15-162.html}{Dual Control for Approximate Bayesian Reinforcement Learning}. JMLR, 2016.
