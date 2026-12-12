@@ -41,3 +41,7 @@ Reuse ordinary branches 2026121300–2026121363 for fitting and 2026121400–202
 ## Phase 3 amendment 5 · development only
 
 Exclude walking 2026121700–2026121827. First reset also replayed for integrity. Reuse A1 fitting and calibration banks and the old development validation slice for neural selection only (first 128 of the 512 earlier push validation draws). Reserve streams 80–99. Stream 80 creates new pushing sensor noise, 81–82 teacher transforms, 83–84 neural initializations, 85–90 calibration, selection and validation priors, and 91–92 diagnostic resampling. No test seeds chosen.
+
+## Phase 3 amendment 6 · timing development
+
+Reserved 2026121800–2026121831 for design and 2026121832–2026121863 for validation, only for the two-decision MicroDuck bank. Development streams [20261212,3,0,100–109] reserved for pushing sensor noise and paired descriptive intervals. No confirmatory seeds.

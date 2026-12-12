@@ -142,3 +142,7 @@ See [A1, A2 and the B proxy](DEVELOPMENT.md). No validated movement pair, no cal
 ## Amendment 5 · Same evidence across action sets
 
 [Exploratory menu experiment](MENUS.md) leaves the A1 primary and its proposed decision rule intact. Earlier development records are reused only on the fitting, calibration and selection side. No confirmatory release.
+
+## Amendment 6 · Two-decision development screen
+
+See [same packet, one decision later](TIMING.md) for the pilot design before collection. No protocol freeze.

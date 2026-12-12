@@ -1,0 +1,20 @@
+# The same packet, one decision later
+
+**Phase 3 development only · 12 December 2026.** The user approved the direction and branch push. No freeze. Written before the new simulation bank. Revisit the old assumptions only on development. No training of a neural predictor here.
+
+## Two pilot questions
+
+1. Does earlier delivery improve the best attainable success over delivery after one command? Also compare delayed delivery with no packet.
+2. With the same prior, same present physics, same price and same measurement, does the answer change when the future task changes? Inspect the first decision's impact separately from the whole value of the packet.
+
+## Simulation bank
+
+Use development resets 2026121800–2026121863, split in order into 32 design and 32 validation. Use the same initial motion and features as A1. After 25 ticks of 0.20 m/s MicroDuck motion, branch twice, 40 ticks each, over dense command indices 0,1,4,5,6,9 and then hold for 25 ticks. Each reset includes both contact settings. Include all 36 sequences. Score sustained turn25, 1 cm, 10 degrees. Cross the terminal task with no passage constraint and with first-decision longitudinal waypoint centers from 0 to 12 cm every 1 cm at tolerances 1 and 2 cm. For pushing use the same calibration pulse, friction settings and noise as A1. Two ordinary pulses, all 49 ordered pairs, same 13 cm goal and 4.5 cm tolerance. Use no gate and first-decision cumulative position centers from −0.10 to 0.40 m every 0.01 m, at tolerances 0.025 and 0.05 m. Use 512 design and 512 validation noise draws. No later sensor update at the supervisory level other than the original packet. The walking policy retains its usual low-level loop. In both tasks a gate checks position at the end of the first command. It adds a success constraint, never a collision or a force.
+
+A1 excludes previously used seeds. Reserve the existing development namespace streams 100–109 for this pilot. Balance the two supports at prior 0.5. Keep all starts, including falls and impossible passages. Charge 0.05 for immediate access, zero for receiving the identical packet before command two. Report the full price range analytically by giving break-even gains. No comparison across different horizons.
+
+## Decision and screening
+
+Fit a binary nearest standardized centroid on design data only. Enumerate policies maximizing empirical success, using joint frequencies of decoded packet and actual sequence outcomes. Immediate delivery allows both commands to depend on the packet. Delayed delivery forces the first command to be shared and permits a different second command. Never receiving the packet requires a fixed sequence. The support-aware reference can choose a sequence for each support. This is exact for each empirical bank under this restricted information structure. No per-reset hindsight. Validate design-selected policies unchanged. Report independently reoptimized validation maxima only as optimistic diagnostics. No assumption of monotonicity for transferred policies.
+
+A design gate is viable when each support has at least one sequence succeeding on ≥20% of design starts. Choose the largest and smallest design immediate-minus-delayed value among viable gates, breaking ties in grid order. If no eligible gate, report failure. Compare those same gates on validation. A reversal requires a positive and a negative net benefit at the common price, and both gates still viable. Use paired 95% descriptive percentiles over reset IDs (5,000 draws), preserving support and branch pairing. Show every gate, counts and the unconstrained case. Compare equal-weight net utility on design-viable gates to one global decision and to a simple threshold on absolute waypoint-to-goal distance (fit both directions on design, no-gate handled separately). Treat the policy that can optimize over validation as a diagnostic only. A successful reversal is insufficient by itself to justify neural training. Require clear incremental value against the simple rule in both tasks and examine the old discrimination gates before considering the next step.
