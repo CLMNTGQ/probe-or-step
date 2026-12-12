@@ -25,7 +25,9 @@ when persistence and delay make information worth its cost. Continuous
 MicroDuck missions exposed a ceiling at 94 of 96 checkpoints.
 After hidden object replacement, adaptive memory gained 0.208 in
 late pushing utility over fixed smoothing. In walking, changing the
-prediction target helped even a memoryless contact encoder. Across
+prediction target helped even a memoryless contact encoder.
+On 35.2~s routes, mixing walking and rolling beat either fixed
+gesture family, but anticipating roll feedback yielded no clear gain. Across
 these simulations, we find evidence for the value of history and
 limits on attributing successful first movements to information seeking.
 \end{abstract}
@@ -1108,6 +1110,102 @@ incorrectly bought at retention 0.5 with an uninformative cue
 regime and functional form supply strong structure. This control
 tests interpolation at one withheld delay. Learning diagnostic
 movements from unstructured robot interaction remains open.
+
+\section{Does a controller roll to learn or to move?}
+The same body roll can be a useful turn and a diagnostic action.
+To separate the two, we varied the information expected from rolling
+while leaving the physical motion and actual feedback available in both
+arms. The \href{https://github.com/CLMNTGQ/probe-or-step/blob/aadf5fa3c2ae2723c4cc458ee3949e69a542a762/research/active-route/protocol.md}{prospective protocol}
+specified the primary comparison and controls. The latent variant,
+replays and numerical checks are exploratory.
+
+\paragraph{Task.}
+Each of 24 paired MuJoCo starts runs for 16 consecutive 2.2~s blocks.
+Eight local goals repeat twice. Each is anchored at the current block
+origin, so tracking error does not accumulate against a global route.
+Eight starts retain their support, eight change twice among familiar
+settings and eight change twice to intermediate parameter pairs.
+We change the floor in time without a cue. No spatial boundary or
+visual sensing is simulated. The controller picks forward walking or
+a $+10^\circ$ roll for 0.30 or 0.50~s, reads a contact signal and
+selects a continuation. A block scores
+$-d/0.08-|\theta|/(20^\circ)-0.03\,\mathbf{1}_{\rm roll}$
+using maximum dwell errors in metres and degrees, with an additional
+penalty of five from the first loss of uprightness onward.
+
+\paragraph{Forecast intervention.}
+A discriminant reader trained on 12 isolated resets maps pose and
+proprioception to a discrete observation. Twelve more resets estimate
+a smoothed channel $p(o\mid s,g)$ for four support classes and four
+gestures. With prior $b$, posterior $b_{go}$, empirical score $r_t$
+and a transition $T$ mixing 15\% uniform probability into the belief,
+we approximate
+\[
+ Q_{t,h}(b,g)=\sum_o p(o\mid b,g)
+ \left[\max_a\sum_s b_{go}(s)r_t(s,g,a)
+ +V_{t+1,h-1}(b_{go}T)\right].
+\]
+Here $V$ maximizes over gestures and vanishes at the horizon or
+mission end. We plan six blocks (13.2~s) with nearest-grid continuation
+values at spacing $1/12$. The model propagates support beliefs, omitting
+carryover of body state across blocks, although the simulator retains it.
+The blind forecast substitutes a uniform observation channel for rolls
+throughout planning. Both controllers update with real simulated
+observations before choosing the continuation.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../research/active-route/route.pdf}
+\caption{A. Frequent switching between gesture families tracks local
+goals. B. Full forecast minus each control within model. Intervals
+resample paired starts within three strata (5,000 draws). The latest
+control also uses a one-block horizon. The one-block control keeps
+memory. The first three comparisons use only the labelled model.}
+\end{figure}
+
+\paragraph{Primary finding.}
+The labelled model rolled in 185 of 384 decisions. It gained
+$0.070\ [0.045,0.096]$ per block over walking only and
+$0.099\ [0.075,0.121]$ over rolling only. Yet full minus blind was
+$-0.00036\ [-0.00107,0.00000]$. At identical live priors the
+forecasts changed duration once and never changed gesture family.
+All eight labelled arms hit all checkpoints. Neither the 32 changes
+nor the longer horizon revealed a clear benefit of testing. For example,
+the first block following a change contained 16 rolls versus 15 in
+stable runs matched by initial support and block index. These are
+descriptive counts with repeated starts. The 35.2~s duration establishes
+closed-loop operation, not a 35.2~s information benefit.
+
+\paragraph{Learning the state from action outcomes.}
+We removed support labels, projecting the bank of 40 simulated
+continuation outcomes onto eight principal components and clustering
+these targets into four states. Ridge regression predicts the target
+embedding from each gesture's packet. This approach requires paired
+simulator forks. It gave 239 rolls. At the same priors, anticipating
+feedback introduced 15 rolls across 12 starts. Full minus blind was
+$-0.020\ [-0.040,0.001]$ per block. The latest control outperformed
+the full model by $0.055\ [0.036,0.074]$.
+
+\paragraph{Replaying the 15 decisions.}
+Each replay reproduced the full prefix, intervened once and resumed
+the full policy. We summed utility over the remaining horizon capped
+at six blocks, averaging events within each selected start. Compared
+with taking the blind forecast's walk, the chosen roll gained
+$0.008\ [-0.375,0.425]$. Keeping the roll and discarding its contact
+update left all 15 immediate continuations unchanged. Retaining the
+update gained $-0.026\ [-0.126,0.072]$. These conditional intervals
+are wide. Selection on predicted benefit precludes treating the
+subset as representative of all decisions.
+
+\paragraph{Numerical sensitivity.}
+At spacing $1/36$ only five of the original 15 extra rolls
+persisted on the recorded priors. Replacing nearest-grid projection
+by simplex interpolation on the initial grid gave seven extra
+rolls in new simulations on the same starts. Full minus blind was
+$-0.009\ [-0.027,0.006]$. Small margins and grid resolution
+can change apparent exploration. A follow-up could vary
+the informativeness of ordinary motion while holding its mechanics
+fixed, then check whether the preferred continuation actually depends
+on the additional signal.
 
 \section{What does the world model contribute?}
 On the primary goal, rolling the latent state forward improved success

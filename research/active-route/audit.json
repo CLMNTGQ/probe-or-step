@@ -1,0 +1,276 @@
+{
+  "stats": {
+    "forecast": [
+      0.011467040038692476,
+      0.007321794201993702,
+      0.016019328077586697
+    ],
+    "walk": [
+      0.007842807091841894,
+      -0.3751583008449451,
+      0.42470871553318584
+    ],
+    "erase": [
+      -0.025538290552782724,
+      -0.12566588693875766,
+      0.07181863314243954
+    ]
+  },
+  "cases": [
+    {
+      "seed": 31000,
+      "t": 5,
+      "forecast": 0.007586253864301007,
+      "walk": {
+        "immediate": 0.036306904543896956,
+        "total": 0.09456175779488281,
+        "length": 6,
+        "changed": false
+      },
+      "erase": {
+        "immediate": 0.0,
+        "total": 0.07250302783201602,
+        "length": 6,
+        "changed": false
+      }
+    },
+    {
+      "seed": 31002,
+      "t": 5,
+      "forecast": 0.0090481115708545,
+      "walk": {
+        "immediate": -0.3844459392825835,
+        "total": 1.094953546347063,
+        "length": 6,
+        "changed": false
+      },
+      "erase": {
+        "immediate": 0.0,
+        "total": 1.1347144768745352,
+        "length": 6,
+        "changed": false
+      }
+    },
+    {
+      "seed": 31002,
+      "t": 8,
+      "forecast": 0.011238951122496843,
+      "walk": {
+        "immediate": 0.04579370697351845,
+        "total": 0.6374797914479977,
+        "length": 6,
+        "changed": true
+      },
+      "erase": {
+        "immediate": 0.0,
+        "total": 0.0,
+        "length": 6,
+        "changed": false
+      }
+    },
+    {
+      "seed": 31002,
+      "t": 13,
+      "forecast": 0.0043084066038707736,
+      "walk": {
+        "immediate": 0.2133283502033854,
+        "total": 0.4933636081131475,
+        "length": 3,
+        "changed": false
+      },
+      "erase": {
+        "immediate": 0.0,
+        "total": 0.0,
+        "length": 3,
+        "changed": false
+      }
+    },
+    {
+      "seed": 31003,
+      "t": 5,
+      "forecast": 0.0039844680900884555,
+      "walk": {
+        "immediate": -0.06048068920092933,
+        "total": 1.6284487925386986,
+        "length": 6,
+        "changed": false
+      },
+      "erase": {
+        "immediate": 0.0,
+        "total": 0.0,
+        "length": 6,
+        "changed": false
+      }
+    },
+    {
+      "seed": 31004,
+      "t": 13,
+      "forecast": 0.004680883232187738,
+      "walk": {
+        "immediate": 0.11452123141492476,
+        "total": -0.0582291898844918,
+        "length": 3,
+        "changed": false
+      },
+      "erase": {
+        "immediate": 0.0,
+        "total": 0.0,
+        "length": 3,
+        "changed": false
+      }
+    },
+    {
+      "seed": 31007,
+      "t": 5,
+      "forecast": 0.024182089967576204,
+      "walk": {
+        "immediate": -0.8993377918648193,
+        "total": -0.8724787484373191,
+        "length": 6,
+        "changed": false
+      },
+      "erase": {
+        "immediate": 0.0,
+        "total": -0.41164649883676047,
+        "length": 6,
+        "changed": false
+      }
+    },
+    {
+      "seed": 31008,
+      "t": 5,
+      "forecast": 0.007586253864301007,
+      "walk": {
+        "immediate": 0.6660061042961624,
+        "total": 0.413371637323064,
+        "length": 6,
+        "changed": false
+      },
+      "erase": {
+        "immediate": 0.0,
+        "total": -0.22553410722263637,
+        "length": 6,
+        "changed": false
+      }
+    },
+    {
+      "seed": 31015,
+      "t": 3,
+      "forecast": 0.021771197233415807,
+      "walk": {
+        "immediate": 0.0660401277011306,
+        "total": 0.15690148180406416,
+        "length": 6,
+        "changed": true
+      },
+      "erase": {
+        "immediate": 0.0,
+        "total": 0.0,
+        "length": 6,
+        "changed": false
+      }
+    },
+    {
+      "seed": 31018,
+      "t": 13,
+      "forecast": 0.005212859706811623,
+      "walk": {
+        "immediate": -0.510962447031715,
+        "total": -1.0555720084868891,
+        "length": 3,
+        "changed": false
+      },
+      "erase": {
+        "immediate": 0.0,
+        "total": 0.0,
+        "length": 3,
+        "changed": false
+      }
+    },
+    {
+      "seed": 31019,
+      "t": 3,
+      "forecast": 0.021771197233415807,
+      "walk": {
+        "immediate": -0.162092014264403,
+        "total": -0.6753024143188306,
+        "length": 6,
+        "changed": false
+      },
+      "erase": {
+        "immediate": 0.0,
+        "total": 0.0,
+        "length": 6,
+        "changed": false
+      }
+    },
+    {
+      "seed": 31020,
+      "t": 13,
+      "forecast": 0.005615501517639565,
+      "walk": {
+        "immediate": -0.37881824438604667,
+        "total": -0.4502417765457497,
+        "length": 3,
+        "changed": false
+      },
+      "erase": {
+        "immediate": 0.0,
+        "total": 0.0,
+        "length": 3,
+        "changed": false
+      }
+    },
+    {
+      "seed": 31022,
+      "t": 5,
+      "forecast": 0.0090481115708545,
+      "walk": {
+        "immediate": -0.1266101012051327,
+        "total": -0.03099518271441118,
+        "length": 6,
+        "changed": false
+      },
+      "erase": {
+        "immediate": 0.0,
+        "total": -0.2400401347283805,
+        "length": 6,
+        "changed": false
+      }
+    },
+    {
+      "seed": 31022,
+      "t": 13,
+      "forecast": 0.0014400659399774751,
+      "walk": {
+        "immediate": -0.2621275708136069,
+        "total": -0.4225370619782825,
+        "length": 3,
+        "changed": false
+      },
+      "erase": {
+        "immediate": 0.0,
+        "total": 0.0,
+        "length": 3,
+        "changed": false
+      }
+    },
+    {
+      "seed": 31023,
+      "t": 3,
+      "forecast": 0.021771197233415807,
+      "walk": {
+        "immediate": 0.1828261889772116,
+        "total": 0.39748796035828404,
+        "length": 6,
+        "changed": true
+      },
+      "erase": {
+        "immediate": 0.0,
+        "total": 0.0,
+        "length": 6,
+        "changed": false
+      }
+    }
+  ]
+}
