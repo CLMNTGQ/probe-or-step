@@ -1,0 +1,226 @@
+{
+  "False": {
+    "history": {
+      "hits": [
+        24,
+        24,
+        23,
+        23
+      ],
+      "mean_distance": [
+        0.015004869402743806,
+        0.023079980195031033,
+        0.025945607902341225,
+        0.021589528450852113
+      ],
+      "upright": 24,
+      "changed_first": 0,
+      "changed_trajectory": 0,
+      "history_minus_method": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "latest": {
+      "hits": [
+        24,
+        24,
+        23,
+        23
+      ],
+      "mean_distance": [
+        0.01454742027252165,
+        0.022071662884446713,
+        0.02666015583725662,
+        0.023715704478542737
+      ],
+      "upright": 24,
+      "changed_first": 0,
+      "changed_trajectory": 4,
+      "history_minus_method": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "masked_first": {
+      "hits": [
+        24,
+        24,
+        23,
+        23
+      ],
+      "mean_distance": [
+        0.01486421282393697,
+        0.023277264642663425,
+        0.025966473251855943,
+        0.021551259312231674
+      ],
+      "upright": 24,
+      "changed_first": 0,
+      "changed_trajectory": 3,
+      "history_minus_method": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "pose_announcement": {
+      "hits": [
+        24,
+        24,
+        23,
+        23
+      ],
+      "mean_distance": [
+        0.015004869402743806,
+        0.023079980195031033,
+        0.025945607902341225,
+        0.021589528450852113
+      ],
+      "upright": 24,
+      "changed_first": 0,
+      "changed_trajectory": 0,
+      "history_minus_method": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "informed": {
+      "hits": [
+        24,
+        24,
+        22,
+        21
+      ],
+      "mean_distance": [
+        0.013414083798536243,
+        0.022414858204003036,
+        0.029925990821569357,
+        0.037184252009680153
+      ],
+      "upright": 24,
+      "changed_first": 12,
+      "changed_trajectory": 23,
+      "history_minus_method": 0.125,
+      "interval": [
+        -0.041666666666666664,
+        0.3333333333333333
+      ]
+    }
+  },
+  "True": {
+    "history": {
+      "hits": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "mean_distance": [
+        0.015004869402743806,
+        0.023079980195031033,
+        0.022702971521784913,
+        0.01880005715506
+      ],
+      "upright": 24,
+      "changed_first": 0,
+      "changed_trajectory": 0,
+      "history_minus_method": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "latest": {
+      "hits": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "mean_distance": [
+        0.01454742027252165,
+        0.022071662884446713,
+        0.022002400414504273,
+        0.0186628007683492
+      ],
+      "upright": 24,
+      "changed_first": 0,
+      "changed_trajectory": 3,
+      "history_minus_method": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "masked_first": {
+      "hits": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "mean_distance": [
+        0.01486421282393697,
+        0.023277264642663425,
+        0.02531332383922895,
+        0.020305205023868633
+      ],
+      "upright": 24,
+      "changed_first": 0,
+      "changed_trajectory": 3,
+      "history_minus_method": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "pose_announcement": {
+      "hits": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "mean_distance": [
+        0.015004869402743806,
+        0.023079980195031033,
+        0.022702971521784913,
+        0.01880005715506
+      ],
+      "upright": 24,
+      "changed_first": 0,
+      "changed_trajectory": 0,
+      "history_minus_method": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "informed": {
+      "hits": [
+        24,
+        24,
+        24,
+        22
+      ],
+      "mean_distance": [
+        0.013414083798536243,
+        0.022414858204003036,
+        0.022582280366045513,
+        0.0297990421861644
+      ],
+      "upright": 24,
+      "changed_first": 12,
+      "changed_trajectory": 23,
+      "history_minus_method": 0.08333333333333333,
+      "interval": [
+        0.0,
+        0.20833333333333334
+      ]
+    }
+  }
+}
