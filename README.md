@@ -2,6 +2,8 @@
 
 **When Is an Exploratory Step Worth Taking? Memory and Information Value in Locomotion and Pushing**
 
+**[When should a controller forget a contact?](research/two-timescale/README.md)** After a hidden change, adaptive memory improved late pushing utility by 0.208 over fixed smoothing. In continuous walking, predicting an independent reset on the same support improved control even with only the latest contact. Selective testing succeeded in a controlled delayed-release task. Its benefit remains unproven for robot first movements.
+
 **Multi-step studies.** [Sequential pushing and delayed information](research/sequential-pushing/README.md) · [Continuous MicroDuck pilot](research/sequential-microduck/README.md) · [Manuscript](paper/main.pdf)
 
 A recurrent predictor improved 16-second pushing utility by 0.308 over a latest-transition predictor under held-out viscous drag. The hybrid first-choice planner selected ordinary actions on all three routes across three fits. A delayed-release control shows how the expected return of a diagnostic action depends on the persistence of the hidden property. In 17.6-second continuous biped missions the baseline already reached 94 of 96 checkpoints on persistent contact.

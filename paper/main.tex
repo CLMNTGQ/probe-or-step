@@ -22,7 +22,10 @@ under withheld viscous drag (95\% paired interval $[0.249,0.368]$).
 Yet anticipating the first transient provided little incremental
 benefit in the learned controller. A binary release model identifies
 when persistence and delay make information worth its cost. Continuous
-MicroDuck missions exposed a ceiling at 94 of 96 checkpoints. Across
+MicroDuck missions exposed a ceiling at 94 of 96 checkpoints.
+After hidden object replacement, adaptive memory gained 0.208 in
+late pushing utility over fixed smoothing. In walking, changing the
+prediction target helped even a memoryless contact encoder. Across
 these simulations, we find evidence for the value of history and
 limits on attributing successful first movements to information seeking.
 \end{abstract}
@@ -966,6 +969,145 @@ differed in their action sequences on four persistent and three
 changing runs. No falls occurred. Checkpoints share the same robot
 trajectory; the effective sample is 24 reset pairs. This ceiling
 limits sensitivity to information value in this route.
+
+\section{When should a controller forget a contact?}
+We distinguish three decisions: how much to trust a new measurement,
+whether to pay for one, and which subsequent command to execute.
+The \href{https://github.com/CLMNTGQ/probe-or-step/blob/4187d56cd2caba3bc6b5bbc071510ed6c241ad4d/research/two-timescale/protocol.md}{protocol}
+specified the three tests below before evaluation. The gate exchange,
+interpolation comparison and independent-reset follow-up are exploratory.
+
+\paragraph{Two time scales.}
+A fast encoder maps a standardized action and sensor packet to
+$z_t\in\mathbb{R}^{32}$. A slow state predicts the response vector for
+all commands. With $h_1=z_1$, the learned scalar update is
+\[
+  \alpha_t=\sigma(g_\theta(z_t,|z_t-h_{t-1}|)),\qquad
+  h_t=(1-\alpha_t)h_{t-1}+\alpha_t z_t,\qquad
+  \hat y_t=D_\theta(h_t).
+\]
+Separate fits fix $\alpha$ at 1 (latest) or 0.25 (slow). Each model
+minimizes squared error on standardized action outcomes. The gate
+sees latent disagreement and the current embedding. It has no explicit
+change label. The targets require simulator interventions.
+
+\paragraph{Hidden replacement.}
+For each of three training seeds, half of 4,096 eight-push histories
+change object once at a random interior boundary. We evaluate 512
+paired draws with either constant dry contact, a new dry object after
+8~s, or a new object with unseen viscous drag at the same time.
+A common random sequence of nonzero ordinary commands isolates model
+error from the feedback policy. Before observing the fifth push on
+a replacement object, adaptive displacement error averaged 34.0~mm
+over all eight commands. After that observation it fell to 12.0~mm
+versus 26.0~mm for slow and 8.9~mm for latest. By push eight the
+respective errors were 5.2, 12.3 and 9.0~mm. The first update weight
+after replacement rose from 0.408 on stable controls to 0.594
+(paired difference $0.186\ [0.168,0.204]$).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../research/two-timescale/revision.pdf}
+\caption{A and B use identical replay commands. The vertical line marks
+the hidden change. Bands show pointwise 95\% episode bootstrap intervals.
+C shows the delayed-release control with an uninformative cue. At low
+retention the two time interpolation rules disagree on buying a test.}
+\end{figure}
+
+\begin{table}[htbp]\centering
+\begin{tabular}{lrrrl}
+\toprule
+Contact & Latest & Slow & Adaptive & Adaptive minus slow (95\%)\\
+\midrule
+Stable & 1.484 & 1.726 & 1.727 & $0.001\ [-0.022,0.024]$\\
+Replacement & 1.365 & 1.254 & 1.462 & $0.208\ [0.163,0.255]$\\
+New object with drag & 1.341 & 1.291 & 1.426 & $0.135\ [0.093,0.178]$\\
+\bottomrule
+\end{tabular}
+\caption{Closed-loop utility over the last two docks (8--16~s), with
+a common first push. Each policy carries its own position into the
+second half. Intervals average three fits within each episode before
+resampling and are conditional on those fits.}
+\end{table}
+
+To isolate the role of assigning updates to the right history, we
+exchanged gate weights between paired episodes at every step with
+network weights held fixed. The original controller gained
+$0.070\ [0.036,0.104]$ in late utility after replacement and
+$0.048\ [0.009,0.087]$ with added drag (256 resampled pairs).
+This intervention changes later states as well as current updates.
+For initial action choice we simulated 256 common training-distribution
+histories per route and candidate, anticipating full or masked first
+acceleration with full feedback at execution. The adaptive controller
+chose ordinary actions in all nine route--fit combinations. Its
+16~s anticipation effect after replacement was
+$-0.003\ [-0.016,0.010]$. Rapid revision alone gives little evidence
+for seeking a dedicated measurement.
+
+\subsection{Which part transfers to continuous walking?}
+We refit the architecture to predict local final poses for four gestures
+and ten continuations from a first gesture, local pose and motion trace.
+Histories resample 24 isolated training resets by support. Each live
+block begins with the same 0.50~s forward command, allowing only the
+continuation to vary. This differs from the earlier free-choice pilot.
+We average the maximum position error during each of four checkpoint
+dwells within a reset. On 24 fresh resets with changing support the
+adaptive model gave 9.05~cm, latest 8.56~cm and slow 3.30~cm. The
+adaptive gate put over 99.9\% weight on the new contact at block five,
+even under stable conditions.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{llrrr}
+\toprule
+Target reset & Update & Stable (cm) & Change (cm) & Change hits$^{*}$\\
+\midrule
+Same & Latest & 9.84 & 10.19 & 32/96\\
+Same & Slow & 3.30 & 3.31 & 90/96\\
+Same & Adaptive & 10.82 & 10.47 & 26/96\\
+Independent & Latest & 3.23 & 3.02 & 88/96\\
+Independent & Slow & 3.35 & 3.20 & 93/96\\
+Independent & Adaptive & 3.49 & 3.20 & 91/96\\
+\bottomrule
+\end{tabular}
+\caption{Exploratory replication on 24 further matched resets. $^{*}$All
+four checkpoints on routes with a support change, including the two
+before the switch. No falls occurred.}
+\end{table}
+
+We hypothesized that predicting the same reset rewards encoding
+trial-specific motion. In a follow-up we independently sampled the
+target reset on the same support, keeping the input histories fixed.
+For the adaptive model this reduced changing-route error by
+$7.26$~cm (paired 95\% interval $[5.65,8.80]$). Its difference from
+the independently trained latest model was $+0.18$~cm
+$[-0.64,1.00]$. The gate still weighted the new packet by 0.995
+at the change. The target intervention improved prediction-based
+control without establishing a transfer of selective memory.
+Only the architecture and fitting procedure were shared across tasks,
+with one robot fit seed and separate parameters.
+
+\subsection{Can predicted outcomes guide information purchase?}
+In the binary control we estimated command success conditional on
+cue agreement with each possible sign and with no sign. We estimated
+agreement frequencies separately. For each known retention and cue
+quality, training used 131,072 simulated paired command outcomes at
+each of 4 and 12~s, without mass labels. At 8~s we interpolate the
+signed success advantage over chance by its geometric mean when
+the sign agrees, otherwise setting the advantage to zero. This
+assumes exponential loss of information. The controller buys if
+\[
+  \sum_s \hat p(s\mid c)\max_a\hat p(\mathrm{hit}\mid c,s,a)
+  -\max_a\hat p(\mathrm{hit}\mid c,a)>0.12 .
+\]
+On 4,096 fresh draws shared across the six conditions it bought for
+uninformative cues with retention 1 and 0.8 only. All six choices
+agreed with the analytic first-release rule. Equal-weight first-release
+utility was 0.713, gaining $0.068\ [0.062,0.073]$ over skipping and
+$0.063\ [0.059,0.066]$ over always buying. Linear interpolation
+incorrectly bought at retention 0.5 with an uninformative cue
+(predicted $+0.006$, analytic $-0.020$). The channel, persistence
+regime and functional form supply strong structure. This control
+tests interpolation at one withheld delay. Learning diagnostic
+movements from unstructured robot interaction remains open.
 
 \section{What does the world model contribute?}
 On the primary goal, rolling the latent state forward improved success
