@@ -158,3 +158,7 @@ See [same packet, one decision later](TIMING.md) for the pilot design before col
 ## Amendment 9 · Order of preceding loads
 
 [Development specification](MEMORY.md) for the archive audit and synthetic memory controls. No freeze.
+
+## Amendment 10 · Predicting loss of recoverability
+
+[Development specification](CONSEQUENCES.md) for action-dependent forecasts under parameter shift. This is separate from the stopped purchase experiment. No freeze.

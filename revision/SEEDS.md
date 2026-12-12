@@ -65,3 +65,9 @@ Consumed 2026122000–2026122031, replayed 2026122000 and 2026122016 for integri
 Reuse stream-fit (34000–34063, split 48/16) and the existing prefix bank solely as development. Reserve walking 2026122100–2026122131 for design and 2026122132–2026122163 for validation. Reserve [20261212,3,0,140–159] for load-memory diagnostics, common pushing noise, trees and bootstrap. No test allocation.
 
 Consumed all 64 walking development starts. ID 2026122100 also served for preflight and equilibrium, 2026122100 and 2026122132 for replay, all 64 for paired reset checks. Streams 140–141 supplied archive resamples, 142 common pulse noise, 143–145 tree seeds and 146–147 paired resamples. Keep the rest of the block reserved.
+
+## Phase 3 amendment 10 · consequence prediction development only
+
+Reuse 2026121900–2026121947 solely for training and sensor recovery. Reserve 2026122200–2026122231 for walking development validation. Reserve [20261212,3,0,160–179] for this diagnostic. Use 160 for training pulse noise, 161 for validation noise, 162–166 for five training initializations, 167–168 for paired descriptive resampling. No test allocation.
+
+Consumed all 32 reserved validation starts. Preflight replay used 2026121900. Independent sensor-window checks reused 2026121900, 2026122200 and 2026122231. Streams 160–168 used as specified. Training seeds 265892955, 766225661, 1632150836, 1668660879 and 2010924130 were shared across tasks and neural methods. Same-seed replays verify integrity only. Keep 169–179 reserved.

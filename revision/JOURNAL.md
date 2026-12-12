@@ -67,3 +67,9 @@ User authorized the [roadmap](ROADMAP.md). [Lots 1 and 2](PREFIX.md) added 6,144
 Applied [JEPA lots 0 and 1](JEPA_PLAN.md). [Archive diagnostics and synthetic memory](MEMORY.md) include 64 development resets and 16,384 walking branches. An initial two-floor reshape failed before collection and was fixed. The load order changes outcomes, yet the planner gains 0.007 points over the filter in walking and zero in pushing. A post hoc empirical ceiling with fixed downstream plans leaves 0.784 and zero points over the filter. All 740 enumeration checks passed.
 
 **STOP before lot 2.** No new neural model, test allocation, freeze, manuscript change or increase in ratings.
+
+## 2026-12-12 · Phase 3 · Forecasting the loss of a correction
+
+The user approved a separate development diagnostic on action consequences, recoverability and dynamics transfer. [Results and controls](CONSEQUENCES.md) cover 40 small neural fits, 6,144 replayed and 8,192 fresh walking branches. The JEPA-style rollout passes the original pushing screen but loses to a post hoc physics grid. On shifted walking floors it succeeds in 9.38% of cases against 54.69% for a fixed sequence. The failure occurs at different command stages. Retain the failed walking comparison and both discrete and continuous physics results.
+
+**STOP for review.** No purchase-model training, test allocation, freeze, manuscript change or higher score.

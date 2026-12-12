@@ -32,3 +32,7 @@ The [contact prefix comparison](PREFIX.md) does not establish a robust planning 
 ## Phase 3 · Synthetic memory
 
 [The load intervention](MEMORY.md) changes simulated outcomes. Both comparisons miss the one-point requirement over the Bayesian reference. The synthetic fixture, small walking validation bank and absence of independent replication leave all six provisional ratings unchanged.
+
+## Phase 3 · Action consequences
+
+[The transfer diagnostic](CONSEQUENCES.md) uses five paired initializations and resamples fits and starts. Its shifted walking result fails, while the pushing comparison depends on the physical reference. The six baseline ratings remain provisional. No confirmatory evidence, independent reproduction or hardware trial.
