@@ -166,3 +166,7 @@ See [same packet, one decision later](TIMING.md) for the pilot design before col
 ## Amendment 11 · One feedback update
 
 [Exploratory suffix replanning](FEEDBACK.md) uses previously inspected development data and fixed first commands. No new primary or freeze.
+
+## Amendment 12 · Three counterfactual branches
+
+[Development specification](BRANCHES.md) for keeping, correcting or taking an extra movement. Reuses exposed simulation starts. No new primary, test allocation or freeze.

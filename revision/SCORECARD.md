@@ -40,3 +40,7 @@ The [contact prefix comparison](PREFIX.md) does not establish a robust planning 
 ## Phase 3 · One feedback update
 
 [Paired feedback replay](FEEDBACK.md) leaves the six ratings unchanged. The learned state update does not establish robust adaptation under shift. A known-physics controller benefits from the second pushing packet on these reused simulation settings. The evidence remains exploratory and lacks independent replication.
+
+## Phase 3 · Three alternative futures
+
+[The three-way selector](BRANCHES.md) failed the joint screen. The exact-physics pushing result is post hoc, with reused development settings and no walking replication. The original six ratings remain provisional.

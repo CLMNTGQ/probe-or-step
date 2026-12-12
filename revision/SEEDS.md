@@ -77,3 +77,11 @@ Consumed all 32 reserved validation starts. Preflight replay used 2026121900. In
 Reuse only amendment 10 train and development validation observations, archived initializations 162–166 and pulse streams 160–161. Reserve 180–184 for paired adapter and recurrent fits and 185–186 for paired intervals in the same [20261212,3,0,stream] namespace. No new test or simulation IDs.
 
 Used streams 180–184 (662962742, 154680447, 1097715667, 2116454434, 1615371594) and 185–186. Same-seed replay is for internal verification. No additional starts were collected.
+
+## Phase 3 amendment 12 · three interventions
+
+Reuse the amendment 10 training and validation starts, forcing the same first action per fit as in amendment 11. No new test or reset IDs. In the development namespace [20261212,3,0,stream], retain archived pulse draws 160–161 and base fits 162–166. Reserve 190–191 for extra pulse noise, 192–196 for matched neural fits, 197–198 for descriptive resampling. All validation settings were previously seen.
+
+Stream 199 is reserved for the post hoc paired pulse-grid control, with the same starts and noises.
+
+Amendment 12 consumed streams 190–199 as recorded. All prior reset IDs were reused, with 2026121900 for preflight and 2026121900, 2026122200 and 2026122231 for independent replay of selected sequences. The repeated neural fits used identical seeds for verification only.

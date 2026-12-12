@@ -79,3 +79,9 @@ The user approved a separate development diagnostic on action consequences, reco
 The user approved adapting the state after the first command. [Paired suffix comparison](FEEDBACK.md) reconstructs all ten original predictors and reuses the inspected development banks. Under shift the error update changes walking success by −3.44 points and pushing by +2.17. Neither clears the feedback criteria. The pushing grid with privileged physics gains 3.39 points from the same observation. [Additional diagnostics](feedback_check.json) record rescues, spoiled successes and within-setting rankings.
 
 **STOP for review.** No new task, primary, freeze, test collection, manuscript edit or score increase.
+
+## 2026-12-12 · Phase 3 · Keep, correct or probe
+
+Approved development follow-up. [Three counterfactual branches](BRANCHES.md) added 14,336 walking continuations and 40 selector fits. Under shift the JEPA-style selector trails the training-best constant by 7.89 points on walking and 3.95 on pushing. A post hoc pushing control using exact physics gains 2.71 net points from a fixed extra pulse, while hiding its packet gives −4.84. Fixed-policy gains change sign across settings. Neither selective probing nor a JEPA advantage is established. Original results and the roundoff check are documented.
+
+**STOP for review.** No new primary, test allocation, freeze, manuscript change or higher score.

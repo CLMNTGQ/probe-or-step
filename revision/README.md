@@ -1,9 +1,10 @@
 # Measurement timing in simulation
 
-**Current status.** [The feedback study](FEEDBACK.md) did not establish reliable recovery through prediction error. Measurement purchase remains on hold.
+**Current status.** [The three-way selector](BRANCHES.md) missed the joint screen. A post hoc pushing control found a benefit for an extra pulse with a known physics model.
 
 | Question | Record |
 |---|---|
+| Keep, correct or probe? | [Paired interventions](BRANCHES.md) · [Results](BRANCH_TABLES.md) |
 | Can feedback rescue the plan? | [One update](FEEDBACK.md) · [Paired results](FEEDBACK_TABLES.md) |
 | Which command prevents recovery? | [Consequence prediction](CONSEQUENCES.md) · [Tables](CONSEQUENCE_TABLES.md) |
 | Does prior load order improve timing? | [JEPA plan](JEPA_PLAN.md) · [Memory results](MEMORY.md) · [Earlier contact study](PREFIX.md) |
