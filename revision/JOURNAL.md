@@ -43,3 +43,9 @@ Human approval selected the measurement question. [A1 draft and evidence](A1.md)
 ## 2026-12-12 · Phase 3 · Direction approved
 
 The user approved [early versus delayed access](WORLD_MODEL_PROPOSAL.md), the first two development experiments and a branch push. Preserve all earlier exploratory failures. The new comparison with and without latent rollouts remains a proposal for a later protocol. No confirmatory freeze or release.
+
+## 2026-12-12 · Phase 3 · Immediate versus delayed delivery
+
+[Two development experiments](TIMING.md) used 4,608 new MuJoCo branches and two simulated pushing modes. Delaying the same packet changes the optimal purchase decision across the selected pushing cases. On walking all nine viable conditions favor buying on design and the predicted ordering reverses on validation. The planner ties always buying in walking and gains 0.78 points over distance on pushing. Exhaustive checks pass on all 130 conditions. No neural training, confirmatory freeze, held-out test or change to the article. The authorized publication of development commits on a revision branch leaves repository visibility unchanged.
+
+**STOP for review.** Current evidence fails the two-task discrimination requirement.
