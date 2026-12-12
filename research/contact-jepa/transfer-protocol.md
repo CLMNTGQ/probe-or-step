@@ -1,0 +1,7 @@
+# JEPA transfer to new local goals
+
+Freeze the three JEPA fits, adapters, bandwidths, readouts, score and schedules from the continuous study. Pair simulator seeds 37000–37023 with schedules 31000–31023. Generate one new sequence of 16 local pose goals for each seed using NumPy default_rng(seed + 81000). Draw three independent uniform coordinates in [0.075,0.14] m forward, [0.010,0.030] m lateral and [0.15,0.60] radians yaw. The controller sees the upcoming goals. This changes their composition within the previous coordinate ranges, with no tuning on the new sequences.
+
+Primary contrast: adapted minus unadapted continuous JEPA mean utility per block. Secondary contrasts: adapted minus normalization alone, adapted minus blind forecast, and adapted minus resetting the prior to uniform at every decision. The reset intervention retains the horizon and still uses actual feedback before choosing a continuation. It removes past observations at decision time without retraining. All arms retain the original reader in block one.
+
+Use complete trajectories, average over the three fits within each reset, then bootstrap paired starts within the three schedule strata, 5,000 draws. Report positional and angular errors, hits and falls alongside utility and counts of rolls. A generalization claim concerns new goals for this simulated robot, not novel hardware or new physics. The earlier cohort remains separate.
