@@ -1,0 +1,309 @@
+id,section,tex_lines,claim,source_file,producer,status,verified,evidence,audit
+Q001,Abstract,18,Primary rollout over fork only +8/256,research/geometry-probe/decisions.csv | research/geometry-probe/design.json,experiments/world_model/geometry_probe.py,exploratory,yes,R,revision/decisions.py
+Q002,Abstract,20,Mixed 16 s gain +0.308,research/sequential-pushing/recurrent-results.json,experiments/sequential_pushing/recurrent.py,confirmatory,no,A,revision/aggregates.py
+Q003,Abstract,21,"Interval [0.249,0.368]",research/sequential-pushing/recurrent-results.json,experiments/sequential_pushing/recurrent.py,confirmatory,no,S,revision/aggregates.py
+Q004,Abstract,25,Persistent 94/96,research/sequential-microduck/duck-results.json,experiments/sequential_microduck/pilot.py | experiments/sequential_microduck/summary.py,confirmatory,no,A,revision/aggregates.py
+Q005,Abstract,26-27,Adaptive over slow +0.208 late,research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,no,A,revision/aggregates.py
+Q006,Abstract,29,Mixed vs walk and roll over 35.2 s,research/active-route/routes.json.gz,experiments/active_route/route.py | experiments/active_route/report.py,confirmatory,yes,R,revision/replay.py
+Q007,Abstract,32,"Anticipation +0.0027 [-0.0114,0.0154]",research/contact-jepa/routes.json.gz,experiments/contact_jepa/simulate.py | experiments/contact_jepa/evaluate.py,confirmatory,yes,R,revision/replay.py
+Q008,1,57,Eight blocks,research/sequential-microduck/duck-results.json,experiments/sequential_microduck/pilot.py | experiments/sequential_microduck/summary.py,confirmatory,yes,D,manual
+Q009,1,61-62,Window 20 and state 24,experiments/world_model/latent_prediction.py,experiments/world_model/latent_prediction.py,exploratory,yes,D,manual
+Q010,1,70,Ten terminal poses and minimum uprightness,research/geometry-probe/decisions.csv | research/geometry-probe/design.json,experiments/world_model/geometry_probe.py,exploratory,yes,D,manual
+Q011,1,87,Diagram state 24,experiments/world_model/latent_prediction.py,experiments/world_model/latent_prediction.py,exploratory,yes,D,manual
+Q012,2,104-110,"Binary outcome and two fixed branch contrasts, sign-error bound",paper/main.tex,paper/main.tex,exploratory,yes,T,manual
+Q013,3,113-117,"Two regimes, q>=1/2, deadline and tolerance boundary",experiments/exact_probe.py,experiments/exact_probe.py,exploratory,yes,T,manual
+Q014,3,126,"qD=.55, intercept +17.25 pp",experiments/exact_probe.py,experiments/exact_probe.py,exploratory,yes,R,revision/decisions.py
+Q015,3,127,"qD=.65, intercept +7.25 pp",experiments/exact_probe.py,experiments/exact_probe.py,exploratory,yes,R,revision/decisions.py
+Q016,3,128,"qD=.75, intercept -2.75 pp",experiments/exact_probe.py,experiments/exact_probe.py,exploratory,yes,R,revision/decisions.py
+Q017,3,131,"qP=s=.85, common endpoint -15 pp",experiments/exact_probe.py,experiments/exact_probe.py,exploratory,yes,R,revision/decisions.py
+Q018,3,134,Crossing 29/89 ≈ .326,experiments/exact_probe.py,experiments/exact_probe.py,exploratory,yes,R,revision/decisions.py
+Q019,3,134,t=0 net 7.25 vs signal value 29.75 pp,experiments/exact_probe.py,experiments/exact_probe.py,exploratory,yes,R,revision/decisions.py
+Q020,3,134,"t=.5 direct 82.5%, probe 78.625%",experiments/exact_probe.py,experiments/exact_probe.py,exploratory,yes,R,revision/decisions.py
+Q021,4,138-139,"BAM delay 3–6 substeps at 5 ms, control 50 Hz",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/rollouts.py,exploratory,yes,D,manual
+Q022,4,142-146,"20/65 ms, .5 s at .20 m/s or 1 rad/s, three 1.6 s continuations, .5 s hold and ten samples",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/rollouts.py,exploratory,yes,D,manual
+Q023,4,157-158,Three continuations from each branch,research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/rollouts.py,exploratory,yes,D,manual
+Q024,4,168-170,"Replay 1000 firm 20 ms, .23 m/s and .65 rad/s",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/rollouts.py,exploratory,yes,D,manual
+Q025,4,169,Six displayed frames in montage layout,research/microduck-sim/mujoco-replay.jpg,experiments/microduck/illustrate.py,exploratory,yes,D,manual
+Q026,4,179,Four features per support and branch,research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,D,manual
+Q027,4,186,"64 fit and 64 held out, 12 rows per reset",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q028,4,189-190,"Primary (15,4,25°), tolerances (4,10°)",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,D,manual
+Q029,4,191,Forecast -31.85 pp,research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q030,4,192-193,"87/128 vs 128/128, -32.03 [-39.84,-24.22] pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q031,4,194,Best fixed probe 68/128,research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q032,4,196,Direct identification 127/128,research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q033,4,197,Fixed direct 128/128,research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q034,4,200-202,"Oracle 36/64 firm and 60/64 soft, 9 recoverable of 41",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q035,4,207,"Fig 5 turn25 at 2 cm and 5 deg, -80.5 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q036,4,207,"Fig 5 turn25 at 2 cm and 10 deg, -89.1 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q037,4,207,"Fig 5 turn25 at 2 cm and 20 deg, -89.1 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q038,4,207,"Fig 5 turn25 at 2 cm and 30 deg, -89.1 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q039,4,207,"Fig 5 turn25 at 4 cm and 5 deg, -54.7 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q040,4,207,"Fig 5 turn25 at 4 cm and 10 deg, -32.0 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q041,4,207,"Fig 5 turn25 at 4 cm and 20 deg, -10.2 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q042,4,207,"Fig 5 turn25 at 4 cm and 30 deg, -7.0 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q043,4,207,"Fig 5 turn25 at 8 cm and 5 deg, -53.9 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q044,4,207,"Fig 5 turn25 at 8 cm and 10 deg, -22.7 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q045,4,207,"Fig 5 turn25 at 8 cm and 20 deg, -0.8 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q046,4,207,"Fig 5 turn25 at 8 cm and 30 deg, +0.0 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q047,4,207,"Fig 5 turn25 at 12 cm and 5 deg, -53.9 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q048,4,207,"Fig 5 turn25 at 12 cm and 10 deg, -18.8 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q049,4,207,"Fig 5 turn25 at 12 cm and 20 deg, -0.8 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q050,4,207,"Fig 5 turn25 at 12 cm and 30 deg, -0.8 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q051,4,207,"Fig 5 turn43 at 2 cm and 5 deg, -25.8 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q052,4,207,"Fig 5 turn43 at 2 cm and 10 deg, -32.8 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q053,4,207,"Fig 5 turn43 at 2 cm and 20 deg, -32.8 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q054,4,207,"Fig 5 turn43 at 2 cm and 30 deg, -32.8 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q055,4,207,"Fig 5 turn43 at 4 cm and 5 deg, -25.0 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q056,4,207,"Fig 5 turn43 at 4 cm and 10 deg, -35.9 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q057,4,207,"Fig 5 turn43 at 4 cm and 20 deg, -32.0 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q058,4,207,"Fig 5 turn43 at 4 cm and 30 deg, -32.0 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q059,4,207,"Fig 5 turn43 at 8 cm and 5 deg, -25.0 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q060,4,207,"Fig 5 turn43 at 8 cm and 10 deg, -35.2 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q061,4,207,"Fig 5 turn43 at 8 cm and 20 deg, -10.9 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q062,4,207,"Fig 5 turn43 at 8 cm and 30 deg, +0.0 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q063,4,207,"Fig 5 turn43 at 12 cm and 5 deg, -25.0 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q064,4,207,"Fig 5 turn43 at 12 cm and 10 deg, -35.2 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q065,4,207,"Fig 5 turn43 at 12 cm and 20 deg, -10.9 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q066,4,207,"Fig 5 turn43 at 12 cm and 30 deg, +0.0 pp",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q067,4,209-211,"(15,4) and (18,8), 64 paired starts, 29 negative and 3 ties",research/microduck-sim/rollouts.jsonl.gz,experiments/microduck/bayes.py,exploratory,yes,R,revision/decisions.py
+Q068,5,217,"31 channels, means and standard deviations",experiments/world_model/model.py,experiments/world_model/model.py,exploratory,yes,D,manual
+Q069,5,224-225,"32 deterministic, 4 groups × 4 classes",experiments/world_model/model.py,experiments/world_model/model.py,exploratory,yes,D,manual
+Q070,5,227,24 early observations and 24 terminal draws,research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,D,manual
+Q071,5,231-235,"32/8/32, .5 s start and hold, 3/5 commands and novel 40 ms",research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,D,manual
+Q072,5,237-238,"Design implies 1280/320/1920 trajectories, no raw sequence verification",research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,D,manual
+Q073,5,245-247,Always direct 19/64 and 64/64 at 2.2/2.6 s,research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,R,revision/decisions.py
+Q074,5,248,"Table +38.2/-41.2 pp, 37/64 and 64/64",research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,R,revision/decisions.py
+Q075,5,249,"Bayes +51.4/-23.6 pp, 62/64 and 64/64",research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,R,revision/decisions.py
+Q076,5,250,"Blind +39.9/-36.3 pp, 37/64 and 64/64",research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,R,revision/decisions.py
+Q077,5,251,"Feedback +43.9/-30.5 pp, 37/64 and 64/64",research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,R,revision/decisions.py
+Q078,5,253-255,"32 paired starts × 2 familiar supports, five commands",research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,R,revision/decisions.py
+Q079,5,259-261,"All four selectors pivot short and walk long, feedback +43.9/-30.5 pp",research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,R,revision/decisions.py
+Q080,5,262-263,"Observed +21.9 [9.4,34.4] and -37.5 [-45.3,-28.1] pp",research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,R,revision/decisions.py
+Q081,5,264-266,"40 ms 29/32 and 32/32, -30.5 vs -81.25 pp",research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,R,revision/decisions.py
+Q082,5,270-271,"Three commands, both 37/64 short",research/world-model-v1/paired-decisions-3.csv,experiments/world_model/experiment.py,exploratory,yes,R,revision/decisions.py
+Q083,5,271-272,"Five commands, Bayes 62 vs RSSM 37",research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,R,revision/decisions.py
+Q084,5,273-275,"65 ms accounts for -39.1 [-46.9,-29.7] pp",research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,R,revision/decisions.py
+Q085,5,286-287,"Plot firm 32/32 both, soft 30/32 vs 5/32",research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,R,revision/decisions.py
+Q086,5,291-295,"32 starts, 65 ms RSSM C (.28,1.0) vs Bayes D (.31,.30)",research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,R,revision/decisions.py
+Q087,6,299-300,32 × 3 × 2 schedules × 2 branches × 5 commands = 1920 planned,research/latent-prediction/decisions.csv,experiments/world_model/latent_prediction.py,exploratory,yes,D,manual
+Q088,6,303-305,"Native 65 ms predicted 13/32, observed 23/32",research/latent-prediction/rssm-terminal.csv,experiments/world_model/compare_latents.py,exploratory,yes,R,revision/decisions.py
+Q089,6,306,Linear 30/32 both,research/latent-prediction/rssm-terminal.csv,experiments/world_model/compare_latents.py,exploratory,yes,R,revision/decisions.py
+Q090,6,313-316,"20 ticks, 24 representation and 8 labelled starts",experiments/world_model/latent_prediction.py,experiments/world_model/latent_prediction.py,exploratory,yes,D,manual
+Q091,6,317-318,"Latent short 16/64, long 0/64",research/latent-prediction/decisions.csv,experiments/world_model/latent_prediction.py,exploratory,yes,R,revision/decisions.py
+Q092,6,318,"Observation short 0/64, long 1/64",research/latent-prediction/decisions.csv,experiments/world_model/latent_prediction.py,exploratory,yes,R,revision/decisions.py
+Q093,6,320,Residual latent 34/64 and 0/64,research/latent-prediction/decisions.csv,experiments/world_model/latent_prediction.py,exploratory,yes,R,revision/decisions.py
+Q094,6,321,Bayes 62/64 and 64/64,research/latent-prediction/paired-decisions-5.csv,experiments/world_model/compare_latents.py | experiments/world_model/experiment.py,exploratory,yes,R,revision/decisions.py
+Q095,6,321,32 labelled training starts,research/latent-prediction/paired-decisions-5.csv,experiments/world_model/compare_latents.py | experiments/world_model/experiment.py,exploratory,yes,D,manual
+Q096,6,323-324,Neither long latent continuation branch succeeds,research/latent-prediction/decisions.csv,experiments/world_model/latent_prediction.py,exploratory,yes,R,revision/decisions.py
+Q097,7,330-333,"Eight labelled starts × 40 outcomes = 320, two stages",research/reader-transfer/decisions.csv,experiments/world_model/reader_transfer.py,exploratory,yes,D,manual
+Q098,7,341,"Fig 7 input 20 × 31, 620→64→24, transition 24+4",experiments/world_model/latent_prediction.py,experiments/world_model/latent_prediction.py,exploratory,yes,D,manual
+Q099,7,347,Fig 8 eight labels at reset level and five continuations,research/reader-transfer/decisions.csv,experiments/world_model/reader_transfer.py,exploratory,yes,D,manual
+Q100,7,353,"7000–7031, 60 trajectory design per reset",research/reader-transfer/decisions.csv,experiments/world_model/reader_transfer.py,exploratory,yes,D,manual
+Q101,7,355-356,"Latent short 17→24/64, +10.9 [-4.7,26.6] pp",research/reader-transfer/decisions.csv,experiments/world_model/reader_transfer.py,exploratory,yes,R,revision/decisions.py
+Q102,7,357,"Latent long 0→24/64, +37.5 [26.6,48.4] pp",research/reader-transfer/decisions.csv,experiments/world_model/reader_transfer.py,exploratory,yes,R,revision/decisions.py
+Q103,7,358-359,Long post only 33/64 vs pre only 0/64,research/reader-transfer/decisions.csv,experiments/world_model/reader_transfer.py,exploratory,yes,R,revision/decisions.py
+Q104,7,360-361,Intermediate 31/32 and 0/32,research/reader-transfer/decisions.csv,experiments/world_model/reader_transfer.py,exploratory,yes,R,revision/decisions.py
+Q105,7,361-362,Observation 0→44/64 at each duration,research/reader-transfer/decisions.csv,experiments/world_model/reader_transfer.py,exploratory,yes,R,revision/decisions.py
+Q106,7,367-371,"7000, 65 ms, C/D three instants, 4 cm tolerance, 5.17/.75 cm and D success. Pose sequence missing",research/reader-transfer/README.md | research/reader-transfer/mujoco-cd.jpg,experiments/world_model/render_reader_pair.py,exploratory,no,U,manual
+Q107,8,378-379,32/32 reachable on selected branch at 40 ms,research/geometry-probe/oracle-ceilings.csv | research/geometry-probe/oracle-matrix.csv | research/reader-transfer/decisions.csv,experiments/world_model/geometry_probe.py,exploratory,yes,R,revision/decisions.py
+Q108,8,380-387,"Ten terminal poses, 8/8/8 fitting, calibration and scenario starts",research/geometry-probe/decisions.csv | research/geometry-probe/design.json,experiments/world_model/geometry_probe.py,exploratory,yes,D,manual
+Q109,8,401-403,32 × 4 supports including 35/55 × 2 schedules × 10 branches = 2560 planned,research/geometry-probe/decisions.csv | research/geometry-probe/design.json,experiments/world_model/geometry_probe.py,exploratory,yes,D,manual
+Q110,8,403-405,"Primary per 256 latent 247, fork 239, direct 234, Bayes 249",research/geometry-probe/decisions.csv | research/geometry-probe/design.json,experiments/world_model/geometry_probe.py,exploratory,yes,R,revision/decisions.py
+Q111,8,407,"Latent vs direct +5.1 [2.3,7.8] pp",research/geometry-probe/decisions.csv | research/geometry-probe/design.json,experiments/world_model/geometry_probe.py,exploratory,yes,R,revision/decisions.py
+Q112,8,407-408,"vs Bayes -0.8 [-2.3,0.8] pp",research/geometry-probe/decisions.csv | research/geometry-probe/design.json,experiments/world_model/geometry_probe.py,exploratory,yes,R,revision/decisions.py
+Q113,8,408-411,"221→247, net +26, zero first switches",research/geometry-probe/decisions.csv | research/geometry-probe/design.json,experiments/world_model/geometry_probe.py,exploratory,yes,R,revision/decisions.py
+Q114,8,422-424,At 2.2/2.6 s measured +32.0/-36.7 vs forecast +54.7/-45.3 pp,research/geometry-probe/decisions.csv | research/geometry-probe/design.json,experiments/world_model/geometry_probe.py,exploratory,yes,R,revision/decisions.py
+Q115,8,425-426,"Precommit +43.8, relative feedback -11.7 [-20.3,-3.1] pp",research/geometry-probe/decisions.csv,experiments/world_model/probe_attribution.py,exploratory,yes,R,revision/decisions.py
+Q116,8,427,"Transfer (17,6.5,38°), tolerances (3.5,9°)",research/geometry-probe/decisions.csv | research/geometry-probe/design.json,experiments/world_model/geometry_probe.py,exploratory,yes,D,manual
+Q117,8,429-430,Transfer 182/256 for both,research/geometry-probe/decisions.csv | research/geometry-probe/design.json,experiments/world_model/geometry_probe.py,exploratory,yes,R,revision/decisions.py
+Q118,8,434,.5 s pivot,research/geometry-probe/decisions.csv | research/geometry-probe/design.json,experiments/world_model/geometry_probe.py,exploratory,yes,D,manual
+Q119,9,441-444,"64 task and preview pairs, 2560 planned, five continuations, 20 samples from .5 s",research/prior-intervention/decisions.csv.gz | research/prior-intervention/design.json,experiments/world_model/prior_intervention.py,confirmatory,yes,D,manual
+Q120,9,455-460,"Two supports, equal prior",research/prior-intervention/decisions.csv.gz | research/prior-intervention/design.json,experiments/world_model/prior_intervention.py,confirmatory,yes,D,manual
+Q121,9,483,128/128 identified,research/prior-intervention/preview.csv,experiments/world_model/prior_intervention.py,confirmatory,yes,R,revision/decisions.py
+Q122,9,483-485,2.2 s pivot 118 vs walk 54 per 128,research/prior-intervention/decisions.csv.gz | research/prior-intervention/design.json,experiments/world_model/prior_intervention.py,confirmatory,yes,R,revision/decisions.py
+Q123,9,486-489,"Psi=0, 64 zero pairs, zero switches",research/prior-intervention/decisions.csv.gz | research/prior-intervention/design.json,experiments/world_model/prior_intervention.py,confirmatory,yes,R,revision/decisions.py
+Q124,9,490,One-sided 95% upper 4.57%,research/prior-intervention/decisions.csv.gz | research/prior-intervention/design.json,experiments/world_model/prior_intervention.py,exploratory,yes,R,revision/decisions.py
+Q125,9,492-494,"Secondary 2.6 s walk 128/128, Bayes no switches",research/prior-intervention/decisions.csv.gz | research/prior-intervention/design.json,experiments/world_model/prior_intervention.py,confirmatory,yes,R,revision/decisions.py
+Q126,9,499,Precommit 82→122/128,research/prior-intervention/decisions.csv.gz | research/prior-intervention/design.json,experiments/world_model/prior_intervention.py,confirmatory,yes,R,revision/decisions.py
+Q127,9,501-504,"Adaptive 118/128, matched cost 4/128",research/prior-intervention/decisions.csv.gz | research/prior-intervention/design.json,experiments/world_model/prior_intervention.py,confirmatory,yes,R,revision/decisions.py
+Q128,9,513-516,Two-support affine prior and interior zero criterion,paper/main.tex,paper/main.tex,exploratory,yes,T,manual
+Q129,9,517-518,"+14.1,+95.3 and -79.7,-10.9 pp from pivot minus walk",research/prior-intervention/endpoints.csv,experiments/world_model/prior_intervention.py,exploratory,no,A,revision/aggregates.py
+Q130,10,534-537,".08 m/s for .5 s, 2.2 s, five continuations, 128 preview cases",research/weight-shift/test-decisions.csv | research/weight-shift/design.json,experiments/weight_shift/evaluate.py,confirmatory,yes,D,manual
+Q131,10,545,20-sample embedding,research/weight-shift/test-decisions.csv | research/weight-shift/design.json,experiments/weight_shift/evaluate.py,confirmatory,yes,D,manual
+Q132,10,556,24 fit and 8 scenarios,research/weight-shift/test-decisions.csv | research/weight-shift/design.json,experiments/weight_shift/evaluate.py,confirmatory,yes,D,manual
+Q133,10,566-567,Lateral/walk/pivot RMS 2.21/3.40/8.35 pp,research/weight-shift/test-mechanics.csv,experiments/weight_shift/evaluate.py,exploratory,yes,R,revision/decisions.py
+Q134,10,568-569,Endpoint .038 vs .046 cm,research/weight-shift/test-mechanics.csv,experiments/weight_shift/evaluate.py,exploratory,yes,R,revision/decisions.py
+Q135,10,574,64 × 2 × 3 × 5 = 1920 planned,research/weight-shift/test-decisions.csv | research/weight-shift/design.json,experiments/weight_shift/evaluate.py,confirmatory,yes,D,manual
+Q136,10,575-576,"Masked pivot 96.2%, lateral 94.1%",research/weight-shift/test-decisions.csv | research/weight-shift/design.json,experiments/weight_shift/evaluate.py,confirmatory,yes,R,revision/decisions.py
+Q137,10,578,128 switches lateral to pivot,research/weight-shift/test-decisions.csv | research/weight-shift/design.json,experiments/weight_shift/evaluate.py,confirmatory,yes,R,revision/decisions.py
+Q138,10,579-581,"2 wins 4 losses 122 ties, -1.56 [-5.47,2.34] pp",research/weight-shift/test-decisions.csv | research/weight-shift/design.json,experiments/weight_shift/evaluate.py,confirmatory,yes,R,revision/decisions.py
+Q139,10,582,Pivot 124 vs 70/128,research/weight-shift/test-decisions.csv | research/weight-shift/design.json,experiments/weight_shift/evaluate.py,confirmatory,yes,R,revision/decisions.py
+Q140,10,583,Lateral 126/128 both,research/weight-shift/test-decisions.csv | research/weight-shift/design.json,experiments/weight_shift/evaluate.py,confirmatory,yes,R,revision/decisions.py
+Q141,10,584-586,"Matched 47 switches/128, 124 successes, raw masked and constant pivot 124",research/weight-shift/test-decisions.csv | research/weight-shift/design.json,experiments/weight_shift/evaluate.py,confirmatory,yes,R,revision/decisions.py
+Q142,10,588,"One target, one fit, two supports",research/weight-shift/test-decisions.csv | research/weight-shift/design.json,experiments/weight_shift/evaluate.py,exploratory,yes,D,manual
+Q143,11,608-609,"14024, three gestures at .5 s, 65 ms",research/roll-probe/decisions.csv | research/roll-probe/design.md,experiments/roll_probe/analyze.py,exploratory,yes,D,manual
+Q144,11,629,Identical optimal continuation permits zero information gain,paper/main.tex,paper/main.tex,exploratory,yes,T,manual
+Q145,11,633-637,"40 × 2 × 3 × 5 = 1200 planned, .5/1.2/.5 s, 24 fit",research/roll-probe/decisions.csv | research/roll-probe/design.md,experiments/roll_probe/analyze.py,exploratory,yes,D,manual
+Q146,11,640-643,"31 features, 16 development, last 20 ticks",research/roll-probe/decisions.csv | research/roll-probe/design.md,experiments/roll_probe/analyze.py,exploratory,yes,D,manual
+Q147,11,647-648,3.38/13.60/12.70 pp. Mean curves omit per-reset paired RMS,research/roll-probe/load-traces.csv,experiments/roll_probe/analyze.py,exploratory,no,U,manual
+Q148,11,648-649,Three classifiers 32/32,research/roll-probe/decisions.csv | research/roll-probe/design.md,experiments/roll_probe/analyze.py,exploratory,yes,R,revision/decisions.py
+Q149,11,650-651,Positive 16/16 both with common command,research/roll-probe/decisions.csv | research/roll-probe/design.md,experiments/roll_probe/analyze.py,exploratory,yes,R,revision/decisions.py
+Q150,11,652,Negative 11/16 and 13/16,research/roll-probe/decisions.csv | research/roll-probe/design.md,experiments/roll_probe/analyze.py,exploratory,yes,R,revision/decisions.py
+Q151,11,653,"Walk fixed 15 and 0, adaptive 15 and 2 per 16",research/roll-probe/decisions.csv | research/roll-probe/design.md,experiments/roll_probe/analyze.py,exploratory,yes,R,revision/decisions.py
+Q152,11,655,Positive minus adaptive walk 1/16 at 20 and 14/16 at 65 ms,research/roll-probe/decisions.csv | research/roll-probe/design.md,experiments/roll_probe/analyze.py,exploratory,yes,R,revision/decisions.py
+Q153,11,668,16 paired starts × 2,research/roll-probe/decisions.csv | research/roll-probe/design.md,experiments/roll_probe/analyze.py,exploratory,yes,R,revision/decisions.py
+Q154,12,689,Reversal requires negative reduced and positive full gap,paper/main.tex,paper/main.tex,exploratory,yes,T,manual
+Q155,12,695,24 fit split disjointly,research/adaptation-frontier/bayesian-results.json | research/adaptation-frontier/selection.json,experiments/adaptation_sweep/frontier.py,confirmatory,yes,D,manual
+Q156,12,697,12-dimensional predictor,research/adaptation-frontier/latent-results.json,experiments/adaptation_sweep/latent_frontier.py,exploratory,yes,D,manual
+Q157,12,700-702,"2340 pairs, 16 development, two candidates at two points. No full discovery matrix",research/adaptation-frontier/README.md | research/adaptation-frontier/selection.json,experiments/adaptation_sweep/frontier.py,exploratory,no,U,manual
+Q158,12,702-706,"Three regimes, 64 resets × 4 supports = 256",research/adaptation-frontier/bayesian-results.json | research/adaptation-frontier/selection.json,experiments/adaptation_sweep/frontier.py,confirmatory,yes,D,manual
+Q159,12,714,Walking gaps -92.6/-92.6/-96.8 pp,research/adaptation-frontier/bayesian-results.json | research/adaptation-frontier/selection.json,experiments/adaptation_sweep/frontier.py,confirmatory,no,A,revision/aggregates.py
+Q160,12,715,Roll gaps +88.7/+89.8/+89.5 pp,research/adaptation-frontier/bayesian-results.json | research/adaptation-frontier/selection.json,experiments/adaptation_sweep/frontier.py,confirmatory,no,A,revision/aggregates.py
+Q161,12,716,Reversal -7.4/-1.2/+2.1 pp,research/adaptation-frontier/bayesian-results.json | research/adaptation-frontier/selection.json,experiments/adaptation_sweep/frontier.py,confirmatory,no,A,revision/aggregates.py
+Q162,12,726,"Roll 133→149, walk 152/256",research/adaptation-frontier/bayesian-results.json | research/adaptation-frontier/selection.json,experiments/adaptation_sweep/frontier.py,confirmatory,no,A,revision/aggregates.py
+Q163,12,727-728,"Full gap -1.2 [-7.8,5.9] pp",research/adaptation-frontier/bayesian-results.json | research/adaptation-frontier/selection.json,experiments/adaptation_sweep/frontier.py,confirmatory,no,S,revision/aggregates.py
+Q164,12,729,Latent forecast -17.1 pp,research/adaptation-frontier/latent-results.json,experiments/adaptation_sweep/latent_frontier.py,exploratory,no,S,revision/aggregates.py
+Q165,12,730-732,Three goals +30.9 pp vs fixed,research/adaptation-frontier/bayesian-results.json | research/adaptation-frontier/selection.json,experiments/adaptation_sweep/frontier.py,confirmatory,no,A,revision/aggregates.py
+Q166,12,735-736,"Pose-only comparison -0.4 [-2.6,2.0] pp",research/adaptation-frontier/bayesian-results.json | research/adaptation-frontier/selection.json,experiments/adaptation_sweep/frontier.py,confirmatory,no,S,revision/aggregates.py
+Q167,12.1,742-744,".30/.50 s, end 1.70 s, difference .20 s",research/adaptation-timing/results.json,experiments/adaptation_sweep/timing.py,confirmatory,yes,D,manual
+Q168,12.1,744-745,0/2340 passed 3 pp,research/adaptation-timing/selection.json,experiments/adaptation_sweep/timing.py,exploratory,no,S,manual
+Q169,12.1,746-748,"64 new starts, short roll 32 vs walk 44/256",research/adaptation-timing/results.json,experiments/adaptation_sweep/timing.py,confirmatory,no,A,revision/aggregates.py
+Q170,12.1,749-750,Long 164 vs 163/256,research/adaptation-timing/results.json,experiments/adaptation_sweep/timing.py,confirmatory,no,A,revision/aggregates.py
+Q171,12.1,750,"+0.4 [-7.8,8.6] pp",research/adaptation-timing/results.json,experiments/adaptation_sweep/timing.py,confirmatory,no,S,revision/aggregates.py
+Q172,12.1,751-754,"12 recovered, no first switch",research/adaptation-timing/results.json,experiments/adaptation_sweep/timing.py,confirmatory,no,A,revision/aggregates.py
+Q173,12.1,756-758,"24 reused starts, .30 s movement and 2.20 s deadline",research/adaptation-timing/continuation-control.json,experiments/adaptation_sweep/timing.py,exploratory,yes,D,manual
+Q174,12.1,760-761,Walk 18→52 and roll 14→58 per 96,research/adaptation-timing/continuation-control.json,experiments/adaptation_sweep/timing.py,exploratory,no,A,revision/aggregates.py
+Q175,12.2,769,Five actions × 1.00/1.20 s,research/adaptation-stop-menu/results.json,experiments/adaptation_sweep/stop_menu.py,confirmatory,yes,D,manual
+Q176,12.2,772,No scenario passed three points,research/adaptation-stop-menu/selection.json,experiments/adaptation_sweep/stop_menu.py,exploratory,no,S,manual
+Q177,12.2,773-775,"64 resets, 153→180/256",research/adaptation-stop-menu/reachability.json,experiments/adaptation_sweep/stop_menu.py,confirmatory,no,A,revision/aggregates.py
+Q178,12.2,776,Support informed 146 vs 159/256,research/adaptation-stop-menu/results.json,experiments/adaptation_sweep/stop_menu.py,confirmatory,no,A,revision/aggregates.py
+Q179,12.2,778,Forecast margin <.001 pp,research/adaptation-stop-menu/results.json,experiments/adaptation_sweep/stop_menu.py,confirmatory,no,A,revision/aggregates.py
+Q180,12.2,779-780,160 vs 159/256,research/adaptation-stop-menu/results.json,experiments/adaptation_sweep/stop_menu.py,confirmatory,no,A,revision/aggregates.py
+Q181,12.2,781,"+0.4 [-7.0,8.2] pp",research/adaptation-stop-menu/results.json,experiments/adaptation_sweep/stop_menu.py,confirmatory,no,S,revision/aggregates.py
+Q182,12.2,782,Ten net successes,research/adaptation-stop-menu/results.json,experiments/adaptation_sweep/stop_menu.py,confirmatory,no,A,revision/aggregates.py
+Q183,12.2,785,132 vs 160/256,research/adaptation-stop-menu/results.json,experiments/adaptation_sweep/stop_menu.py,confirmatory,no,A,revision/aggregates.py
+Q184,12.2,787-789,"12 components, 5.1% changed, 28 deficit",research/adaptation-stop-menu/latent-diagnostic.json,experiments/adaptation_sweep/diagnose_stop_model.py,exploratory,no,A,revision/aggregates.py
+Q185,13,798-807,Three paired estimands,paper/main.tex,paper/main.tex,exploratory,yes,T,manual
+Q186,13,815,95% pointwise 2000 episode draws,research/sequential-pushing/push-results.json,experiments/sequential_pushing/experiment.py,confirmatory,yes,D,manual
+Q187,13,819-833,"Two masses, four-second intervals and analytic boundary",research/sequential-pushing/delayed-results.json,experiments/sequential_pushing/delayed.py,exploratory,yes,T,manual
+Q188,13,839-841,".80/1.12 kg, 4096 draws, q=.90, c=.12",research/sequential-pushing/delayed-results.json,experiments/sequential_pushing/delayed.py,confirmatory,yes,D,manual
+Q189,13,841-842,"12 s +.284 vs -.058 at retention 1 vs .5, uninformative cue",research/sequential-pushing/delayed-results.json,experiments/sequential_pushing/delayed.py,confirmatory,no,S,revision/aggregates.py
+Q190,13,844-845,"16 s +.078 vs skip, +.064 vs test, 18 conditions",research/sequential-pushing/delayed-results.json,experiments/sequential_pushing/delayed.py,confirmatory,no,S,revision/aggregates.py
+Q191,13,858,512 draws,research/sequential-pushing/grid-results.json,experiments/sequential_pushing/grid.py,confirmatory,yes,D,manual
+Q192,13.1,864-868,"Docks 4/8/12/16 s, 4.5 cm, .05/J, 7.5 N × 75 ms",research/sequential-pushing/push-results.json,experiments/sequential_pushing/experiment.py,confirmatory,yes,D,manual
+Q193,13.1,874-878,384 scenarios and two-slot control,research/sequential-pushing/push-results.json,experiments/sequential_pushing/experiment.py,confirmatory,yes,D,manual
+Q194,13.1,881,384 calibration records,research/sequential-pushing/push-results.json,experiments/sequential_pushing/experiment.py,confirmatory,yes,D,manual
+Q195,13.1,883-885,"512 episodes, 34.6%, +.041 [.022,.063]",research/sequential-pushing/push-results.json,experiments/sequential_pushing/experiment.py,confirmatory,no,S,revision/aggregates.py
+Q196,13.1,886-887,"Anticipation zero, identity of choices not inferable from a zero mean alone",research/sequential-pushing/push-results.json,experiments/sequential_pushing/experiment.py,confirmatory,no,S,revision/aggregates.py
+Q197,13.1,888,Forced -.194,research/sequential-pushing/push-results.json,experiments/sequential_pushing/experiment.py,confirmatory,no,S,revision/aggregates.py
+Q198,13.1,889,Unseen -.152,research/sequential-pushing/push-results.json,experiments/sequential_pushing/experiment.py,confirmatory,no,S,revision/aggregates.py
+Q199,13.1,896-897,"History 16 s +.449 [.390,.509]",research/sequential-pushing/push-results.json,experiments/sequential_pushing/experiment.py,confirmatory,no,S,revision/aggregates.py
+Q200,13.1,898-899,"Transient +.010 [-.006,.025]",research/sequential-pushing/push-results.json,experiments/sequential_pushing/experiment.py,confirmatory,no,S,revision/aggregates.py
+Q201,13.1,900-902,"Switch at 8 s, +.415",research/sequential-pushing/push-results.json,experiments/sequential_pushing/experiment.py,confirmatory,no,S,revision/aggregates.py
+Q202,13.1,905,5 × 5 grid,research/sequential-pushing/grid-results.json,experiments/sequential_pushing/grid.py,confirmatory,yes,D,manual
+Q203,13.1,909-910,512 episodes vs prototypes +.548 and +.425,research/sequential-pushing/grid-results.json,experiments/sequential_pushing/grid.py,confirmatory,no,S,revision/aggregates.py
+Q204,13.1,911-913,"vs bilinear -.003 [-.058,.050], +.006 [-.053,.063]",research/sequential-pushing/grid-results.json,experiments/sequential_pushing/grid.py,confirmatory,no,S,revision/aggregates.py
+Q205,13.1,914-915,"4→16 s +.041 and +.043, intervals include zero",research/sequential-pushing/grid-results.json,experiments/sequential_pushing/grid.py,confirmatory,no,S,revision/aggregates.py
+Q206,13.2,918-921,"32 units, 4096 eight-step histories, 15% masking",research/sequential-pushing/recurrent-results.json,experiments/sequential_pushing/recurrent.py,confirmatory,yes,D,manual
+Q207,13.2,935,"Training hits 3.055 vs 3.410, utility gain .354",research/sequential-pushing/recurrent-results.json,experiments/sequential_pushing/recurrent.py,confirmatory,no,A,revision/aggregates.py
+Q208,13.2,935,"Interval [.297,.411]",research/sequential-pushing/recurrent-results.json,experiments/sequential_pushing/recurrent.py,confirmatory,no,S,revision/aggregates.py
+Q209,13.2,936,"Wider hits 2.796 vs 3.189, utility gain .394",research/sequential-pushing/recurrent-results.json,experiments/sequential_pushing/recurrent.py,confirmatory,no,A,revision/aggregates.py
+Q210,13.2,936,"Interval [.332,.454]",research/sequential-pushing/recurrent-results.json,experiments/sequential_pushing/recurrent.py,confirmatory,no,S,revision/aggregates.py
+Q211,13.2,937,"Mixed hits 2.785 vs 3.095, utility gain .308",research/sequential-pushing/recurrent-results.json,experiments/sequential_pushing/recurrent.py,confirmatory,no,A,revision/aggregates.py
+Q212,13.2,937,"Interval [.249,.368]",research/sequential-pushing/recurrent-results.json,experiments/sequential_pushing/recurrent.py,confirmatory,no,S,revision/aggregates.py
+Q213,13.2,939-942,"Four docks, 512 episodes, three fits",research/sequential-pushing/recurrent-results.json,experiments/sequential_pushing/recurrent.py,confirmatory,yes,D,manual
+Q214,13.2,945-946,"Ranking +.015 [-.008,.039]",research/sequential-pushing/recurrent-results.json,experiments/sequential_pushing/recurrent.py,confirmatory,no,S,revision/aggregates.py
+Q215,13.2,947-950,"512 calibration scenarios per route, three routes and fits",research/sequential-pushing/choice-results.json,experiments/sequential_pushing/choice.py,confirmatory,yes,D,manual
+Q216,13.2,949-950,All ordinary first commands,research/sequential-pushing/choice-results.json,experiments/sequential_pushing/choice.py,confirmatory,no,A,revision/aggregates.py
+Q217,13.2,951-953,"16 s, 512 pairs, +.003/+.004/-.001, intervals include zero",research/sequential-pushing/choice-results.json,experiments/sequential_pushing/choice.py,confirmatory,no,S,revision/aggregates.py
+Q218,13.3,958-966,"Eight × 2.20=17.6 s, (12,2,.40), every second block, 10 samples, 8 cm/20°, 10 commands, four supports and 2% mixing",research/sequential-microduck/duck-results.json,experiments/sequential_microduck/pilot.py | experiments/sequential_microduck/summary.py,confirmatory,yes,D,manual
+Q219,13.3,968-971,"24 pairs, four policies 94/96 persistent, 96/96 after switch at block four",research/sequential-microduck/duck-results.json,experiments/sequential_microduck/pilot.py | experiments/sequential_microduck/summary.py,confirmatory,no,A,revision/aggregates.py
+Q220,13.3,972-974,"Four vs three differing runs, no falls, 24 pairs",research/sequential-microduck/duck-results.json,experiments/sequential_microduck/pilot.py | experiments/sequential_microduck/summary.py,exploratory,no,S,revision/aggregates.py
+Q221,14,978-993,"32 coordinates, latest 1 vs slow .25",research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,yes,D,manual
+Q222,14,999-1002,"Three fits, half of 4096 histories switch, 512 pairs, change at 8 s",research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,yes,D,manual
+Q223,14,1004-1006,"Before fifth 34.0 mm, after 12.0 across eight commands",research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,no,S,revision/aggregates.py
+Q224,14,1007-1008,"Slow 26.0, latest 8.9, last 5.2/12.3/9.0 mm",research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,no,S,revision/aggregates.py
+Q225,14,1009,".408→.594 in text, .408035→.594502 rounds to .408→.595",research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,no,X,revision/aggregates.py
+Q226,14,1010,"+.186 [.168,.204]",research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,no,S,revision/aggregates.py
+Q227,14,1015,Pointwise 95%,research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,yes,D,manual
+Q228,14,1025,"Stable 1.484/1.726/1.727, +.001",research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,no,A,revision/aggregates.py
+Q229,14,1025,"Stable CI [-.022,.024]",research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,no,S,revision/aggregates.py
+Q230,14,1026,"Replacement 1.365/1.254/1.462, +.208",research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,no,A,revision/aggregates.py
+Q231,14,1026,"Replacement CI [.163,.255]",research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,no,S,revision/aggregates.py
+Q232,14,1027,"Drag 1.341/1.291/1.426, +.135",research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,no,A,revision/aggregates.py
+Q233,14,1027,"Drag CI [.093,.178]",research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,no,S,revision/aggregates.py
+Q234,14,1030-1033,"Last two docks 8–16 s, three fits",research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,yes,D,manual
+Q235,14,1039-1040,"Exchange +.070 [.036,.104], +.048 [.009,.087], 256 pairs",research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,exploratory,no,S,revision/aggregates.py
+Q236,14,1042,256 scenarios per candidate,research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,yes,D,manual
+Q237,14,1046-1047,"16 s anticipation -.003 [-.016,.010]",research/two-timescale/push.json,experiments/two_timescale/push.py | experiments/two_timescale/memory.py,confirmatory,no,S,revision/aggregates.py
+Q238,14.1,1051-1054,"Four gestures, ten continuations, 24 isolated resets, .50 s fixed forward",research/two-timescale/duck.json,experiments/two_timescale/duck.py | experiments/two_timescale/memory.py | experiments/two_timescale/aggregate.py,confirmatory,yes,D,manual
+Q239,14.1,1056-1058,"24 × four dwells, change errors 9.05/8.56/3.30 cm",research/two-timescale/duck.json,experiments/two_timescale/duck.py | experiments/two_timescale/memory.py | experiments/two_timescale/aggregate.py,confirmatory,yes,R,revision/replay.py
+Q240,14.1,1059-1060,Block five adaptive >99.9% even stable,research/two-timescale/duck.json,experiments/two_timescale/duck.py | experiments/two_timescale/memory.py | experiments/two_timescale/aggregate.py,exploratory,yes,R,revision/replay.py
+Q241,14.1,1067,"Same latest 9.84/10.19 cm, 32/96",research/two-timescale/independent.json,experiments/two_timescale/duck.py | experiments/two_timescale/memory.py | experiments/two_timescale/aggregate.py,exploratory,yes,R,revision/replay.py
+Q242,14.1,1068,"Same slow 3.30/3.31 cm, 90/96",research/two-timescale/independent.json,experiments/two_timescale/duck.py | experiments/two_timescale/memory.py | experiments/two_timescale/aggregate.py,exploratory,yes,R,revision/replay.py
+Q243,14.1,1069,"Same adaptive 10.82/10.47 cm, 26/96",research/two-timescale/independent.json,experiments/two_timescale/duck.py | experiments/two_timescale/memory.py | experiments/two_timescale/aggregate.py,exploratory,yes,R,revision/replay.py
+Q244,14.1,1070,"Independent latest 3.23/3.02 cm, 88/96",research/two-timescale/independent.json,experiments/two_timescale/duck.py | experiments/two_timescale/memory.py | experiments/two_timescale/aggregate.py,exploratory,yes,R,revision/replay.py
+Q245,14.1,1071,"Independent slow 3.35/3.20 cm, 93/96",research/two-timescale/independent.json,experiments/two_timescale/duck.py | experiments/two_timescale/memory.py | experiments/two_timescale/aggregate.py,exploratory,yes,R,revision/replay.py
+Q246,14.1,1072,"Independent adaptive 3.49/3.20 cm, 91/96",research/two-timescale/independent.json,experiments/two_timescale/duck.py | experiments/two_timescale/memory.py | experiments/two_timescale/aggregate.py,exploratory,yes,R,revision/replay.py
+Q247,14.1,1075-1077,"24 pairs, four checks including two before change, no falls",research/two-timescale/independent.json,experiments/two_timescale/duck.py | experiments/two_timescale/memory.py | experiments/two_timescale/aggregate.py,exploratory,yes,R,revision/replay.py
+Q248,14.1,1084,"Reduction 7.26 [5.65,8.80] cm",research/two-timescale/independent.json,experiments/two_timescale/duck.py | experiments/two_timescale/memory.py | experiments/two_timescale/aggregate.py,exploratory,yes,R,revision/replay.py
+Q249,14.1,1085-1086,"Difference +.18 [-.64,1.00] cm",research/two-timescale/independent.json,experiments/two_timescale/duck.py | experiments/two_timescale/memory.py | experiments/two_timescale/aggregate.py,exploratory,yes,R,revision/replay.py
+Q250,14.1,1086-1087,Gate .995 at change,research/two-timescale/independent.json,experiments/two_timescale/duck.py | experiments/two_timescale/memory.py | experiments/two_timescale/aggregate.py,exploratory,yes,R,revision/replay.py
+Q251,14.1,1090,One fit seed,research/two-timescale/independent.json,experiments/two_timescale/duck.py | experiments/two_timescale/memory.py | experiments/two_timescale/aggregate.py,exploratory,yes,D,manual
+Q252,14.2,1096-1103,"131072 per 4/12 s, interpolate 8 s, price .12",research/two-timescale/delay.json,experiments/two_timescale/delay.py,confirmatory,yes,D,manual
+Q253,14.2,1105-1107,"4096 draws, six choices match, buy only at uninformative 1/.8",research/two-timescale/delay.json,experiments/two_timescale/delay.py,confirmatory,no,A,revision/aggregates.py
+Q254,14.2,1108-1109,".713, +.068/+ .063",research/two-timescale/delay.json,experiments/two_timescale/delay.py,confirmatory,no,A,revision/aggregates.py
+Q255,14.2,1108-1109,"[.062,.073] and [.059,.066]",research/two-timescale/delay.json,experiments/two_timescale/delay.py,confirmatory,no,S,revision/aggregates.py
+Q256,14.2,1109-1111,Linear at .5 +.006 vs analytic -.020,research/two-timescale/delay.json,experiments/two_timescale/delay.py,exploratory,no,S,revision/aggregates.py
+Q257,15,1125-1129,"24 × 16 × 2.2 s, eight repeated goals and three groups of eight",research/active-route/routes.json.gz,experiments/active_route/route.py | experiments/active_route/report.py,confirmatory,yes,R,revision/replay.py
+Q258,15,1132-1136,"+10° .30/.50 s, .08 m, 20°, .03 roll, five loss",research/active-route/routes.json.gz,experiments/active_route/route.py | experiments/active_route/report.py,confirmatory,yes,D,manual
+Q259,15,1139-1143,"12+12, four classes and gestures, 15% uniform",research/active-route/routes.json.gz,experiments/active_route/route.py | experiments/active_route/report.py,confirmatory,yes,D,manual
+Q260,15,1151-1152,"Six blocks 13.2 s, spacing 1/12",research/active-route/routes.json.gz,experiments/active_route/route.py | experiments/active_route/report.py,confirmatory,yes,D,manual
+Q261,15,1162,"Three strata, 5000 draws",research/active-route/routes.json.gz,experiments/active_route/route.py | experiments/active_route/report.py,confirmatory,yes,R,revision/replay.py
+Q262,15,1168,185/384 rolls,research/active-route/routes.json.gz,experiments/active_route/route.py | experiments/active_route/report.py,confirmatory,yes,R,revision/replay.py
+Q263,15,1169,"Walk +.070 [.045,.096]",research/active-route/routes.json.gz,experiments/active_route/route.py | experiments/active_route/report.py,confirmatory,yes,R,revision/replay.py
+Q264,15,1170,"Roll +.099 [.075,.121]",research/active-route/routes.json.gz,experiments/active_route/route.py | experiments/active_route/report.py,confirmatory,yes,R,revision/replay.py
+Q265,15,1171,"Blind -.00036 [-.00107,.00000]",research/active-route/routes.json.gz,experiments/active_route/route.py | experiments/active_route/report.py,confirmatory,yes,R,revision/replay.py
+Q266,15,1172,"One duration change, zero family changes",research/active-route/routes.json.gz,experiments/active_route/route.py | experiments/active_route/report.py,confirmatory,yes,R,revision/replay.py
+Q267,15,1173,"Eight arms all hit, 32 switches",research/active-route/routes.json.gz,experiments/active_route/route.py | experiments/active_route/report.py,confirmatory,yes,R,revision/replay.py
+Q268,15,1175-1176,"16 vs 15 at t+1, 20 vs 19 at first changed block t. Ambiguous anchor",research/active-route/routes.json.gz,experiments/active_route/route.py | experiments/active_route/report.py,exploratory,no,X,revision/replay.py
+Q269,15,1177-1178,35.2 s mission,research/active-route/routes.json.gz,experiments/active_route/route.py | experiments/active_route/report.py,confirmatory,yes,R,revision/replay.py
+Q270,15,1181-1183,"40 outcomes, eight PCs, four states",research/active-route/routes.json.gz,experiments/active_route/latent.py | experiments/active_route/report.py,exploratory,yes,D,manual
+Q271,15,1185-1186,"239 rolls, 15 added across 12 starts",research/active-route/routes.json.gz,experiments/active_route/latent.py | experiments/active_route/report.py,exploratory,yes,R,revision/replay.py
+Q272,15,1187,"Full vs blind -.020 [-.040,.001]",research/active-route/routes.json.gz,experiments/active_route/latent.py | experiments/active_route/report.py,exploratory,yes,R,revision/replay.py
+Q273,15,1188,"Latest vs full +.055 [.036,.074]",research/active-route/routes.json.gz,experiments/active_route/latent.py | experiments/active_route/report.py,exploratory,yes,R,revision/replay.py
+Q274,15,1190-1195,"15 replays, cap six, roll vs walk +.008 [-.375,.425]",research/active-route/forks.json.gz | research/active-route/routes.json.gz,experiments/active_route/forks.py | experiments/active_route/audit.py,exploratory,yes,R,revision/replay.py
+Q275,15,1196-1197,"0/15 immediate, update -.026 [-.126,.072]",research/active-route/forks.json.gz | research/active-route/routes.json.gz,experiments/active_route/forks.py | experiments/active_route/audit.py,exploratory,yes,R,revision/replay.py
+Q276,15,1202-1203,"Five of 15 survive 1/36, seven total",research/active-route/resolution.json,experiments/active_route/resolution.py,exploratory,no,A,revision/replay.py
+Q277,15,1204-1206,"Seven live extra, -.009 [-.027,.006]",research/active-route/smooth.json.gz,experiments/active_route/interpolate.py | experiments/active_route/smooth_report.py,exploratory,yes,R,revision/replay.py
+Q278,16,1231-1233,"31 features, ten candidates, three .20 s windows ending 1.10/1.60/2.20",experiments/contact_jepa/network.py,experiments/contact_jepa/network.py,confirmatory,yes,D,manual
+Q279,16,1239-1249,"Three × 16, EMA .99/.01, two auxiliary predictions",experiments/contact_jepa/network.py,experiments/contact_jepa/network.py,confirmatory,yes,D,manual
+Q280,16,1256-1260,"12 × four forks, four prototypes, ten actions, 12 calibration, 24 reward",research/contact-jepa/training.json,experiments/contact_jepa/network.py | experiments/contact_jepa/train.py,confirmatory,yes,D,manual
+Q281,16,1261-1262,2.20 s neural vs 13.2 planning,research/contact-jepa/training.json,experiments/contact_jepa/network.py | experiments/contact_jepa/train.py,confirmatory,yes,D,manual
+Q282,16,1264-1265,"Direct 14896, JEPA 18976 trainable",research/contact-jepa/training.json,experiments/contact_jepa/network.py | experiments/contact_jepa/train.py,exploratory,yes,R,revision/aggregates.py
+Q283,16,1270-1275,"64 isolated, 24 continuous, three fits, single controls, pointwise 95%",research/contact-jepa/diagnostics.json,experiments/contact_jepa/diagnostics.py,confirmatory,yes,D,manual
+Q284,16,1279-1280,Mean effective rank 6.36/16,research/contact-jepa/diagnostics.json,experiments/contact_jepa/diagnostics.py,exploratory,no,A,revision/aggregates.py
+Q285,16,1280-1282,MSE .490 vs .668 and .927,research/contact-jepa/diagnostics.json,experiments/contact_jepa/diagnostics.py,exploratory,no,A,revision/aggregates.py
+Q286,16,1283-1285,"6.81 vs 8.24 and 6.75 mm, difference +.059 mm",research/contact-jepa/diagnostics.json,experiments/contact_jepa/diagnostics.py,exploratory,no,A,revision/aggregates.py
+Q287,16,1286,"[-.042,.157] mm",research/contact-jepa/diagnostics.json,experiments/contact_jepa/diagnostics.py,exploratory,no,S,manual
+Q288,16,1290-1291,24 new resets × 16 blocks,research/contact-jepa/routes.json.gz,experiments/contact_jepa/simulate.py | experiments/contact_jepa/evaluate.py,confirmatory,yes,R,revision/replay.py
+Q289,16,1293,"Full vs blind +.0027 [-.0114,.0154]",research/contact-jepa/routes.json.gz,experiments/contact_jepa/simulate.py | experiments/contact_jepa/evaluate.py,confirmatory,yes,R,revision/replay.py
+Q290,16,1294,Three gains -.0085/+.0062/+.0104,research/contact-jepa/routes.json.gz,experiments/contact_jepa/simulate.py | experiments/contact_jepa/evaluate.py,confirmatory,yes,R,revision/replay.py
+Q291,16,1295,"Reused starts secondary +.0172 [.0068,.0276]",research/contact-jepa/routes.json.gz,experiments/contact_jepa/simulate.py | experiments/contact_jepa/evaluate.py,confirmatory,yes,R,revision/replay.py
+Q292,16,1297,Below direct .0147,research/contact-jepa/routes.json.gz,experiments/contact_jepa/simulate.py | experiments/contact_jepa/evaluate.py,confirmatory,yes,R,revision/replay.py
+Q293,16,1298,Below labelled .0312,research/contact-jepa/routes.json.gz,experiments/contact_jepa/simulate.py | experiments/contact_jepa/evaluate.py,confirmatory,yes,R,revision/replay.py
+Q294,16,1298-1299,Linear and fixed contrasts include zero,research/contact-jepa/fixed.json.gz | research/contact-jepa/routes.json.gz,experiments/contact_jepa/controls.py | experiments/contact_jepa/evaluate.py,exploratory,yes,R,revision/replay.py
+Q295,16,1300,1152/1152 hits,research/contact-jepa/routes.json.gz,experiments/contact_jepa/simulate.py | experiments/contact_jepa/evaluate.py,confirmatory,yes,R,revision/replay.py
+Q296,16,1304-1305,"Same priors +99 rolls, zero removed, three fits",research/contact-jepa/routes.json.gz,experiments/contact_jepa/simulate.py | experiments/contact_jepa/evaluate.py,confirmatory,yes,R,revision/replay.py
+Q297,16,1305-1308,"Two forks per event, one immediate change",research/contact-jepa/replays.json.gz | research/contact-jepa/routes.json.gz,experiments/contact_jepa/replay.py | experiments/contact_jepa/evaluate.py,exploratory,yes,R,revision/replay.py
+Q298,16,1309-1310,"Lag one 50, two 20, no divergence 28",research/contact-jepa/replays.json.gz | research/contact-jepa/routes.json.gz,experiments/contact_jepa/replay.py | experiments/contact_jepa/evaluate.py,exploratory,yes,R,revision/replay.py
+Q299,16,1312,"Up to six blocks, retention .041 [-.082,.192]",research/contact-jepa/replays.json.gz | research/contact-jepa/routes.json.gz,experiments/contact_jepa/replay.py | experiments/contact_jepa/evaluate.py,exploratory,yes,R,revision/replay.py
+Q300,16,1313,"Roll vs walk .097 [-.070,.262]",research/contact-jepa/replays.json.gz | research/contact-jepa/routes.json.gz,experiments/contact_jepa/replay.py | experiments/contact_jepa/evaluate.py,exploratory,yes,R,revision/replay.py
+Q301,16,1318-1319,Six of 99 retained on same priors,research/contact-jepa/routes.json.gz | research/contact-jepa/weights/jepa11.pt | research/contact-jepa/weights/jepa29.pt | research/contact-jepa/weights/jepa47.pt,experiments/contact_jepa/controls.py | experiments/active_route/interpolate.py,exploratory,yes,R,revision/replay.py
+Q302,16,1320,Seven interpolated events on same priors,research/contact-jepa/routes.json.gz | research/contact-jepa/weights/jepa11.pt | research/contact-jepa/weights/jepa29.pt | research/contact-jepa/weights/jepa47.pt,experiments/contact_jepa/controls.py | experiments/active_route/interpolate.py,exploratory,yes,R,revision/replay.py
+Q303,16,1320-1322,"144 live runs, three fits × two arms, six added",research/contact-jepa/routes.json.gz | research/contact-jepa/extra-smooth.json.gz,experiments/contact_jepa/sensitivity.py,exploratory,yes,R,revision/replay.py
+Q304,16,1323,"-.0025 [-.0083,.0031]",research/contact-jepa/routes.json.gz | research/contact-jepa/extra-smooth.json.gz,experiments/contact_jepa/sensitivity.py,exploratory,yes,R,revision/replay.py
+Q305,17,1329-1331,"Primary +8, transfer +1/256",research/geometry-probe/decisions.csv | research/geometry-probe/design.json,experiments/world_model/geometry_probe.py,exploratory,yes,R,revision/decisions.py
+Q306,17,1337-1340,"Both supports, positive roll ceiling",research/roll-probe/decisions.csv | research/roll-probe/design.md,experiments/roll_probe/analyze.py,exploratory,yes,R,revision/decisions.py
+Q307,17,1394,"Proposed five blocks × two supports × two first actions × three continuations, ≥3 days, 60 trials",research/world-model-v1/physical-pilot.csv,No generator archived. See research/pilot-protocol.md,exploratory,yes,D,revision/aggregates.py
+Q308,17,1402-1404,"40 ms interpolation, single goal and checkpoint",research/world-model-v1/paired-decisions-5.csv | experiments/world_model/design.json,experiments/world_model/experiment.py,exploratory,yes,D,manual

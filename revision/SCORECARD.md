@@ -1,0 +1,14 @@
+# Phase 1 scorecard
+
+The baseline scores below are the author's supplied assessment, retained provisionally. The manuscript is unchanged. The audit provides no basis for a higher rating. Novelty has not yet been independently assessed.
+
+| Criterion | Provisional /5 | Evidence and remaining gap |
+|---|---:|---|
+| Question | 4 | The decision to pay for a measurement is concrete. The paper also evaluates prediction, memory and action mechanics. A single thesis still requires human selection. |
+| Rigor | 3 | Some comparisons have earlier plans and paired inference. The JEPA contrast covers three fits with conditional intervals. Power, five or more fits, joint uncertainty and matched label budgets are missing. |
+| Soundness | 2.5 | The primary interval crosses zero, the gesture count depends on interpolation and tracking hits saturate. A discriminating oracle check and replication of the same decision effect on pushing remain outstanding. |
+| Novelty | 2.5 | Matched-prior replay identifies a measurement problem. Priority against close prior work and independent review remain open. |
+| Clarity | 1.5 | The baseline has 28 pages and 17 sections. Distinguish the cohort, event definition and switch index before testing comprehension with a new reader. |
+| Reproducibility | 3 | Archived rows regenerate the primary estimate. Missing individual pushing outcomes, training banks and force measurements prevent full regeneration from archives. No independent clean-clone reproduction yet. |
+
+All evidence concerns simulation. See [audit](AUDIT.md) and [ledger](claims.csv).
