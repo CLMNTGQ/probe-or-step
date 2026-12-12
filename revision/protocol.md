@@ -150,3 +150,7 @@ See [same packet, one decision later](TIMING.md) for the pilot design before col
 ## Amendment 7 · Correction opportunities
 
 [Development specification](RECOVERY.md) for a fixed three-command horizon, varying delivery time, feedback rights and physical conditions separately. No freeze.
+
+## Amendment 8 · Contact-specific evidence
+
+[Prefix study](PREFIX.md) specifies exploratory steps 1–2 before collection. Existing screens remain archived. No confirmatory freeze.

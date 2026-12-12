@@ -24,3 +24,7 @@ A1 is the selected primary. [The menu study](MENUS.md) gives no basis to raise t
 ## Phase 3 · Correction rights
 
 [Three-command screen](RECOVERY.md) demonstrates decision reversals on development. The proposed margin against simple calibration failed in both simulations. No evidence yet supports higher scores or an advantage for a neural rollout.
+
+## Phase 3 · Per-contact study
+
+The [contact prefix comparison](PREFIX.md) does not establish a robust planning advantage across tasks. Original ratings remain provisional. No independent replication or new hardware evidence.

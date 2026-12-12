@@ -53,3 +53,9 @@ The timing pilot consumed all 64 reserved development resets, including an integ
 Reserve 2026121900–2026121947 for design and 2026121948–2026121995 for validation. Use [20261212,3,0,110] for common pushing noise, 111–112 for resampling, reserve through 119. Every physics variant of a given start shares the same reset ID. No test seed.
 
 All 96 amendment 7 development resets were consumed. IDs 2026121900 and 2026121948 were also replayed for integrity. Streams 110, 111 and 112 were used as specified.
+
+## Phase 3 amendment 8 · development
+
+Replay 2026121900–2026121947 for prefix extraction only. Exclude new validation resets 2026122000–2026122031. Reserve [20261212,3,0,120–139] for the prefix study. No test allocation.
+
+Consumed 2026122000–2026122031, replayed 2026122000 and 2026122016 for integrity. Used streams 120 for noise, 121–124 for permutation, 125–128 for direct tree seeds, 129–130 for intervals, and 131 for the post hoc diagnostic.

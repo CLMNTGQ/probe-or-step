@@ -1,6 +1,6 @@
 # Measurement timing in simulation
 
-**Current status.** [The three-command recovery screen](RECOVERY.md) shows that the opportunity to correct a plan can reverse the purchase decision. Neither task clears the proposed margin over simple local calibration. No neural rollout advantage has been established.
+**Current status.** [The per-contact study](PREFIX.md) failed the development screen in both tasks. The next neural experiment is on hold.
 
 | Question | Record |
 |---|---|

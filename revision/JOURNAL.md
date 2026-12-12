@@ -55,3 +55,9 @@ The user approved [early versus delayed access](WORLD_MODEL_PROPOSAL.md), the fi
 At the user's request the five revision commits through cb2ce22 were advanced onto main without rewriting history. [Recovery results](RECOVERY.md) cover 96 new simulation resets and 18,432 walking branches. Revision rights reverse purchase decisions in both tasks. Against the distance comparator, the fitted planner loses 0.46 points on walking and gains 0.48 on pushing. A post hoc diagnostic places the remaining margin below one point on this finite bank at fixed downstream policies and inputs. No neural training, new test, manuscript change or freeze.
 
 **STOP for review.** Preserve this failed discrimination screen. Further research would need a different source of variation or a different decision problem.
+
+## 2026-12-12 · Phase 3 · Per-contact information
+
+User authorized the [roadmap](ROADMAP.md). [Lots 1 and 2](PREFIX.md) added 6,144 walking branches and new analytic pushing noise. The planner ties the Bayesian filter on pushing and gains just 0.18 points over distance on walking. In 23/100 additional walking permutations the shuffled control matches or exceeds the real-bit score. Neither task meets the complete screen. No score increase.
+
+**STOP for review before lot 3.** No neural training, confirmatory freeze, test or manuscript edit.
