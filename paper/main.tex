@@ -4,31 +4,27 @@
 \usepackage{amsmath,amssymb,booktabs,graphicx,pgfplots,hyperref}
 \pgfplotsset{compat=1.17}
 \hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal}
-\title{When Is an Exploratory Step Worth Taking?\\Testing an Action-Conditioned World Model on MicroDuck}
+\title{When Is an Exploratory Step Worth Taking?\\Memory and Information Value in Locomotion and Pushing}
 \author{Working manuscript}
-\date{11 December 2026}
+\date{12 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Can a world model predict when a biped should spend its first movement
-testing its footing? We evaluate an action-conditioned latent dynamics
-model on paired MicroDuck trajectories in MuJoCo. From a short
-proprioceptive window, the model rolls candidate commands forward in
-representation space. A decoder maps each imagined outcome to terminal
-pose and uprightness so the same forecasts can score different goals.
-On the primary target, the planner succeeded in 247/256 cases, compared
-with 239/256 when the decoder received the current embedding without a
-rollout (paired difference $+3.1$ percentage points, 95\% reset-bootstrap
-interval $[0.8,5.9]$), 234/256 with direct sensor-to-geometry prediction
-and 249/256 with a Bayesian reference. Allowing feedback recovered 26
-successes through better continuations. Anticipating that feedback changed
-no first choices in this experiment. In a separate three-gesture test, a
-latent belief planner changed all 128 first choices with history masked,
-yielding two wins and four losses. At a goal selected for a possible reversal, transient feedback recovered
-16 net roll successes in 256 paired trials, while a predicted change in
-the preferred first movement did not replicate on fresh starts.
-These paired tests establish a continuation benefit and leave the
-first-action benefit of anticipating feedback open.
+A controller can benefit from memory while gaining little by making
+a special movement to collect information. We test this distinction
+using paired interventions on feedback and first-action forecasts.
+We evaluate MicroDuck in MuJoCo, a sliding object with repeated
+deadlines, and a delayed-release positive control. In a short walking
+task, latent rollouts recovered eight successes in 256 trials over a
+matched current-state reader. In sequential pushing, learned recurrent
+state improved 16~s utility by 0.308 over a latest-transition predictor
+under withheld viscous drag (95\% paired interval $[0.249,0.368]$).
+Yet anticipating the first transient provided little incremental
+benefit in the learned controller. A binary release model identifies
+when persistence and delay make information worth its cost. Continuous
+MicroDuck missions exposed a ceiling at 94 of 96 checkpoints. Across
+these simulations, we find evidence for the value of history and
+limits on attributing successful first movements to information seeking.
 \end{abstract}
 
 \section{Introduction}
@@ -45,6 +41,13 @@ We evaluate both on restored simulator states, so each choice can be scored
 against the outcome of its alternative. The signed-roll experiment tests
 whether identifying the support could change the best command in the first
 place.
+
+We then follow the information over multiple decisions. A controlled
+release task yields a decision boundary in terms of physical persistence,
+delay and measurement cost. Sequential pushing tests that mechanism
+when ordinary movement itself reveals dynamics, and an uninterrupted
+biped route tests whether short-block predictors retain utility over
+eight successive blocks.
 
 \paragraph{What the world model predicts.}
 Figure~\ref{fig:wm-overview} summarizes the latent geometry planner.
@@ -782,6 +785,188 @@ the decision at this boundary. Forecast accuracy should be checked
 at the terminal tolerance and dwell thresholds as well as over
 complete trajectories.
 
+\section{How long does information remain useful?}
+An agent can benefit from remembering a long sequence even when
+the first measurement is redundant. We measure three paired
+quantities at deadline $H$. Let $G_H(a,I)$ denote cumulative utility
+after taking $a$, with the continuation granted the initial transient
+($I=F$) or only the resulting pose ($I=R$). Both policies observe
+subsequent transitions. Let $a_F$ and $a_R$ maximize their respective
+forecasts, and let $d_F$ be the best forecast ordinary first action.
+Our decision contrasts are
+\begin{align*}
+ A_H &= \mathbb{E}[G_H(a_F,F)-G_H(a_R,F)],\\
+ B_H &= \mathbb{E}[G_H(a_F,F)-G_H(d_F,F)],\\
+ I_H(p) &= \mathbb{E}[G_H(p,F)-G_H(p,R)] .
+\end{align*}
+$A_H$ isolates the first choice induced by anticipating the trace,
+$B_H$ measures the gain from admitting a dedicated probe to the
+menu, and $I_H(p)$ measures the trace benefit after the same
+prescribed action. A positive $A_H$ can also arise from switching
+between ordinary actions. The outcomes are paired under common
+physical conditions and random disturbances. We report pointwise
+95\% episode-bootstrap intervals with 2,000 resamples. All fitted
+models remain fixed during resampling.
+
+\paragraph{Delayed release as a positive control.}
+Consider an object of one of two equally likely masses. It is
+retained with probability $\rho$ per four-second interval and
+otherwise redrawn from the original prior. A test at time zero
+costs $c$ and reports the initial mass with accuracy $q>1/2$.
+The first useful release occurs $k$ intervals later. Each mass
+has a distinct successful command. If the initial cue is uninformative,
+the probability that the test sign matches the mass at release is
+$\rho^k q+(1-\rho^k)/2$. The incremental expected return through
+that release is therefore
+\[
+  \Delta_{4k}=\rho^k(q-\tfrac12)-c.
+\]
+Before the release the difference is $-c$. For $0<\rho<1$ and
+$0<c<q-1/2$, the test pays when
+$k<\log[c/(q-1/2)]/\log\rho$. This boundary depends on task timing
+and the persistence of the hidden property. A more accurate
+independent initial cue can already determine the binary command,
+in which case the extra test has zero decision value before costs.
+
+A fixture resets the launch position between lanes. We calibrated
+one successful force for each mass (0.80 and 1.12~kg) and simulated
+noisy travel feedback after each release. Across 4,096 paired draws
+per condition, with $q=0.90$ and $c=0.12$, a first release at 12~s
+yielded $+0.284$ for persistent mass and $-0.058$ at $\rho=0.5$.
+A policy using the analytic sign of the first-release gain improved
+16~s utility by 0.078 over always skipping and 0.064 over always
+testing, averaging the 18 prespecified conditions equally.
+We preserved the common random draws across conditions in the
+bootstrap. The diagnostic channel and object replacement law are
+designed into this control. It verifies the estimand under known
+identifiability and delayed use.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../research/sequential-pushing/horizons.pdf}
+\caption{A. A measurement can repay its cost at a later release.
+B. On the sliding track, retaining the entire history improves
+cumulative utility over a latest-transition controller. The first
+transient alone contributes little after a prescribed test. Shading
+shows paired intervals. C. At matched grid size, bilinear and
+physical decoding yield similar mean utility on 512 new draws.}
+\label{fig:sequential}
+\end{figure}
+
+\subsection{Sequential pushing under changing contact}
+A puck moves on a straight track under finite force pulses.
+At 4, 8, 12 and 16~s, it earns one point if it lies within
+4.5~cm of the current target. We subtract 0.05 points per joule
+of applied work. The eight two-second slots allow settling between
+pulses. Ordinary actions are waiting and three pulse magnitudes
+in both directions. An additional 7.5~N, 75~ms pulse is available
+only at the first decision. All methods observe noisy displacement.
+Full feedback also supplies drive and coast accelerations. For a
+dry friction coefficient $\mu$, mass $m$, pulse width $w$ and
+positive force magnitude $f$, the acceleration magnitude
+$a=[f/m-\mu g]_+$ gives total travel
+$aw^2/2+(aw)^2/(2\mu g)$. Later decisions can reverse direction.
+The planner samples 384 response scenarios for each route, simulates
+the closed-loop consequences of each first action through the final
+deadline, then uses a local two-slot controller. The local controller
+selects a pair of ordinary commands at the start of each leg and
+replans the last command after observing the first.
+
+We clustered 384 calibration records of repeated interactions
+into four contexts and fitted response tables without context labels.
+On 512 persistent-contact episodes, the full selector chose
+the dedicated pulse in 34.6\% of cases and gained 0.041 utility
+over the ordinary menu (interval $[0.022,0.063]$). Its first
+choice was identical with the initial transient masked in the forecast,
+so $A_{16}=0$. Forcing that pulse on every route instead yielded
+$-0.194$ relative to adaptive direct execution. Under previously
+unseen mass--friction combinations the selector lost 0.152 relative
+to the ordinary menu. This makes the role of mechanical progress
+and distribution shift explicit.
+
+\paragraph{Memory and context coverage.}
+In a separate comparison with the same local controller, accumulating
+the observation history instead of using only the latest
+transition improved 16~s return by 0.449 on persistent contact
+(interval $[0.390,0.509]$). The initial transient after a forced
+pulse accounted for a much smaller paired effect of 0.010
+($[-0.006,0.025]$). These contrasts use different interventions
+and do not add. With a known time of contact change after 8~s, the
+history controller propagated belief through a transition to a
+different context and gained 0.415 over the latest-transition baseline.
+
+We estimated inverse mass and friction from calibration responses.
+A $5\times5$ grid on these coordinates improved coverage on continuous
+test parameters. To distinguish coverage from the benefit of the
+decoder, we held this grid fixed and compared analytical dry-contact
+decoding to bilinear interpolation and extrapolation of the four
+response tables. On 512 new paired episodes the analytical decoder
+gained 0.548 over four prototypes on dry contact, and 0.425 when
+viscous drag was added. Against the 25-point bilinear model the
+differences were $-0.003$ ($[-0.058,0.050]$) and $+0.006$
+($[-0.053,0.063]$). With the analytical decoder, extending first-choice
+planning from 4 to 16~s improved return by 0.041 and 0.043 respectively.
+Both corresponding intervals include zero.
+
+\subsection{Learning a predictive state from interaction}
+We trained a 32-unit gated recurrent network on 4,096 eight-step
+histories for each of three seeds. Inputs comprise action identity,
+noisy displacement, acceleration channels and a missing-data
+indicator. During training we mask acceleration channels on 15\%
+of transitions. A shared head predicts displacement and work for
+every candidate command using paired simulator outcomes as targets.
+A matched network resets its recurrent state at every transition.
+A third model adds a logistic pairwise loss for ranking commands
+by distance error and work at random target offsets. Mass and
+friction are withheld from the network. The simulator supplies
+counterfactual outcomes for supervision.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{lrrr}
+\toprule
+Regime & Latest & Recurrent & Memory gain (95\% interval)\\
+\midrule
+Training range & 3.055 & 3.410 & $0.354\ [0.297,0.411]$\\
+Wider dry range & 2.796 & 3.189 & $0.394\ [0.332,0.454]$\\
+Dry plus viscous & 2.785 & 3.095 & $0.308\ [0.249,0.368]$\\
+\bottomrule
+\end{tabular}
+\caption{Mean docks reached out of four after a shared first push.
+The final column measures paired utility including work. Intervals
+resample 512 episodes after averaging within episode over three fits.}
+\end{table}
+
+The ranking term changed mixed-contact utility by $+0.015$
+($[-0.008,0.039]$) relative to recurrent prediction alone.
+In a separate first-action test, 512 simulator-generated calibration
+scenarios per route supplied possible future observations while
+the recurrent controller chose subsequent commands. Across three
+routes and three fits the planner always selected an ordinary action.
+The 16~s anticipation gains on another 512 paired episodes were
+0.003, 0.004 and $-0.001$ across the three regimes. All intervals
+include zero. This hybrid test establishes the limits of the
+current first-choice policy. The learned network supplies local
+predictions, while the simulator supplies the long imagined histories.
+
+\subsection{Continuous MicroDuck route}
+We carried robot, actuator and policy state across eight consecutive
+2.20~s blocks. A curved reference route composes 12~cm forward,
+2~cm lateral and 0.40~rad of rotation per block. Every second block
+we require the final ten samples within 8~cm and 20 degrees and
+uprightness throughout. An isolated-block predictor replans at each
+block using ideal localization, the same ten continuation choices,
+and a posterior over four support settings. The posterior receives
+a 2\% uniform mixture before each new measurement.
+This pilot tests local replanning over a 17.6~s mission.
+
+On 24 new paired resets, history, latest-transition, first-trace
+masking, and pose-only first-choice forecasts all achieved 94/96
+checkpoint hits under persistent contact and 96/96 under a hidden
+contact-time change after block four. The history and latest policies
+differed in their action sequences on four persistent and three
+changing runs. No falls occurred. Checkpoints share the same robot
+trajectory; the effective sample is 24 reset pairs. This ceiling
+limits sensitivity to information value in this route.
+
 \section{What does the world model contribute?}
 On the primary goal, rolling the latent state forward improved success
 by eight cases relative to reading the current embedding with matched
@@ -824,7 +1009,7 @@ The existing frozen RSSM experiment did not implement this explicit
 context update.
 
 \paragraph{Testing the adaptation mechanism.}
-For first-action selection, let \(U_g(h,a,y,b,c)\) denote the model's
+Let \(U_g(h,a,y,b,c)\) denote the model's
 predicted success probability for continuation \(b\), with the deadline
 clock running from before \(a\). The proposed first-action score is
 \[

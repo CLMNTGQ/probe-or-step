@@ -1,6 +1,12 @@
 # Probe or Step
 
-**When Is an Exploratory Step Worth Taking? Testing an Action-Conditioned World Model on MicroDuck**
+**When Is an Exploratory Step Worth Taking? Memory and Information Value in Locomotion and Pushing**
+
+**Multi-step studies.** [Sequential pushing and delayed information](research/sequential-pushing/README.md) · [Continuous MicroDuck pilot](research/sequential-microduck/README.md) · [Manuscript](paper/main.pdf)
+
+A recurrent predictor improved 16-second pushing utility by 0.308 over a latest-transition predictor under held-out viscous drag. The hybrid first-choice planner selected ordinary actions on all three routes across three fits. A delayed-release control shows how the expected return of a diagnostic action depends on the persistence of the hidden property. In 17.6-second continuous biped missions the baseline already reached 94 of 96 checkpoints on persistent contact.
+
+**Short-horizon studies.** [Task-aligned representation](research/task-latent/README.md) · [Prior cues](research/when-to-probe/README.md) · [Trace availability](research/availability-gate/README.md)
 
 MicroDuck can walk immediately or spend its first movement testing the support. A frozen world model encodes gyro and joint measurements, predicts the consequences of candidate commands in latent space, and scores the predicted terminal poses against a target. We test two decisions separately. Does imagination improve the next command after sensing? Can the planner foresee that benefit early enough to choose a diagnostic gesture?
 
