@@ -154,3 +154,7 @@ See [same packet, one decision later](TIMING.md) for the pilot design before col
 ## Amendment 8 · Contact-specific evidence
 
 [Prefix study](PREFIX.md) specifies exploratory steps 1–2 before collection. Existing screens remain archived. No confirmatory freeze.
+
+## Amendment 9 · Order of preceding loads
+
+[Development specification](MEMORY.md) for the archive audit and synthetic memory controls. No freeze.

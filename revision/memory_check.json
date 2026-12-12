@@ -1,0 +1,20 @@
+{
+  "walk": {
+    "retrospective": 0.5977783203125,
+    "filter": 0.58994140625,
+    "margin_points": 0.7836914062499978,
+    "history_blind_purchase_only": 0.588623046875,
+    "purchase_effect_points": 0.13916015624999556,
+    "filter_disagreement": 0.09228515625,
+    "exhaustive_policy_checks": 80
+  },
+  "push": {
+    "retrospective": 0.9522887244591345,
+    "filter": 0.9522887244591345,
+    "margin_points": 0.0,
+    "history_blind_purchase_only": 0.9518980994591344,
+    "purchase_effect_points": 0.03906250000000888,
+    "filter_disagreement": 0.0,
+    "exhaustive_policy_checks": 660
+  }
+}

@@ -9,14 +9,14 @@ COMMANDS = [sim.FOLLOW[i] for i in [1,4,6,9]]
 TAU = [.020,.065,.050]
 
 
-def generate(bench,seed):
+def generate(bench,seed,taus=TAU):
     state = bench.reset(seed)
     origin = state[0].xpos[bench.root,:2].copy()
     rot = state[0].xmat[bench.root].reshape(3,3)
     yaw = np.arctan2(rot[1,0],rot[0,0])
     basis = np.array([[np.cos(yaw),-np.sin(yaw)],[np.sin(yaw),np.cos(yaw)]])
     packets,waypoints,errors = [],[],[]
-    for tau in TAU:
+    for tau in taus:
         bench.m.geom_solref[bench.floor] = [tau,1]
         bench.restore(state)
         approach,signals = bench.run((.2,0,0),25)
@@ -41,7 +41,7 @@ def generate(bench,seed):
                     errors.append([np.linalg.norm(xy-[.15,.04],axis=1).max(),
                                    np.abs(np.arctan2(np.sin(angle),np.cos(angle))).max(),
                                    min(h[:,3].min() for h in (approach,a,b,c,hold))])
-    return np.array(packets),np.array(waypoints).reshape(3,4),np.array(errors).reshape(3,64,3)
+    return np.array(packets),np.array(waypoints).reshape(len(taus),4),np.array(errors).reshape(len(taus),64,3)
 
 
 if __name__=='__main__':

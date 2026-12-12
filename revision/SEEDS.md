@@ -59,3 +59,9 @@ All 96 amendment 7 development resets were consumed. IDs 2026121900 and 20261219
 Replay 2026121900–2026121947 for prefix extraction only. Exclude new validation resets 2026122000–2026122031. Reserve [20261212,3,0,120–139] for the prefix study. No test allocation.
 
 Consumed 2026122000–2026122031, replayed 2026122000 and 2026122016 for integrity. Used streams 120 for noise, 121–124 for permutation, 125–128 for direct tree seeds, 129–130 for intervals, and 131 for the post hoc diagnostic.
+
+## Phase 3 amendment 9 · development only
+
+Reuse stream-fit (34000–34063, split 48/16) and the existing prefix bank solely as development. Reserve walking 2026122100–2026122131 for design and 2026122132–2026122163 for validation. Reserve [20261212,3,0,140–159] for load-memory diagnostics, common pushing noise, trees and bootstrap. No test allocation.
+
+Consumed all 64 walking development starts. ID 2026122100 also served for preflight and equilibrium, 2026122100 and 2026122132 for replay, all 64 for paired reset checks. Streams 140–141 supplied archive resamples, 142 common pulse noise, 143–145 tree seeds and 146–147 paired resamples. Keep the rest of the block reserved.

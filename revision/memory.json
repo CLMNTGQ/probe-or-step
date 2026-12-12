@@ -1,0 +1,1184 @@
+{
+  "walk": {
+    "conditions": [
+      {
+        "condition": "0.065",
+        "calibration": [
+          0,
+          2,
+          5,
+          6,
+          10
+        ],
+        "reserved": [
+          3,
+          4,
+          7,
+          8
+        ],
+        "free": 0.7890625,
+        "paid": 0.9765625,
+        "terminal_flip": 0.1849365234375,
+        "validation_flip": 0.179443359375,
+        "cases": [
+          {
+            "id": 3,
+            "viable": true,
+            "disjoint_design": false,
+            "same_free_pairs": 59,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.6201171875,
+              "planner": 0.6279296875,
+              "wait": 0.6279296875,
+              "always": 0.5828125,
+              "filter": 0.6279296875,
+              "distance": 0.6279296875,
+              "direct": 0.6279296875,
+              "early_success": 0.6328125,
+              "blind": 0.6484375,
+              "constant": 0.6953125,
+              "oracle": 0.6015625,
+              "buy": 0.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.671533203125
+            }
+          },
+          {
+            "id": 4,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 59,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.6455078125,
+              "planner": 0.650390625,
+              "wait": 0.650390625,
+              "always": 0.575,
+              "filter": 0.650390625,
+              "distance": 0.650390625,
+              "direct": 0.650390625,
+              "early_success": 0.625,
+              "blind": 0.6640625,
+              "constant": 0.65625,
+              "oracle": 0.6484375,
+              "buy": 0.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.714404296875
+            }
+          },
+          {
+            "id": 7,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 59,
+            "switched_same_free": 234,
+            "means": {
+              "pooled": 0.4345703125,
+              "planner": 0.43134765625,
+              "wait": 0.42578125,
+              "always": 0.41093749999999996,
+              "filter": 0.4310546875,
+              "distance": 0.42578125,
+              "direct": 0.42949218750000007,
+              "early_success": 0.4609375,
+              "blind": 0.421875,
+              "constant": 0.4140625,
+              "oracle": 0.5,
+              "buy": 0.240234375,
+              "schedule_switch": 0.3203125,
+              "order_switch": 0.48046875,
+              "net_upper": 0.465673828125
+            }
+          },
+          {
+            "id": 8,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 59,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.6455078125,
+              "planner": 0.650390625,
+              "wait": 0.650390625,
+              "always": 0.575,
+              "filter": 0.650390625,
+              "distance": 0.650390625,
+              "direct": 0.6384765625,
+              "early_success": 0.625,
+              "blind": 0.6640625,
+              "constant": 0.65625,
+              "oracle": 0.6484375,
+              "buy": 0.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.714404296875
+            }
+          }
+        ]
+      }
+    ],
+    "advance": false,
+    "means": {
+      "pooled": 0.58642578125,
+      "planner": 0.5900146484375,
+      "wait": 0.588623046875,
+      "always": 0.5359375,
+      "filter": 0.58994140625,
+      "distance": 0.588623046875,
+      "direct": 0.586572265625,
+      "early_success": 0.5859375,
+      "blind": 0.599609375,
+      "constant": 0.60546875,
+      "oracle": 0.599609375,
+      "buy": 0.06005859375,
+      "schedule_switch": 0.080078125,
+      "order_switch": 0.1201171875,
+      "net_upper": 0.64150390625
+    },
+    "vs": {
+      "wait": {
+        "points": 0.13916015625000266,
+        "interval": [
+          -0.27099609374999745,
+          0.6591796875000031
+        ]
+      },
+      "always": {
+        "points": 5.407714843750007,
+        "interval": [
+          1.864868164062507,
+          8.811218261718754
+        ]
+      },
+      "filter": {
+        "points": 0.007324218750001318,
+        "interval": [
+          -0.593444824218749,
+          0.6372070312500008
+        ]
+      },
+      "distance": {
+        "points": 0.13916015625000266,
+        "interval": [
+          -0.27099609374999745,
+          0.6591796875000031
+        ]
+      },
+      "pooled": {
+        "points": 0.35888671875000266,
+        "interval": [
+          -2.5735473632812473,
+          3.251953125000002
+        ]
+      },
+      "direct": {
+        "points": 0.3442382812500044,
+        "interval": [
+          0.012207031250003952,
+          0.6958007812500038
+        ]
+      }
+    },
+    "oracle_over_constant": {
+      "points": -0.5859375,
+      "interval": [
+        -3.3203125,
+        2.1484375
+      ]
+    },
+    "oracle_over_free": {
+      "points": 0.0,
+      "interval": [
+        -4.6875,
+        4.8828125
+      ]
+    },
+    "checks": {
+      "margin": false,
+      "direct": true,
+      "history": true,
+      "decoding": false,
+      "disjoint": false,
+      "oracle": false,
+      "interior": true
+    }
+  },
+  "push": {
+    "conditions": [
+      {
+        "condition": "0.8",
+        "calibration": [
+          0,
+          2,
+          5,
+          6,
+          10,
+          18,
+          21,
+          22,
+          25,
+          26,
+          30,
+          34,
+          38,
+          41,
+          42,
+          46,
+          50,
+          54,
+          58,
+          66
+        ],
+        "reserved": [
+          4,
+          8,
+          16,
+          19,
+          20,
+          23,
+          24,
+          27,
+          28,
+          32,
+          36,
+          39,
+          40,
+          44,
+          48,
+          52,
+          55,
+          56,
+          60,
+          68
+        ],
+        "free": 0.6640625,
+        "paid": 0.98583984375,
+        "terminal_flip": 0.026239067055393587,
+        "validation_flip": 0.026239067055393587,
+        "cases": [
+          {
+            "id": 4,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9670898437499997,
+              "planner": 0.9670898437499997,
+              "wait": 0.86517333984375,
+              "always": 0.9358398437499997,
+              "filter": 0.9670898437499997,
+              "distance": 0.9670898437499997,
+              "direct": 0.9608398437499998,
+              "early_success": 0.98583984375,
+              "blind": 0.6640625,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 0.375,
+              "schedule_switch": 1.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9801544189453124
+            }
+          },
+          {
+            "id": 8,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9670898437499997,
+              "planner": 0.9670898437499997,
+              "wait": 0.86517333984375,
+              "always": 0.9358398437499997,
+              "filter": 0.9670898437499997,
+              "distance": 0.9670898437499997,
+              "direct": 0.9608398437499998,
+              "early_success": 0.98583984375,
+              "blind": 0.6640625,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 0.375,
+              "schedule_switch": 1.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9801544189453124
+            }
+          },
+          {
+            "id": 16,
+            "viable": true,
+            "disjoint_design": false,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 1.0,
+              "planner": 1.0,
+              "wait": 1.0,
+              "always": 0.9499999999999997,
+              "filter": 1.0,
+              "distance": 0.9812499999999997,
+              "direct": 1.0,
+              "early_success": 1.0,
+              "blind": 1.0,
+              "constant": 1.0,
+              "oracle": 1.0,
+              "buy": 0.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 1.0
+            }
+          },
+          {
+            "id": 19,
+            "viable": true,
+            "disjoint_design": false,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 1.0,
+              "planner": 1.0,
+              "wait": 1.0,
+              "always": 0.9499999999999997,
+              "filter": 1.0,
+              "distance": 0.9812499999999997,
+              "direct": 1.0,
+              "early_success": 1.0,
+              "blind": 1.0,
+              "constant": 1.0,
+              "oracle": 1.0,
+              "buy": 0.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 1.0
+            }
+          },
+          {
+            "id": 20,
+            "viable": true,
+            "disjoint_design": false,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 1.0,
+              "planner": 1.0,
+              "wait": 1.0,
+              "always": 0.9499999999999997,
+              "filter": 1.0,
+              "distance": 0.9812499999999997,
+              "direct": 1.0,
+              "early_success": 1.0,
+              "blind": 1.0,
+              "constant": 1.0,
+              "oracle": 1.0,
+              "buy": 0.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 1.0
+            }
+          },
+          {
+            "id": 23,
+            "viable": true,
+            "disjoint_design": false,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 1.0,
+              "planner": 1.0,
+              "wait": 1.0,
+              "always": 0.9499999999999997,
+              "filter": 1.0,
+              "distance": 0.9812499999999997,
+              "direct": 1.0,
+              "early_success": 1.0,
+              "blind": 1.0,
+              "constant": 1.0,
+              "oracle": 1.0,
+              "buy": 0.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 1.0
+            }
+          },
+          {
+            "id": 24,
+            "viable": true,
+            "disjoint_design": false,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 1.0,
+              "planner": 1.0,
+              "wait": 1.0,
+              "always": 0.9499999999999997,
+              "filter": 1.0,
+              "distance": 0.9812499999999997,
+              "direct": 1.0,
+              "early_success": 1.0,
+              "blind": 1.0,
+              "constant": 1.0,
+              "oracle": 1.0,
+              "buy": 0.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 1.0
+            }
+          },
+          {
+            "id": 27,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9358398437499997,
+              "planner": 0.9358398437499997,
+              "wait": 0.6640625,
+              "always": 0.9358398437499997,
+              "filter": 0.9358398437499997,
+              "distance": 0.7659790039062497,
+              "direct": 0.6640625,
+              "early_success": 0.98583984375,
+              "blind": 0.6640625,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 1.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9706787109374999
+            }
+          },
+          {
+            "id": 28,
+            "viable": true,
+            "disjoint_design": false,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 1.0,
+              "planner": 1.0,
+              "wait": 1.0,
+              "always": 0.9499999999999997,
+              "filter": 1.0,
+              "distance": 0.9812499999999997,
+              "direct": 1.0,
+              "early_success": 1.0,
+              "blind": 1.0,
+              "constant": 1.0,
+              "oracle": 1.0,
+              "buy": 0.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 1.0
+            }
+          },
+          {
+            "id": 32,
+            "viable": true,
+            "disjoint_design": false,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 1.0,
+              "planner": 1.0,
+              "wait": 1.0,
+              "always": 0.9499999999999997,
+              "filter": 1.0,
+              "distance": 0.9499999999999997,
+              "direct": 0.9749999999999998,
+              "early_success": 1.0,
+              "blind": 1.0,
+              "constant": 1.0,
+              "oracle": 1.0,
+              "buy": 0.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 1.0
+            }
+          },
+          {
+            "id": 36,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 996,
+            "switched_same_free": 4980,
+            "means": {
+              "pooled": 0.9358398437499997,
+              "planner": 0.9514648437499997,
+              "wait": 0.76385498046875,
+              "always": 0.9358398437499997,
+              "filter": 0.9514648437499997,
+              "distance": 0.9358398437499997,
+              "direct": 0.9358398437499997,
+              "early_success": 0.98583984375,
+              "blind": 0.6640625,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 0.6875,
+              "schedule_switch": 0.5,
+              "order_switch": 0.625,
+              "net_upper": 0.9750885009765624
+            }
+          },
+          {
+            "id": 39,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9358398437499997,
+              "planner": 0.9358398437499997,
+              "wait": 0.6640625,
+              "always": 0.9358398437499997,
+              "filter": 0.9358398437499997,
+              "distance": 0.9358398437499997,
+              "direct": 0.9358398437499997,
+              "early_success": 0.98583984375,
+              "blind": 0.6640625,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 1.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9706787109374999
+            }
+          },
+          {
+            "id": 40,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9358398437499997,
+              "planner": 0.9358398437499997,
+              "wait": 0.6640625,
+              "always": 0.9358398437499997,
+              "filter": 0.9358398437499997,
+              "distance": 0.9358398437499997,
+              "direct": 0.9358398437499997,
+              "early_success": 0.98583984375,
+              "blind": 0.6640625,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 1.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9706787109374999
+            }
+          },
+          {
+            "id": 44,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9358398437499997,
+              "planner": 0.9358398437499997,
+              "wait": 0.6640625,
+              "always": 0.9358398437499997,
+              "filter": 0.9358398437499997,
+              "distance": 0.9358398437499997,
+              "direct": 0.9358398437499997,
+              "early_success": 0.98583984375,
+              "blind": 0.6640625,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 1.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9706787109374999
+            }
+          },
+          {
+            "id": 48,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9358398437499997,
+              "planner": 0.9358398437499997,
+              "wait": 0.6640625,
+              "always": 0.9358398437499997,
+              "filter": 0.9358398437499997,
+              "distance": 0.9358398437499997,
+              "direct": 0.9358398437499997,
+              "early_success": 0.98583984375,
+              "blind": 0.6640625,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 1.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9706787109374999
+            }
+          },
+          {
+            "id": 52,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9358398437499997,
+              "planner": 0.9358398437499997,
+              "wait": 0.6640625,
+              "always": 0.9358398437499997,
+              "filter": 0.9358398437499997,
+              "distance": 0.9358398437499997,
+              "direct": 0.9358398437499997,
+              "early_success": 0.98583984375,
+              "blind": 0.6640625,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 1.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9706787109374999
+            }
+          },
+          {
+            "id": 55,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9358398437499997,
+              "planner": 0.9358398437499997,
+              "wait": 0.6640625,
+              "always": 0.9358398437499997,
+              "filter": 0.9358398437499997,
+              "distance": 0.9358398437499997,
+              "direct": 0.9358398437499997,
+              "early_success": 0.98583984375,
+              "blind": 0.6640625,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 1.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9706787109374999
+            }
+          },
+          {
+            "id": 56,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9358398437499997,
+              "planner": 0.9358398437499997,
+              "wait": 0.6640625,
+              "always": 0.9358398437499997,
+              "filter": 0.9358398437499997,
+              "distance": 0.9358398437499997,
+              "direct": 0.9358398437499997,
+              "early_success": 0.98583984375,
+              "blind": 0.6640625,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 1.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9706787109374999
+            }
+          },
+          {
+            "id": 60,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9358398437499997,
+              "planner": 0.9358398437499997,
+              "wait": 0.6640625,
+              "always": 0.9358398437499997,
+              "filter": 0.9358398437499997,
+              "distance": 0.9358398437499997,
+              "direct": 0.9358398437499997,
+              "early_success": 0.98583984375,
+              "blind": 0.6640625,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 1.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9706787109374999
+            }
+          },
+          {
+            "id": 68,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 996,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9358398437499997,
+              "planner": 0.9358398437499997,
+              "wait": 0.6640625,
+              "always": 0.9358398437499997,
+              "filter": 0.9358398437499997,
+              "distance": 0.7659790039062497,
+              "direct": 0.9358398437499997,
+              "early_success": 0.98583984375,
+              "blind": 0.6640625,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 1.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9706787109374999
+            }
+          }
+        ]
+      },
+      {
+        "condition": "1.12",
+        "calibration": [
+          0,
+          12,
+          16,
+          19,
+          20,
+          23,
+          24,
+          27,
+          28,
+          31,
+          32,
+          35,
+          36,
+          40,
+          44
+        ],
+        "reserved": [
+          14,
+          18,
+          21,
+          22,
+          25,
+          26,
+          29,
+          30,
+          33,
+          34,
+          37,
+          38,
+          42
+        ],
+        "free": 0.61328125,
+        "paid": 0.97314453125,
+        "terminal_flip": 0.018950437317784258,
+        "validation_flip": 0.018950437317784258,
+        "cases": [
+          {
+            "id": 14,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 1004,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9543945312499997,
+              "planner": 0.9543945312499997,
+              "wait": 0.83819580078125,
+              "always": 0.9231445312499997,
+              "filter": 0.9543945312499997,
+              "distance": 0.9231445312499997,
+              "direct": 0.9543945312499997,
+              "early_success": 0.97314453125,
+              "blind": 0.61328125,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 0.375,
+              "schedule_switch": 1.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9698760986328124
+            }
+          },
+          {
+            "id": 18,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 1004,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9543945312499997,
+              "planner": 0.9543945312499997,
+              "wait": 0.83819580078125,
+              "always": 0.9231445312499997,
+              "filter": 0.9543945312499997,
+              "distance": 0.9231445312499997,
+              "direct": 0.9543945312499997,
+              "early_success": 0.97314453125,
+              "blind": 0.61328125,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 0.375,
+              "schedule_switch": 1.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9698760986328124
+            }
+          },
+          {
+            "id": 21,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 1004,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9543945312499997,
+              "planner": 0.9543945312499997,
+              "wait": 0.83819580078125,
+              "always": 0.9231445312499997,
+              "filter": 0.9543945312499997,
+              "distance": 0.9231445312499997,
+              "direct": 0.9543945312499997,
+              "early_success": 0.97314453125,
+              "blind": 0.61328125,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 0.375,
+              "schedule_switch": 1.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9698760986328124
+            }
+          },
+          {
+            "id": 22,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 1004,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9543945312499997,
+              "planner": 0.9543945312499997,
+              "wait": 0.83819580078125,
+              "always": 0.9231445312499997,
+              "filter": 0.9543945312499997,
+              "distance": 0.9231445312499997,
+              "direct": 0.9543945312499997,
+              "early_success": 0.97314453125,
+              "blind": 0.61328125,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 0.375,
+              "schedule_switch": 1.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9698760986328124
+            }
+          },
+          {
+            "id": 25,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 1004,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9543945312499997,
+              "planner": 0.9543945312499997,
+              "wait": 0.83819580078125,
+              "always": 0.9231445312499997,
+              "filter": 0.9543945312499997,
+              "distance": 0.9231445312499997,
+              "direct": 0.9543945312499997,
+              "early_success": 0.97314453125,
+              "blind": 0.61328125,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 0.375,
+              "schedule_switch": 1.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9698760986328124
+            }
+          },
+          {
+            "id": 26,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 1004,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9543945312499997,
+              "planner": 0.9543945312499997,
+              "wait": 0.83819580078125,
+              "always": 0.9231445312499997,
+              "filter": 0.9543945312499997,
+              "distance": 0.9231445312499997,
+              "direct": 0.9543945312499997,
+              "early_success": 0.97314453125,
+              "blind": 0.61328125,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 0.375,
+              "schedule_switch": 1.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9698760986328124
+            }
+          },
+          {
+            "id": 29,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 1004,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9231445312499997,
+              "planner": 0.9231445312499997,
+              "wait": 0.61328125,
+              "always": 0.9231445312499997,
+              "filter": 0.9231445312499997,
+              "distance": 0.9231445312499997,
+              "direct": 0.9231445312499997,
+              "early_success": 0.97314453125,
+              "blind": 0.61328125,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 1.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9644287109374998
+            }
+          },
+          {
+            "id": 30,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 1004,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9543945312499997,
+              "planner": 0.9543945312499997,
+              "wait": 0.83819580078125,
+              "always": 0.9231445312499997,
+              "filter": 0.9543945312499997,
+              "distance": 0.9231445312499997,
+              "direct": 0.9481445312499998,
+              "early_success": 0.97314453125,
+              "blind": 0.61328125,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 0.375,
+              "schedule_switch": 1.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9698760986328124
+            }
+          },
+          {
+            "id": 33,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 1004,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9231445312499997,
+              "planner": 0.9231445312499997,
+              "wait": 0.61328125,
+              "always": 0.9231445312499997,
+              "filter": 0.9231445312499997,
+              "distance": 0.9231445312499997,
+              "direct": 0.9231445312499997,
+              "early_success": 0.97314453125,
+              "blind": 0.61328125,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 1.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9644287109374998
+            }
+          },
+          {
+            "id": 34,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 1004,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9543945312499997,
+              "planner": 0.9543945312499997,
+              "wait": 0.83819580078125,
+              "always": 0.9231445312499997,
+              "filter": 0.9543945312499997,
+              "distance": 0.9231445312499997,
+              "direct": 0.9481445312499998,
+              "early_success": 0.97314453125,
+              "blind": 0.61328125,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 0.375,
+              "schedule_switch": 1.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9698760986328124
+            }
+          },
+          {
+            "id": 37,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 1004,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9231445312499997,
+              "planner": 0.9231445312499997,
+              "wait": 0.61328125,
+              "always": 0.9231445312499997,
+              "filter": 0.9231445312499997,
+              "distance": 0.9231445312499997,
+              "direct": 0.9231445312499997,
+              "early_success": 0.97314453125,
+              "blind": 0.61328125,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 1.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9644287109374998
+            }
+          },
+          {
+            "id": 38,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 1004,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9231445312499997,
+              "planner": 0.9231445312499997,
+              "wait": 0.61328125,
+              "always": 0.9231445312499997,
+              "filter": 0.9231445312499997,
+              "distance": 0.9231445312499997,
+              "direct": 0.7682128906249999,
+              "early_success": 0.97314453125,
+              "blind": 0.61328125,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 1.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9644287109374998
+            }
+          },
+          {
+            "id": 42,
+            "viable": true,
+            "disjoint_design": true,
+            "same_free_pairs": 1004,
+            "switched_same_free": 0,
+            "means": {
+              "pooled": 0.9231445312499997,
+              "planner": 0.9231445312499997,
+              "wait": 0.61328125,
+              "always": 0.9231445312499997,
+              "filter": 0.9231445312499997,
+              "distance": 0.8246337890624997,
+              "direct": 0.9231445312499997,
+              "early_success": 0.97314453125,
+              "blind": 0.61328125,
+              "constant": 0.5,
+              "oracle": 1.0,
+              "buy": 1.0,
+              "schedule_switch": 0.0,
+              "order_switch": 0.0,
+              "net_upper": 0.9644287109374998
+            }
+          }
+        ]
+      }
+    ],
+    "advance": false,
+    "means": {
+      "pooled": 0.9518980994591343,
+      "planner": 0.9522887244591347,
+      "wait": 0.7792157686673677,
+      "always": 0.9319702148437494,
+      "filter": 0.9522887244591347,
+      "distance": 0.925938298152043,
+      "direct": 0.9377264873798072,
+      "early_success": 0.98197021484375,
+      "blind": 0.6974609375,
+      "constant": 0.5875000000000001,
+      "oracle": 1.0,
+      "buy": 0.5936298076923077,
+      "schedule_switch": 0.3701923076923076,
+      "order_switch": 0.015625,
+      "net_upper": 0.9749450859656701
+    },
+    "vs": {
+      "wait": {
+        "points": 17.307295579176657,
+        "interval": [
+          15.611337808462258,
+          19.089293553278967
+        ]
+      },
+      "always": {
+        "points": 2.031850961538463,
+        "interval": [
+          2.0318509615384617,
+          2.0318509615384626
+        ]
+      },
+      "filter": {
+        "points": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "distance": {
+        "points": 2.635042630709138,
+        "interval": [
+          2.5127346332256666,
+          2.7630990835336586
+        ]
+      },
+      "pooled": {
+        "points": 0.03906249999998839,
+        "interval": [
+          0.03906249999998794,
+          0.03906249999998887
+        ]
+      },
+      "direct": {
+        "points": 1.4562237079326938,
+        "interval": [
+          1.3307706392728391,
+          1.5880619929387039
+        ]
+      }
+    },
+    "oracle_over_constant": {
+      "points": 41.249999999999986,
+      "interval": [
+        41.25,
+        41.25
+      ]
+    },
+    "oracle_over_free": {
+      "points": 30.253906249999996,
+      "interval": [
+        27.846649169921875,
+        32.799102783203125
+      ]
+    },
+    "checks": {
+      "margin": false,
+      "direct": true,
+      "history": true,
+      "decoding": true,
+      "disjoint": false,
+      "oracle": true,
+      "interior": true
+    }
+  }
+}

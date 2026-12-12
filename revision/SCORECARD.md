@@ -28,3 +28,7 @@ A1 is the selected primary. [The menu study](MENUS.md) gives no basis to raise t
 ## Phase 3 · Per-contact study
 
 The [contact prefix comparison](PREFIX.md) does not establish a robust planning advantage across tasks. Original ratings remain provisional. No independent replication or new hardware evidence.
+
+## Phase 3 · Synthetic memory
+
+[The load intervention](MEMORY.md) changes simulated outcomes. Both comparisons miss the one-point requirement over the Bayesian reference. The synthetic fixture, small walking validation bank and absence of independent replication leave all six provisional ratings unchanged.

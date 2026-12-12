@@ -1,9 +1,10 @@
 # Measurement timing in simulation
 
-**Current status.** [The per-contact study](PREFIX.md) failed the development screen in both tasks. The next neural experiment is on hold.
+**Current status.** [The synthetic memory study](MEMORY.md) failed the development screen in both tasks. The next neural experiment is on hold.
 
 | Question | Record |
 |---|---|
+| Does prior load order improve timing? | [JEPA plan](JEPA_PLAN.md) · [Memory results](MEMORY.md) · [Earlier contact study](PREFIX.md) |
 | Does correction remain possible? | [Recovery screen and reproduction](RECOVERY.md) |
 | When does one command of delay matter? | [Proposal](WORLD_MODEL_PROPOSAL.md) · [Evidence and reproduction](TIMING.md) |
 | What if the actions available later change? | [Action sets and outcome models](MENUS.md) |

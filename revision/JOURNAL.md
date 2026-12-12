@@ -61,3 +61,9 @@ At the user's request the five revision commits through cb2ce22 were advanced on
 User authorized the [roadmap](ROADMAP.md). [Lots 1 and 2](PREFIX.md) added 6,144 walking branches and new analytic pushing noise. The planner ties the Bayesian filter on pushing and gains just 0.18 points over distance on walking. In 23/100 additional walking permutations the shuffled control matches or exceeds the real-bit score. Neither task meets the complete screen. No score increase.
 
 **STOP for review before lot 3.** No neural training, confirmatory freeze, test or manuscript edit.
+
+## 2026-12-12 · Phase 3 · Load history in simulation
+
+Applied [JEPA lots 0 and 1](JEPA_PLAN.md). [Archive diagnostics and synthetic memory](MEMORY.md) include 64 development resets and 16,384 walking branches. An initial two-floor reshape failed before collection and was fixed. The load order changes outcomes, yet the planner gains 0.007 points over the filter in walking and zero in pushing. A post hoc empirical ceiling with fixed downstream plans leaves 0.784 and zero points over the filter. All 740 enumeration checks passed.
+
+**STOP before lot 2.** No new neural model, test allocation, freeze, manuscript change or increase in ratings.
