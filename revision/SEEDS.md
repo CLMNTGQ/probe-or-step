@@ -91,3 +91,7 @@ Amendment 12 consumed streams 190–199 as recorded. All prior reset IDs were re
 Retain previous first-action proposal fits 162–166 and all earlier exclusions. Reserve development streams [20261212,3,0,200–219]. Use 200 for interior physical pairs, 201 for exterior pairs, 202 for common fresh sensor innovations, 203 for the earlier four-mode pulse replication, 204–208 for paired neural initializations, 209 for randomized quadrature, 210 for paired resampling and 211 for the replication intervals. No new test starts or seeds.
 
 Consumed 200–211 for development. The five paired initializations were 2144690261, 707853297, 396216242, 372726114 and 2028559896. The wider grid and repeatability checks reused these streams. Streams 212–219 remain reserved.
+
+## Phase 3 amendment 14 · Online adaptation in simulation
+
+Retain every exclusion above including 200–219. Reconstruct the frozen common proposals (160–166). In [20261212,3,0,stream] reserve 220–239 for development. Use 220 for physical settings, 221 for common noise, 222 for calibration Sobol points, 223 for hypothesis Sobol points, 224 for prospective draws, 225–229 for paired initializations and 230 for crossed resampling. Reserve 231–239. No confirmatory allocation.

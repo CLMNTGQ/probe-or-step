@@ -174,3 +174,7 @@ See [same packet, one decision later](TIMING.md) for the pilot design before col
 ## Amendment 13 · Hybrid physics pilot
 
 [Hybrid development plan](HYBRID.md) specifies pushing first, under imperfect dynamics, with the original simulation goal and price. No new primary, freeze or test allocation.
+
+## Amendment 14 · Online adaptation
+
+[Development specification](ADAPT.md) for unfamiliar force laws and equal online planning budgets. A1 remains unchanged. This is exploratory, without a protocol freeze or confirmatory data.
