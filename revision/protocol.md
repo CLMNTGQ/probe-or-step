@@ -178,3 +178,7 @@ See [same packet, one decision later](TIMING.md) for the pilot design before col
 ## Amendment 14 · Online adaptation
 
 [Development specification](ADAPT.md) for unfamiliar force laws and equal online planning budgets. A1 remains unchanged. This is exploratory, without a protocol freeze or confirmatory data.
+
+## Amendment 15 · Does sensor access change the movement?
+
+The approved pivot concerns the decision relevance of uncertainty. [Development design](FORK.md) introduces matched histories, sensor permission and signed movements in both tasks. It is an exploratory falsification study. Preserve A1, all exposed results and the human gate before any confirmatory design or freeze.
