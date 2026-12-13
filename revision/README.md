@@ -1,9 +1,10 @@
 # Measurement timing in simulation
 
-**Current status.** [Online adaptation](ADAPT.md) improves pooled utility over fixed drag on two unfamiliar simulated laws. Reliable shift detection and a specific JEPA advantage remain unproven. The walking extension is on hold.
+**Current status.** [Sensor access and signed movements](FORK.md) revealed a limit of the two validation banks. Even a perfect reading after the movement cannot produce the planned 10% of information-dependent purchases. The learned planner did not establish an advantage over local Bayes. Development is paused for review.
 
 | Question | Record |
 |---|---|
+| Does the measurement justify the movement? | [Paired study and bound](FORK.md) · [Results and worked example](FORK_TABLES.md) · [Per-context values](fork_contexts.csv) |
 | Can the controller recognize a mismatch? | [Plan and interpretation](ADAPT.md) · [Results](ADAPT_TABLES.md) · [Paired replay](ADAPT_AUDIT.md) |
 | Does a learned pulse model help time the measurement? | [Hybrid pilot](HYBRID.md) · [Results and crossed policies](HYBRID_TABLES.md) |
 | Keep, correct or probe? | [Paired interventions](BRANCHES.md) · [Results](BRANCH_TABLES.md) |

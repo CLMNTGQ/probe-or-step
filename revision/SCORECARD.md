@@ -52,3 +52,7 @@ The [hybrid screen](HYBRID.md) failed. The prior-range diagnostic and crossed po
 ## Phase 3 · Online adaptation
 
 [Development contrasts](ADAPT_TABLES.md) support a pooled gain from adapting drag, with no clear incremental JEPA advantage. Agreement with the prespecified implementation, five paired fits and matched online budgets strengthen the development evidence. The score for detecting unfamiliar dynamics is near chance. The numerical subset shows a sign reversal on one law. The [matched-history audit](ADAPT_AUDIT.md) and privileged ceiling motivate a robust planning comparison. No independent novelty assessment, walking replication, protocol freeze or revised manuscript. All six provisional ratings remain unchanged.
+
+## Phase 3 · Sensor access and signed movements
+
+The [paired validation study](FORK.md) provides a finite decision bound and a concrete walking example with equally diagnostic movements and different recovery options. Perfect identification still falls short of the 10% opportunity requirement in both pooled banks. Rollout fails to establish an advantage over local Bayes. Repeated fits and explicit enumeration strengthen the internal checks. The novelty of the argument, external validity and independent reproducibility remain unassessed. Leave all six ratings unchanged.

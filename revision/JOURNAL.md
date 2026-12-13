@@ -99,3 +99,11 @@ User approved the development follow-up. [Plan recorded before generation](https
 On 48 new physical pairs, two unfamiliar simulated laws and five paired fits, adaptive JEPA gained 1.45 points over adaptive analytical Bayes in the pooled comparison. The 0.23-point contrast against the same model without the embedding loss remains unresolved. The mismatch score barely discriminated the new laws. The directional control exposes identical early observations but often a common feasible plan under privileged state knowledge. The two-law advancement criterion failed. Archive regeneration matched the summaries, tables and figure. A separate local refit matched all five sets of arrays and the scored JSON.
 
 **STOP for review.** No walking extension, test allocation, protocol freeze, new primary, manuscript changes or score increase.
+
+## 2026-12-13 · Phase 3 · Does the measurement justify the movement?
+
+The user approved the pivot to decision-relevant uncertainty and continuation of the study. [Plan before generation](https://github.com/CLMNTGQ/probe-or-step/commit/8455d82668083c8ea3221dacf3843e054d7fefa9) · [Interpretation and proof](FORK.md) · [Tables](FORK_TABLES.md) · [Context ledger](fork_contexts.csv)
+
+Resumed the completed pushing fits and walking shards, then finished scoring both tasks. All 20 fits reproduced. Sensor permission changes refusal to purchase for the privileged planner in 1/64 walking and 37/512 pushing contexts. Even perfect revelation permits only 3 and 41 such switches. Rollout minus local Bayes is −2.50 and −2.11 net points. Keeping the Bayesian continuation and changing just the movement rule gives −5.31 points on pushing. The paired upper bound and worked example were developed as diagnostics, without changing any originally scored outcome. All original numerical fields matched after adding diagnostics.
+
+**STOP for review.** Both development screens failed. No new primary, freeze, test allocation, manuscript change, hardware claim or rating increase.
