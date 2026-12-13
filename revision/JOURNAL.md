@@ -91,3 +91,11 @@ Approved development follow-up. [Three counterfactual branches](BRANCHES.md) add
 [Amendment 13](HYBRID.md) failed the planned pushing criterion. Fresh noise on four reused objects supports paying for one fixed pulse under known physics. The auxiliary JEPA loss showed no clear advantage. Post hoc, most of the wider grid's gain at calibrated exterior settings came from continuation commands. The number of hypotheses also increased. The local refit matched archived arrays and summaries.
 
 **STOP for review.** No walking extension, new test, change to A1, freeze, manuscript edit or score increase.
+
+## 2026-12-13 · Phase 3 · Online adaptation
+
+User approved the development follow-up. [Plan recorded before generation](https://github.com/CLMNTGQ/probe-or-step/commit/1c4308671a0f429565f8181ca6434d09130d16bb) · [Findings](ADAPT.md) · [Tables](ADAPT_TABLES.md) · [Post hoc replay](ADAPT_AUDIT.md).
+
+On 48 new physical pairs, two unfamiliar simulated laws and five paired fits, adaptive JEPA gained 1.45 points over adaptive analytical Bayes in the pooled comparison. The 0.23-point contrast against the same model without the embedding loss remains unresolved. The mismatch score barely discriminated the new laws. The directional control exposes identical early observations but often a common feasible plan under privileged state knowledge. The two-law advancement criterion failed. Archive regeneration matched the summaries, tables and figure. A separate local refit matched all five sets of arrays and the scored JSON.
+
+**STOP for review.** No walking extension, test allocation, protocol freeze, new primary, manuscript changes or score increase.

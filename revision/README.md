@@ -1,9 +1,10 @@
 # Measurement timing in simulation
 
-**Current status.** [Hybrid pushing](HYBRID.md) missed the development criterion. Wider physical hypotheses mostly improved the subsequent commands in a post hoc comparison. The auxiliary JEPA loss has no demonstrated advantage.
+**Current status.** [Online adaptation](ADAPT.md) improves pooled utility over fixed drag on two unfamiliar simulated laws. Reliable shift detection and a specific JEPA advantage remain unproven. The walking extension is on hold.
 
 | Question | Record |
 |---|---|
+| Can the controller recognize a mismatch? | [Plan and interpretation](ADAPT.md) · [Results](ADAPT_TABLES.md) · [Paired replay](ADAPT_AUDIT.md) |
 | Does a learned pulse model help time the measurement? | [Hybrid pilot](HYBRID.md) · [Results and crossed policies](HYBRID_TABLES.md) |
 | Keep, correct or probe? | [Paired interventions](BRANCHES.md) · [Results](BRANCH_TABLES.md) |
 | Can feedback rescue the plan? | [One update](FEEDBACK.md) · [Paired results](FEEDBACK_TABLES.md) |

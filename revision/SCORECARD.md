@@ -48,3 +48,7 @@ The [contact prefix comparison](PREFIX.md) does not establish a robust planning 
 ## Phase 3 · Hybrid physics pilot
 
 The [hybrid screen](HYBRID.md) failed. The prior-range diagnostic and crossed policies are exploratory. The observation matters under known physics on four reused settings, while the incremental embedding effect remains unresolved. The original ratings stand pending matched-budget replication, independent novelty assessment and review.
+
+## Phase 3 · Online adaptation
+
+[Development contrasts](ADAPT_TABLES.md) support a pooled gain from adapting drag, with no clear incremental JEPA advantage. Agreement with the prespecified implementation, five paired fits and matched online budgets strengthen the development evidence. The score for detecting unfamiliar dynamics is near chance. The numerical subset shows a sign reversal on one law. The [matched-history audit](ADAPT_AUDIT.md) and privileged ceiling motivate a robust planning comparison. No independent novelty assessment, walking replication, protocol freeze or revised manuscript. All six provisional ratings remain unchanged.

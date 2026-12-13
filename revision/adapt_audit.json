@@ -1,0 +1,88 @@
+{
+  "prefix": {
+    "narrow": {
+      "n": 1378,
+      "reverse": 1050,
+      "spoiled": 238,
+      "rescued": 20,
+      "stable": 1215,
+      "shifted": 997,
+      "optional": 466,
+      "net_drop": 15.820029027576195
+    },
+    "fixed": {
+      "n": 1378,
+      "reverse": 919,
+      "spoiled": 294,
+      "rescued": 8,
+      "stable": 1345,
+      "shifted": 1059,
+      "optional": 814,
+      "net_drop": 20.754716981132077
+    },
+    "bayes": {
+      "n": 1378,
+      "reverse": 871,
+      "spoiled": 271,
+      "rescued": 12,
+      "stable": 1335,
+      "shifted": 1076,
+      "optional": 901,
+      "net_drop": 18.79535558780842
+    },
+    "plain_fixed": {
+      "n": 1378,
+      "reverse": 919,
+      "spoiled": 275,
+      "rescued": 8,
+      "stable": 1349,
+      "shifted": 1082,
+      "optional": 774,
+      "net_drop": 19.37590711175617
+    },
+    "plain": {
+      "n": 1378,
+      "reverse": 868,
+      "spoiled": 262,
+      "rescued": 12,
+      "stable": 1344,
+      "shifted": 1094,
+      "optional": 876,
+      "net_drop": 18.142235123367197
+    },
+    "jepa_fixed": {
+      "n": 1378,
+      "reverse": 915,
+      "spoiled": 274,
+      "rescued": 8,
+      "stable": 1348,
+      "shifted": 1082,
+      "optional": 777,
+      "net_drop": 19.3033381712627
+    },
+    "jepa": {
+      "n": 1378,
+      "reverse": 862,
+      "spoiled": 255,
+      "rescued": 12,
+      "stable": 1345,
+      "shifted": 1102,
+      "optional": 884,
+      "net_drop": 17.634252539912918
+    }
+  },
+  "subset": {
+    "quadratic": [
+      -1.2291666666666667,
+      0.0833333333333334
+    ],
+    "directional": [
+      1.7500000000000002,
+      1.2708333333333333
+    ],
+    "mean": [
+      0.26041666666666674,
+      0.6770833333333334
+    ]
+  }
+}

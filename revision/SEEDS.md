@@ -95,3 +95,5 @@ Consumed 200–211 for development. The five paired initializations were 2144690
 ## Phase 3 amendment 14 · Online adaptation in simulation
 
 Retain every exclusion above including 200–219. Reconstruct the frozen common proposals (160–166). In [20261212,3,0,stream] reserve 220–239 for development. Use 220 for physical settings, 221 for common noise, 222 for calibration Sobol points, 223 for hypothesis Sobol points, 224 for prospective draws, 225–229 for paired initializations and 230 for crossed resampling. Reserve 231–239. No confirmatory allocation.
+
+Consumed 220–230 as planned. Paired neural seeds were 917139074, 415197520, 1203994458, 2086408512 and 584198060. Repeated fits and archive checks reuse the same streams for verification. The post hoc checks consume no new randomness. Keep 231–239 reserved.
