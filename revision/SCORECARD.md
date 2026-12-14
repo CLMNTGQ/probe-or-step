@@ -71,3 +71,16 @@ The [paired validation study](FORK.md) provides a finite decision bound and a co
 | Reproducibility | 3 | All headline numbers and figures regenerate from pinned archives on a clean clone. A separate operator reproduces a representative end-to-end run. Document any residual full-runtime constraint, licenses and allowed numerical deviations. | Clean build log, dependency manifest and external replay log |
 
 The [plan](PLAN_4.md) maps milestones to evidence. The [analytical check](RECOVERY_WINDOW.md) verifies a finite calculation only. Minimum provisional rating remains 1.5. No current score has been increased.
+
+## 14 December 2026 · Archive feasibility review
+
+| Criterion | Provisional /5 | Evidence and remaining objection |
+|---|---:|---|
+| Question | 4 | [Two decisions](WINDOW.md#what-changes-a-decision) are now separated. A1 remains the draft primary. The manuscript still needs one unambiguous claim. |
+| Rigor | 3 | The [design](WINDOW_DESIGN.md) preceded the sweep. Validation was already exposed. No confirmatory protocol, power demonstration or new independent starts. |
+| Soundness | 2.5 | [Two numerical calculations](WINDOW.md#audit-and-replay) agree. Both tasks fail the original screen. Generalization and command resolution remain open. |
+| Novelty | 2.5 | [Closest methods and reductions](WINDOW_PRIOR.md) rule out broad priority claims. Transfer beyond those methods and independent critique are missing. |
+| Clarity | 1.5 | [Figure and tables](WINDOW_TABLES.md) and a [short outline](WINDOW_NEXT.md#editorial-preparation-without-changing-the-manuscript) are available. The manuscript and reader evidence are unchanged. |
+| Reproducibility | 3 | [Pinned archive replay](window_verify.sh) matched all six outputs twice. No external operator has reproduced the paper or full simulator run. |
+
+One criterion currently reaches four. Minimum 1.5/5. No upgrade or assertion of conference readiness.

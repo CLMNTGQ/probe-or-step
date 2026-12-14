@@ -1,9 +1,10 @@
 # Measurement timing in simulation
 
-**Current status.** [Sensor access and signed movements](FORK.md) revealed a limit of the two validation banks. Even a perfect reading after the movement cannot produce the planned 10% of information-dependent purchases. The learned planner did not establish an advantage over local Bayes. The [plan for a minimum of 4/5 on every criterion](PLAN_4.md) sets out the next decisions. New data collection remains on hold.
+**Current status.** The [archive screen](WINDOW.md) failed on both tasks. Across every shared position tolerance, a perfect reading changes at most four of 64 paired walking decisions from direct continuation to a paid movement. Public-history rules face a different decision. The [proposed calibration experiment](WINDOW_NEXT.md) awaits review. No new training or test allocation.
 
 | Question | Record |
 |---|---|
+| What must change before a new experiment? | [Plan for 4/5 per criterion](PLAN_4.md) · [Prior comparison](WINDOW_PRIOR.md) · [Design](WINDOW_DESIGN.md) · [Curves and tables](WINDOW_TABLES.md) · [Reproduction](WINDOW.md#audit-and-replay) |
 | Where could the decision change? | [Analytical design check](RECOVERY_WINDOW.md) · [Closest prior work](RECOVERY_PRIOR.md) · [Evidence requirements](SCORECARD.md#minimum-standard-for-the-next-review) |
 | Does the measurement justify the movement? | [Paired study and bound](FORK.md) · [Results and worked example](FORK_TABLES.md) · [Per-context values](fork_contexts.csv) |
 | Can the controller recognize a mismatch? | [Plan and interpretation](ADAPT.md) · [Results](ADAPT_TABLES.md) · [Paired replay](ADAPT_AUDIT.md) |

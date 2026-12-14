@@ -44,13 +44,13 @@ Neither replaces A1 by default. If the intended paper is about buying a measurem
 
 - [x] Record the [nearest competing claims](RECOVERY_PRIOR.md), draw the boundary of the paired result and [check the decision calculation](recovery_window.py) on constructed cases.
 - [ ] Read the closest methods and supplements in full. Compare their interventions, observables, action costs, guarantees and transfer splits line by line. Ask an independent reviewer to attack the narrowest remaining difference.
-- [ ] Produce a claim table with one sentence per proposed advance, a nearest counterexample and the observation that would refute it.
+- [x] Produce a [claim table](WINDOW_PRIOR.md#claim-and-falsification-ledger) with one sentence per proposed advance, a nearest counterexample and the observation that would refute it.
 
 **Exit.** If the proposed advance already follows from the closest method and does not change a deployment decision, drop the priority claim. Do not spend a training budget to re-establish it.
 
 ### 1 · Determine whether there is a decision to learn
 
-**Next executable lot, subject to review.** Start with a written development specification. Use exposed fitting data first. No neural training.
+**Archive work completed, 14 December.** [Specification](WINDOW_DESIGN.md) · [Results and stop decision](WINDOW.md) · [New physical design for review](WINDOW_NEXT.md). The following items preserve the plan. No neural training.
 
 1. Keep the two signs, direct option, ordinary commands, target centers and 0.05 price from [the last bank](FORK.md). Preserve its original results. Use the existing 1 cm walking and 4.5 cm pushing tolerances as anchors. For a separate diagnostic, vary only the public position tolerance. In walking retain the heading, dwell and upright checks, assigning infinite error to a hard failure. In pushing reconstruct final absolute distance for every suffix. Verify the anchor masks before any sweep.
 2. Compute the [first feasible and first shared radii](RECOVERY_WINDOW.md) once per paired context and motion. Report the full curve at its breakpoints, including empty intervals, failed starts, blind purchases, sign changes and refusals. Publish each task and family. Repeated tolerances never increase the sample size.
@@ -96,4 +96,4 @@ Start the reproducibility infrastructure alongside lot 1. Defer the results rewr
 
 ## Next review decision
 
-The immediate decision is whether to approve the full-text check and the **archive-only part of lot 1**. A new development bank requires a prospective design once feasibility has been assessed. That lot yields a go/no-go decision before training. No choice of a new primary follows from approving feasibility work. Revisit the [six ratings](SCORECARD.md#minimum-standard-for-the-next-review) with evidence at each milestone. Stop if any rating remains unsupported at submission time.
+The [targeted full-text comparison](WINDOW_PRIOR.md) removes broad priority claims. Full access to Merkhofer (1977), citation chains and independent critique remain open. The [archive-only part of lot 1](WINDOW.md) failed the original two-task screen. Work on the [archive build](window_verify.sh) and [paper outline](WINDOW_NEXT.md#editorial-preparation-without-changing-the-manuscript) has started. Review the [proposed command calibration study](WINDOW_NEXT.md) before any new collection. A1 remains primary in the draft. The [six ratings](SCORECARD.md#minimum-standard-for-the-next-review) remain provisional.

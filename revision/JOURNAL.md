@@ -115,3 +115,11 @@ The user requested a plan. [Milestones](PLAN_4.md) · [Evidence requirements](SC
 The design note derives a tolerance interval for the previously specified paired planner. A standard-library check compared the formulas against 1,620 fixed-motion cases and 102,400 signed choices. These are constructed arithmetic checks. They use no robot data or random streams. A counterexample separates the privileged switch rate from that of a planner with hidden context. No score increase.
 
 **STOP for review.** No new task bank, training, test allocation, change to A1, thesis selection, protocol freeze, manuscript change or external release. Next proposed work is a full-text comparison and feasibility check before further neural fitting.
+
+## 2026-12-14 · Phase 3 · Applying the feasibility plan
+
+The user requested execution. [Design before the sweep](https://github.com/CLMNTGQ/probe-or-step/commit/d91d5f31c11b329c960aa61432b902c5b0f9f0b9) · [Prior comparison](WINDOW_PRIOR.md) · [Report and replay](WINDOW.md) · [Tables](WINDOW_TABLES.md) · [Scorecard](SCORECARD.md).
+
+On previously exposed development data, 69,120 original validation masks and 576 signed decision pairs matched. Two calculations agreed across 149,741 distinct task/split/radius entries. At the original goals 1/64 and 37/512 refusals became purchases under the specified paired planner. At any shared tolerance, perfect revelation reaches at most 4/64 in walking. Both original screens failed. A public four-neighbor rule gained −0.08 and +0.69 net points. Six archived outputs replayed byte for byte twice. Priority remains open. No rating increase.
+
+**STOP for review.** [One prospective command calibration study and static checks](WINDOW_NEXT.md) are ready for discussion. No new bank, neural fitting, primary change, protocol freeze, test allocation, manuscript change or external release. No independent review yet.
