@@ -1,0 +1,90 @@
+{
+  "walk": {
+    "fit": {
+      "distinct_radii": 3929,
+      "max_count": [
+        3,
+        6
+      ],
+      "anchor_count": [
+        0,
+        0
+      ],
+      "same_bank_family": [
+        0.65625,
+        0.75
+      ],
+      "same_bank_known": [
+        0.703125,
+        0.78125
+      ],
+      "same_bank_gain": 0.0390625,
+      "paired_direct_gain": 0.015625
+    },
+    "val": {
+      "distinct_radii": 3310,
+      "max_count": [
+        2,
+        4
+      ],
+      "anchor_count": [
+        1,
+        3
+      ],
+      "same_bank_family": [
+        0.390625,
+        0.75
+      ],
+      "same_bank_known": [
+        0.421875,
+        0.765625
+      ],
+      "same_bank_gain": 0.0234375,
+      "paired_direct_gain": 0.0078125
+    }
+  },
+  "push": {
+    "fit": {
+      "distinct_radii": 96021,
+      "max_count": [
+        100,
+        126
+      ],
+      "anchor_count": [
+        74,
+        95
+      ],
+      "same_bank_family": [
+        0.3017578125,
+        0.326171875
+      ],
+      "same_bank_known": [
+        0.3115234375,
+        0.326171875
+      ],
+      "same_bank_gain": 0.0048828125,
+      "paired_direct_gain": 0.04931640625
+    },
+    "val": {
+      "distinct_radii": 46481,
+      "max_count": [
+        55,
+        61
+      ],
+      "anchor_count": [
+        37,
+        41
+      ],
+      "same_bank_family": [
+        0.30078125,
+        0.337890625
+      ],
+      "same_bank_known": [
+        0.310546875,
+        0.33984375
+      ],
+      "same_bank_gain": 0.005859375,
+      "paired_direct_gain": 0.0400390625
+    }
+  }
+}
