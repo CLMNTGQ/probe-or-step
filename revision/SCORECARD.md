@@ -56,3 +56,18 @@ The [hybrid screen](HYBRID.md) failed. The prior-range diagnostic and crossed po
 ## Phase 3 · Sensor access and signed movements
 
 The [paired validation study](FORK.md) provides a finite decision bound and a concrete walking example with equally diagnostic movements and different recovery options. Perfect identification still falls short of the 10% opportunity requirement in both pooled banks. Rollout fails to establish an advantage over local Bayes. Repeated fits and explicit enumeration strengthen the internal checks. The novelty of the argument, external validity and independent reproducibility remain unassessed. Leave all six ratings unchanged.
+
+## Minimum standard for the next review
+
+**14 December 2026.** The author requests at least 4/5 in every dimension. These are proposed internal evidence requirements. Each review must record the assessed score, evidence link and remaining objection. Meeting a milestone opens review. It does not award a score. The initial ratings at the top remain the baseline.
+
+| Criterion | Current /5 | Evidence required to defend at least 4/5 | First missing artifact |
+|---|---:|---|---|
+| Question | 4 | One operational question, one decision and one population. Two fresh readers can identify what finding would change the design. Distinguish paying for data from moving to obtain them. | Author-approved one-sentence claim and falsifier on page 1 |
+| Rigor | 3 | One prospectively frozen comparison, simulated calibration and joint power ≥80%, matched inputs and budgets, independent starts and at least five fits, correction for secondary claims. | Locked analysis plan with a successful development rehearsal |
+| Soundness | 2.5 | Paired controls and physical replay agree. Two tasks support the stated conclusion at the precision claimed. Grid, horizon, sample count and reader swaps do not undermine it. Prior anomalies are bounded or excluded with an audit trail. A well-powered negative result can support a narrow claim. | Fresh two-task evidence and a robustness table |
+| Novelty | 2.5 | A closest-work comparison identifies a specific missing prediction or intervention. Demonstrate its practical consequence prospectively on unfamiliar conditions. Independent critique finds no unresolved equivalent result. | Full-text comparison and a discriminating experiment |
+| Clarity | 1.5 | Main text ≤10 pages outside references and appendices. Numbered contributions, common notation, main estimate and limits are easy to find. Both independent readers can restate the result and its scope. | Short English manuscript and reader reports |
+| Reproducibility | 3 | All headline numbers and figures regenerate from pinned archives on a clean clone. A separate operator reproduces a representative end-to-end run. Document any residual full-runtime constraint, licenses and allowed numerical deviations. | Clean build log, dependency manifest and external replay log |
+
+The [plan](PLAN_4.md) maps milestones to evidence. The [analytical check](RECOVERY_WINDOW.md) verifies a finite calculation only. Minimum provisional rating remains 1.5. No current score has been increased.

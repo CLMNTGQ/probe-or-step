@@ -107,3 +107,11 @@ The user approved the pivot to decision-relevant uncertainty and continuation of
 Resumed the completed pushing fits and walking shards, then finished scoring both tasks. All 20 fits reproduced. Sensor permission changes refusal to purchase for the privileged planner in 1/64 walking and 37/512 pushing contexts. Even perfect revelation permits only 3 and 41 such switches. Rollout minus local Bayes is −2.50 and −2.11 net points. Keeping the Bayesian continuation and changing just the movement rule gives −5.31 points on pushing. The paired upper bound and worked example were developed as diagnostics, without changing any originally scored outcome. All original numerical fields matched after adding diagnostics.
 
 **STOP for review.** Both development screens failed. No new primary, freeze, test allocation, manuscript change, hardware claim or rating increase.
+
+## 2026-12-14 · Phase 3 · Plan for a minimum of 4/5 on each criterion
+
+The user requested a plan. [Milestones](PLAN_4.md) · [Evidence requirements](SCORECARD.md#minimum-standard-for-the-next-review) · [Prior work](RECOVERY_PRIOR.md) · [Analytical design note](RECOVERY_WINDOW.md).
+
+The design note derives a tolerance interval for the previously specified paired planner. A standard-library check compared the formulas against 1,620 fixed-motion cases and 102,400 signed choices. These are constructed arithmetic checks. They use no robot data or random streams. A counterexample separates the privileged switch rate from that of a planner with hidden context. No score increase.
+
+**STOP for review.** No new task bank, training, test allocation, change to A1, thesis selection, protocol freeze, manuscript change or external release. Next proposed work is a full-text comparison and feasibility check before further neural fitting.

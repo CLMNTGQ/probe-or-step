@@ -1,9 +1,10 @@
 # Measurement timing in simulation
 
-**Current status.** [Sensor access and signed movements](FORK.md) revealed a limit of the two validation banks. Even a perfect reading after the movement cannot produce the planned 10% of information-dependent purchases. The learned planner did not establish an advantage over local Bayes. Development is paused for review.
+**Current status.** [Sensor access and signed movements](FORK.md) revealed a limit of the two validation banks. Even a perfect reading after the movement cannot produce the planned 10% of information-dependent purchases. The learned planner did not establish an advantage over local Bayes. The [plan for a minimum of 4/5 on every criterion](PLAN_4.md) sets out the next decisions. New data collection remains on hold.
 
 | Question | Record |
 |---|---|
+| Where could the decision change? | [Analytical design check](RECOVERY_WINDOW.md) · [Closest prior work](RECOVERY_PRIOR.md) · [Evidence requirements](SCORECARD.md#minimum-standard-for-the-next-review) |
 | Does the measurement justify the movement? | [Paired study and bound](FORK.md) · [Results and worked example](FORK_TABLES.md) · [Per-context values](fork_contexts.csv) |
 | Can the controller recognize a mismatch? | [Plan and interpretation](ADAPT.md) · [Results](ADAPT_TABLES.md) · [Paired replay](ADAPT_AUDIT.md) |
 | Does a learned pulse model help time the measurement? | [Hybrid pilot](HYBRID.md) · [Results and crossed policies](HYBRID_TABLES.md) |
