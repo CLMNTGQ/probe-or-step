@@ -103,3 +103,7 @@ Consumed 220–230 as planned. Paired neural seeds were 917139074, 415197520, 12
 Retain every prior exclusion through stream 239 and reset 2026122231. Reserve new development resets 2026122300–2026122331 for walking fit, 2026122332–2026122363 for walking validation. First and last may be replayed for integrity. In [20261212,3,0,stream] reserve 240–259. Use 240 and 241 for push fit and validation objects, 242 and 243 for ordinary packet noise, 244 for physical quadrature, 245–249 for paired fits and 250–251 for crossed intervals (walking, pushing). Keep 252–259 reserved. No test seed.
 
 Consumed all 64 development resets and streams 240–251 as planned. Paired initializations were 1902813506, 807621550, 430535021, 623101704 and 935119804. The repeated fits, alternative scoring checks and pulse integration reused consumed inputs only. Uninterrupted walking replay reused 2026122300 and 2026122363. Keep 252–259 reserved. No test allocation.
+
+## Phase 3 amendment 16 · Command calibration
+
+Development only. Keep all earlier exclusions. Allocate 2026122400–2026122431 to fit and 2026122432–2026122463 to validation in walking. Use streams 260 and 261 for pushing fit and validation objects and 262 and 263 for respective approach noise in [20261212,3,0,stream]. Reuse starts across grids and controls. The timing check reuses 2026122300. No external run ledger was available beyond this repository. No test allocation.

@@ -182,3 +182,7 @@ See [same packet, one decision later](TIMING.md) for the pilot design before col
 ## Amendment 15 · Does sensor access change the movement?
 
 The approved pivot concerns the decision relevance of uncertainty. [Development design](FORK.md) introduces matched histories, sensor permission and signed movements in both tasks. It is an exploratory falsification study. Preserve A1, all exposed results and the human gate before any confirmatory design or freeze.
+
+## Amendment 16 · Command calibration feasibility, 16 December 2026
+
+Proceed with [the proposed simulation pilot](WINDOW_NEXT.md) including both grids, both direct state comparisons and the additional public policy screen. Use [the recorded seeds](SEEDS.md). Follow the paired design with a single family, unchanged reader fit and 0.05 fee. Fit the bit on fitting starts only. Score exact conditional expectations on all validation starts. The public rule uses four neighbors sharing the first command. Report paired start standard errors. Test the zero-change control by duplicating one member with identical signal laws and outcomes. Replay boundary walking branches without snapshot restores. Keep physical records locally and archive compressed decision inputs with regeneration code. No model selection, training of neural policies, change of A1, test or protocol freeze.
