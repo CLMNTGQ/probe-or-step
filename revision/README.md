@@ -1,6 +1,6 @@
 # Measurement timing in simulation
 
-**Current status.** The [archive screen](WINDOW.md) failed on both tasks. Across every shared position tolerance, a perfect reading changes at most four of 64 paired walking decisions from direct continuation to a paid movement. Public-history rules face a different decision. The [proposed calibration experiment](WINDOW_NEXT.md) awaits review. No new training or test allocation.
+**Current status.** The [calibration pilot](CALIBRATION.md) found a useful reading on pushing, but both tasks failed the full feasibility screen. [Results by grid](CALIBRATION_TABLES.md) · [Earlier archive analysis](WINDOW.md). No neural training, primary change or confirmatory run.
 
 | Question | Record |
 |---|---|

@@ -84,3 +84,7 @@ The [plan](PLAN_4.md) maps milestones to evidence. The [analytical check](RECOVE
 | Reproducibility | 3 | [Pinned archive replay](window_verify.sh) matched all six outputs twice. No external operator has reproduced the paper or full simulator run. |
 
 One criterion currently reaches four. Minimum 1.5/5. No upgrade or assertion of conference readiness.
+
+## 16 December 2026 · Calibration pilot
+
+[Results](CALIBRATION.md) · [Checks](CALIBRATION_TABLES.md). Question 4, rigor 3, soundness 2.5, novelty 2.5, clarity 1.5, reproducibility 3. The nested grids and archived replay strengthen the diagnosis. Both screens still fail. The history-conditioned result is exploratory, independent replay and novelty review remain pending, and the manuscript is unchanged. No rating increase.
