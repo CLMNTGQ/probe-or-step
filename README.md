@@ -6,7 +6,7 @@
 
 Begin with what can be forecast before trying the target pair. Then ask whether acquiring a reading changes the action enough to repay its cost. This paper uses its own controllers. The series order is conceptual.
 
-The [12 December manuscript](paper/main.pdf) and [later development journal](revision/JOURNAL.md) cover different stages. The [16 December calibration pilot](revision/CALIBRATION.md) missed the full feasibility screen on both tasks. [A1](revision/A1.md) remains the draft primary for a fixed-motion measurement purchase. The movement question remains exploratory.
+The [12 December manuscript](paper/main.pdf) and [later development journal](revision/JOURNAL.md) cover different stages. The [16 December calibration pilot](revision/CALIBRATION.md) missed the full feasibility screen on both tasks. [A1](revision/A1.md) remains the draft primary for a fixed-motion measurement purchase. The [1B correction study](revision/correction_window.md) found two starts with incompatible corrections after a negative yaw pulse when allowing an additional 100 ms. The history policy used neither opportunity and performed worse overall with the longer turn. [MuJoCo replay](revision/correction_example.jpg) · [Per-start decisions](revision/correction_rows.csv) · [Reproduce](revision/correction_data.md).
 
 **When Is an Exploratory Step Worth Taking? Memory and Information Value in Locomotion and Pushing**
 

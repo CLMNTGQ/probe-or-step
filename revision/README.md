@@ -1,6 +1,8 @@
 # Measurement timing in simulation
 
-**Current status.** The [calibration pilot](CALIBRATION.md) found a useful reading on pushing, but both tasks failed the full feasibility screen. [Results by grid](CALIBRATION_TABLES.md) · [Earlier archive analysis](WINDOW.md). No neural training, primary change or confirmatory run.
+**Current status.** In [development 1B](correction_window.md), an extra 100 ms creates disjoint corrections on 2/32 walking starts. The history policy gains zero from access at that duration. Keep [A1](A1.md) as the draft primary. [Data and reproduction](correction_data.md) · [Decision](../AIDR/0022-keep-measurement-purchase-separate-from-a-longer-turn.md).
+
+The [calibration pilot](CALIBRATION.md) found a useful reading on pushing, but both tasks failed the full feasibility screen. [Results by grid](CALIBRATION_TABLES.md) · [Earlier archive analysis](WINDOW.md). No neural training, primary change or confirmatory run.
 
 | Question | Record |
 |---|---|

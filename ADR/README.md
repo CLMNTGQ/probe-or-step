@@ -19,6 +19,7 @@ This register covers system boundaries, simulation, storage and reproducibility.
 | [ADR-0011](0011-separate-the-measurement-study-from-the-prediction-study.md) | Separate the measurement study from the prediction study | Accepted |
 | [ADR-0012](0012-use-one-layout-for-the-two-companion-papers.md) | Use one layout for the two companion papers | Accepted |
 | [ADR-0013](0013-exchange-frozen-forecasts-through-an-explicit-interface.md) | Exchange frozen forecasts through an explicit interface | Proposed |
+| [ADR-0014](0014-reuse-physical-prefixes-and-archive-correction-outcomes.md) | Reuse physical prefixes and archive correction outcomes | Accepted |
 
 ## Add a decision
 

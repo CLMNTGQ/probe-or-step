@@ -135,3 +135,13 @@ The user requested continuation. [Design before collection](https://github.com/C
 The requested [joint plan](../nextstep.md), [architecture decisions](../ADR/README.md) and [AI decisions](../AIDR/README.md) separate forecast fidelity, measurement purchase and movement selection. The two manuscripts now use the same local LaTeX style and reciprocal links. Study numbers indicate reading order. The [prior manuscript](https://github.com/CLMNTGQ/probe-or-step/blob/4a4796e710e795c8fb3599c0a7a5bb3cfc6e6acb/paper/main.pdf) retains its original layout. The new reading note identifies the later failed screen. The abstract, scientific sections, equations, figures and references are preserved.
 
 The development review remains open. A1 is still the draft primary. The proposed forecast interface and correction-time diagnostic remain proposals. No data collection, training, test allocation, protocol freeze, score changes or external release accompanied this documentation work.
+
+## 2026-12-21 · Development 1B · Time for a correction
+
+The user requested 1A and 1B. The [prospective 1B amendment](https://github.com/CLMNTGQ/probe-or-step/commit/a4834d7204675f4ffcef6c89688f279773b25aa3) was recorded after reproducing the five original files. The [companion projection audit](https://github.com/CLMNTGQ/Physical-JEPA/blob/6ac6cec4adcc26e63da463faf4e7f34fdce43f10/research/projection-audit.md) uses its own earlier bank. No forecast or target trajectory entered this planner.
+
+[Results](correction_window.md) · [Corrections by start](correction_masks.csv) · [Replay](correction_data.md) · [Decision](../AIDR/0022-keep-measurement-purchase-separate-from-a-longer-turn.md). Reused the 64 calibration starts. The 82,944 walking branches include the original 31,104 outcomes. Fixed an indexing error in archive validation and reran collection. Original outcomes and 128 uninterrupted boundary replays agree exactly. Eight additional uninterrupted case checks document the two disjoint starts. The mask-based check verified 1,280 validation decisions across dependent comparisons. Six tables and the geometry figure matched on replay. The pushing control is analytic and unchanged.
+
+With free waiting, the paired planner switches on 0/32 under the original duration and 1/32 or 2/32 with the extension. The four-neighbor rule gains zero at 1.3 s. The literal zero-opportunity stopping rule is not met. The prior two-task failure stands.
+
+**Review before 2B.** Retain A1. No selector training, test allocation, protocol freeze, manuscript change, rating increase, external release or further timing search.

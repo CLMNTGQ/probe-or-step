@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-21",
+  "scope": "Development only. Inspected starts, no confirmation or hardware.",
+  "repository": "CLMNTGQ/probe-or-step",
+  "baseline": "094b7039930f6581b360851d7dfeb9fd6bd6f235",
+  "design": "a4834d7204675f4ffcef6c89688f279773b25aa3",
+  "stack": {
+    "platform": "Linux x86_64 CPU",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "Pillow": "13.0.0",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.23.2",
+    "OMP_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1,
+    "OPENBLAS_NUM_THREADS": 1
+  },
+  "simulator": {
+    "robot": "Pollen Robotics MicroDuck",
+    "microduck_rl": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+    "actuators": "Rhoban BAM M6",
+    "bam": "7aa9bb8c2d6d926fb60972e3de121893a3d7d6ec",
+    "policy": "velstand v10 CPU",
+    "sha256": {
+      "upstream/microduck_rl.tar.gz": "328f43d26fb426e97a81d6445f0582adb652260d1f0c0503830be99706f83a0b",
+      "upstream/bam.tar.gz": "46fb7ecf4b4fe254f24b6bd6cc886b698739a2ac35f07192c0dbd22355185bf6",
+      "upstream/velstand.onnx": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+      "microduck_rl/src/mjlab_microduck/robot/microduck/scene.xml": "f5ce9fe474aa02c1b02de5934cad6b93f038db9299772332fe6143e93f3c373a",
+      "microduck_rl/src/mjlab_microduck/robot/microduck/robot_groundcontact.xml": "0eaf0346855cb0e4c344b84e761444e8f205efe557a5585c5e4070f9fffb7d87",
+      "microduck_rl/scripts/infer_policy.py": "ad6becb51cfadc96870e121d7dc439ec2767052f44c2a83aabb8f8a086a77011"
+    },
+    "dt_s": 0.005,
+    "control_period_s": 0.02,
+    "command_delay_physics_ticks": [
+      3,
+      6
+    ],
+    "pose_sampling": "last evaluated kinematics, up to 5 ms behind the qpos after integration"
+  },
+  "differences": {
+    "1A": "Loaded trunk 0.015 to 0.120 kg of ballast, 6.9 to 7.8 V. Two adjacent boxes. Far tile A and B have contact times 20 and 65 ms and sliding friction 1 and 0.55. Eight fixed 1.6 s twists. Predict forward travel without a target history.",
+    "1B": "Unmodified trunk, 7.4 V, single firm floor at 20 ms. Response multiplies yaw commands after two approach segments. Ordered corrections and a hold. Binary goal success minus movement fee. Pushing remains a separate analytic control."
+  },
+  "exposures": {
+    "1A": "62130000 + 100 * family + edge, families 0..447, edges 0..14. Exclude abandoned initial material setup as well. Fitting seeds 62181..62185.",
+    "1B": "2026122400..2026122463. Pushing uses [20261212,3,0,stream], streams 260..263. All earlier exclusions in probe-or-step/revision/SEEDS.md still apply.",
+    "shared": "Smoke resets 2026122300..03 previously exposed. No overlap between current walking reset generators. Shared controller and simulation stack do not establish independence."
+  },
+  "stage": "1B",
+  "archive_sha256": {
+    "revision/calibration.npz": "65723f53fdef567055b53f5825149c40c27ceb9daf5316e4467a55fe8a140385",
+    "revision/calibration_errors0.npz": "258e030b09ff76738605104291c0260f1d23b2b6d588105919f77e0ae801d4b4",
+    "revision/calibration_errors16.npz": "a63df2fc8962bc4f93a7ee74c4550b40d4a6019ff85f6dddd4ced9fe18fa1a9b",
+    "revision/calibration_errors32.npz": "bdb51fecca1d35550fbb788ad85fdddd0e5ae03daf80e76b4e9081078b249ebe",
+    "revision/calibration_errors48.npz": "822fd8eb727a0db22545d43d5adcc11b8c944d0883fde5b1a808080f9e09ee0e"
+  },
+  "unit": "one reset paired across both gains, two windows, grids and all four movements",
+  "partitions": {
+    "fit": [
+      2026122400,
+      2026122431
+    ],
+    "validation": [
+      2026122432,
+      2026122463
+    ]
+  },
+  "history": "45 ticks of gyro and joint speed norm plus public approach command index. Five new samples only after a paid movement. Fit-only bit decoder and four nearest neighbors.",
+  "gains": [
+    0.6,
+    1.4
+  ],
+  "prior": [
+    0.5,
+    0.5
+  ],
+  "fee": 0.05,
+  "control_ticks": {
+    "approach": [
+      25,
+      20
+    ],
+    "direct": 0,
+    "wait_or_probe": 5,
+    "suffix1": 30,
+    "suffix2_options": [
+      30,
+      35
+    ],
+    "hold": 25,
+    "dwell": 10
+  },
+  "goal": {
+    "forward_m": 0.15,
+    "lateral_m": 0.04,
+    "heading_deg": 25,
+    "radius_m": 0.01,
+    "heading_tolerance_deg": 10,
+    "minimum_upright": 0.5
+  },
+  "commands": [
+    "bash revision/calibration_verify.sh /tmp/calibration-replay",
+    "python revision/correction_walk.py /tmp/walk-rows --jobs 4",
+    "python revision/correction_score.py --rows /tmp/walk-rows --out /tmp/packed",
+    "bash revision/correction_verify.sh /tmp/correction-replay",
+    "MUJOCO_GL=egl python revision/correction_example.py",
+    "python revision/correction_cases.py"
+  ],
+  "baseline_replay_byte_identical_sha256": {
+    "revision/calibration.json": "d63392420cbe4b331bf95c08dffc4b2a272caec417a95620d029e92617beaaca",
+    "revision/calibration_rows.csv": "dd70834d5858f327832d9a693adf8f3b1afc29e7e3a54ced71ac4664d4ad6076",
+    "revision/calibration_check.json": "c953ccf54a4341ba30047b4c5ecaa5d65482c178387578a9d65ded7c10baa413",
+    "revision/CALIBRATION_TABLES.md": "968214d1b40df4e3324cc65ee5cb60df37aec6d631b43f620a8934ac41aff2ac",
+    "revision/calibration.png": "f3cee8c25569862b73d448967d936130feb03e779569c0b473133ea394126c59"
+  },
+  "code_sha256": {
+    "experiments/microduck/rollouts.py": "636b0f2e2f7c23a673223f72b34425c7184aa946940e02a7f98e2f670ca9afb2",
+    "revision/calibration.py": "7ae6b6d685578010a99483dd961e082d81c6e05b2bc7d5fefceb2013dc5f667a",
+    "revision/calibration_walk.py": "ba3600022e57b22380f936fbc44c76c1111dff11431cf3af648ba69aa273f5a6",
+    "revision/window_data.py": "63db0e19b29d49d2a766bf3faf6726083e2dd71565434042f68a8e35ba39ef48",
+    "revision/window_analysis.py": "18975906ee6ebae9823b87925e8979ed57c8f84b72a2347cfc156a8f7e6e2e41",
+    "revision/correction_walk.py": "53b04de5d90f4bbb92ad7f20f1786b84dff5e3b997b5f45dacf5fed80a585a7b",
+    "revision/correction_score.py": "35524c68c641837632280c37f728644c471ef2e7f45d2e9550ea21470215aa8c",
+    "revision/correction_check.py": "6e4c537cf273680f2d00b6c0712baa533d241e68fb9806b3f8779850b5fe1b48",
+    "revision/correction_example.py": "985ebdbdc0d237e569cab9e51a41abcf2eb0d27f665333498bd24c1ca4297bd0",
+    "revision/correction_cases.py": "d4cc09d56b8ccffa7c11f6219449cec55156c150acec95a74d7945696e79076d",
+    "revision/test_correction.py": "3c17faadfe65723f799a29f49f5783abe5c6181d09f6a893b156b35d419aecf5",
+    "revision/correction_verify.sh": "ddff89f944bf86d59b2f69fd1c5302999a503da4e338f3d6d273693c9109047a"
+  },
+  "outputs_sha256": {
+    "revision/correction_bank00.npz": "ded31ed349f1cb21af6b9c62bb707e3c65556957731f34f370e86c30b16e1090",
+    "revision/correction_bank16.npz": "793fe279aebcc5aefa51e1c344f13106a4d060767c31bccdf18c6096dd788f3a",
+    "revision/correction_bank32.npz": "3a3adfc732b0be0f177c4addae800446e56778df8c9d33aa9fc9746a6028d65a",
+    "revision/correction_bank48.npz": "bb900fdb9a06e581171838e41fa5f63bc938e3679315659fc6c273e46913c97f",
+    "revision/correction_cases.csv": "30ad1131e04a5df4d6cef5e4384d6c8ec573b02ec0774c654c5b1fc61f2b99d8",
+    "revision/correction_changes.csv": "f7020d2db28c87279ed6cacd677a636e7e9a36135b40fd8abf33ffe7a0caf5c9",
+    "revision/correction_geometry.csv": "20576dd00081aeb8faebcb64d8d6a2c796d3383aaa50218262bd458349d71f1c",
+    "revision/correction_masks.csv": "d55cdb765114b70cf4a1da8f7c15d4932d8c5b249926a410ff3774fd2fa77c0f",
+    "revision/correction_rows.csv": "a473c1444092579b05b585bbd11c4fc3d9496b0164f69eab95eacc20c8022bfd",
+    "revision/correction_summary.csv": "d6a58e212ec7df54703c3401e055c6e03148a5dc41aa64852420e4a06749f16e",
+    "revision/correction_timing.csv": "17b2a76f05406afaf972fa4f1af7d14e906619129be1ebff5acfc2f11a28d64b",
+    "revision/correction.png": "708a760912154926747f42d5247f53268590204e280a3728a8e88a73c32c7e3d",
+    "revision/correction_example.jpg": "61667926b1f0486fa60dd8fd72d0a92ffdfdb14a986b163203e3647b5bff7824"
+  }
+}

@@ -26,7 +26,8 @@ This register covers model choices, observations, learning objectives, metrics a
 | [AIDR-0018](0018-intervene-on-permission-to-use-a-future-packet.md) | Intervene on permission to use a future packet | Accepted |
 | [AIDR-0019](0019-bound-the-value-of-the-current-menu-before-further-training.md) | Bound the value of the current menu before further training | Accepted |
 | [AIDR-0020](0020-retain-the-failed-command-calibration-screen.md) | Retain the failed command-calibration screen | Accepted |
-| [AIDR-0021](0021-study-the-time-remaining-for-correction.md) | Study the time remaining for correction | Proposed |
+| [AIDR-0021](0021-study-the-time-remaining-for-correction.md) | Study the time remaining for correction | Accepted |
+| [AIDR-0022](0022-keep-measurement-purchase-separate-from-a-longer-turn.md) | Keep measurement purchase separate from a longer turn | Accepted |
 
 ## Add a decision
 
