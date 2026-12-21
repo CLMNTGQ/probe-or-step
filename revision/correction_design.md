@@ -1,0 +1,19 @@
+# 1B · Time for a correction after a signed movement
+
+21 December 2026 · Prospective development amendment. The [calibration outcomes](CALIBRATION.md) are known. This specifies one additional duration before generating its branches. The same starts are deliberately reused to isolate time. No confirmation, neural fit, change of thesis, or replacement of [A1](A1.md).
+
+## Question and stopping rule
+
+Does one more probe-length of commanded correction make previously conflicting goals solvable? A more informative sensor can be useless when an action already works in both worlds or when one world is unreachable. The falsifier is no net switch even with a perfect packet. If the waiting comparator leaves no such opportunity, close this signed movement design on the tested grids. Do not select another duration after inspecting validation. Keep the original screen and its failure visible. Positive cases would justify reviewing a fresh design, never a confirmatory claim on this bank.
+
+## One variation, no new starts
+
+Use [the existing calibration controller](calibration_walk.py), archived development fit resets 2026122400–2431 and validation resets 2026122432–2463. Keep the 45-tick approach and hidden yaw gains 0.6/1.4. The four options are direct (zero ticks), wait (five ticks of zero twist), positive and negative yaw (five ticks at ±1 rad/s before gain). A wait is the same duration as a probe, carries no packet and costs zero. Charge 0.05 once for a signed movement whether its bit is allowed or masked. Direct wins ties, followed by wait, positive then negative. Also recover the original menu without wait. Keep the archive's trained-on-fit bit rule and the identical signal in both windows. No gain, simulated outcome, state ID or future bit enters a public pre-action decision.
+
+The original corrective slots are 30 + 30 control ticks. Compare 30 + 35 ticks, extending only the last already admissible velocity command by the five-tick (100 ms) duration of a feasible probe. This is a longer execution of the same command, not extra decisions or a guarantee of reaching the goal. The robot can overshoot. Preserve the final 25-tick hold and the last ten samples' 1 cm position, 10 degree yaw and whole-trajectory uprightness (at least 0.5) tests. Use all ordered pairs of the four original commands and the nine-command refinement. No grid-specific tuning. Log actual elapsed simulator time and the number of motor substeps where the BAM duty cycle hits its bound or the requested motor torque exceeds the MuJoCo force limit. Retain all failures and verify baseline errors and pulses against the archive. Replay split-boundary paths uninterrupted.
+
+## Analyses
+
+Encode successful suffix sets per start, action, gain, duration and grid. Count empty sides, shared solutions and disjoint nonempty sets. Report position, heading and uprightness separately. Compute the paired planner's maximum expected binary success less fee before and after permitting the future packet, integrating the two gain states equally. Measure non-probe to probe switches, all changes of movement and the perfect-reading upper bound on the former. Report signed access gain separately from the value of having a different suffix available. Report the fit-only four-neighbor policy separately. Compare the paired outcomes across deadlines on all 32 validation starts. Do not count the two command grids, worlds, signs or deadlines as independent replicates.
+
+Keep [pushing](calibration.py) as a separate transfer control with the same objects and noise streams 260–263. Its commands already include full coast to rest. A zero-force wait from rest or extra rest time cannot change the rest-to-rest endpoint. Retain both grids and the archived probability law for the noisy bit. No new pushing law, object or trial.

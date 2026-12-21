@@ -109,3 +109,7 @@ Consumed all 64 development resets and streams 240–251 as planned. Paired init
 Development only. Keep all earlier exclusions. Allocate 2026122400–2026122431 to fit and 2026122432–2026122463 to validation in walking. Use streams 260 and 261 for pushing fit and validation objects and 262 and 263 for respective approach noise in [20261212,3,0,stream]. Reuse starts across grids and controls. The timing check reuses 2026122300. No external run ledger was available beyond this repository. No test allocation.
 
 Consumed 2026122400–2026122463 and streams 260–263 for the paired command study. Boundary replay repeats 2026122400, 2026122431, 2026122432 and 2026122463. No test seed used.
+
+## Development 1B · Correction window
+
+Reuse only the amendment 16 fitting and validation starts, streams and split above. The longer command and matched wait share these same previously inspected starts. The Physical-JEPA bank uses reset IDs 62130000 + 100 × family + edge (448 families, edges 0–14) and fit seeds 62181–62185. Its initial smoke resets 2026122300–03 were already consumed by amendment 15. Exclude all of these from any future confirmation. No new physical or training seed allocation.
