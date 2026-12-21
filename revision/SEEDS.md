@@ -113,3 +113,7 @@ Consumed 2026122400–2026122463 and streams 260–263 for the paired command st
 ## Development 1B · Correction window
 
 Reuse only the amendment 16 fitting and validation starts, streams and split above. The longer command and matched wait share these same previously inspected starts. The Physical-JEPA bank uses reset IDs 62130000 + 100 × family + edge (448 families, edges 0–14) and fit seeds 62181–62185. Its initial smoke resets 2026122300–03 were already consumed by amendment 15. Exclude all of these from any future confirmation. No new physical or training seed allocation.
+
+## Shared floor sweep · development only
+
+Reuse the previously exposed Physical-JEPA families 256–271 for lookup and 320–351 for evaluation. Keep earlier exclusions. Add second reset 72130000 + 100 × family + 14, paired with 62130000 + 100 × family + 14. Use 72130001 for the descriptive family bootstrap. No confirmation allocation. See [the common design](../sweep/DESIGN.md).
