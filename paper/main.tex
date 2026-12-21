@@ -1,1425 +1,206 @@
-% Run pdflatex twice from paper/. The original study is dated 12 December 2026.
+% Run pdflatex twice from paper/.
 \documentclass[10pt,a4paper]{article}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.17}
 \usepackage{series}
-\SeriesSetup{02}{Probe-or-Step}{The value of a measurement}{12 December 2026}{When Is an Exploratory Step Worth Taking?}
+\SeriesSetup{02}{Probe-or-Step}{Pre-action calibration and regret}{21 December 2026}{When Is an Exploratory Step Worth Taking?}
+\newcommand{\study}[2]{\href{https://github.com/CLMNTGQ/probe-or-step/blob/main/#1}{#2}}
+\newcommand{\results}[2]{\study{sweep/results/#1.csv}{#2}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\old}[1]{\href{https://github.com/CLMNTGQ/probe-or-step/blob/2cf59524cbe94824a71b5a702f39fd58f3ef0e57/paper/main.pdf}{#1}}
 \begin{document}
-\PaperTitle{When Is an Exploratory Step\\Worth Taking?}{Memory and information value in simulated locomotion and pushing}
-\Companion{\PhysicalPaper}{Study 01\enspace / \enspace Physical-JEPA}{What can a robot predict before it tries a new combination of load and floor? Here we ask when a fresh reading changes the action enough to repay its cost.}
+\PaperTitle{When Is an Exploratory Step\\Worth Taking?}{A calibration benchmark for predicted net gain before acting}
+\Companion{\PhysicalPaper}{Study 01\enspace / \enspace Physical-JEPA}{Can a world model predict a new load--floor combination? We use the same simulated starts to ask what a new observation is worth.}
 \begin{StudyAbstract}
-A controller can benefit from memory while gaining little by making
-a special movement to collect information. We test this distinction
-using paired interventions on feedback and first-action forecasts.
-We evaluate MicroDuck in MuJoCo, a sliding object with repeated
-deadlines, and a delayed-release positive control. In a short walking
-task, latent rollouts recovered eight successes in 256 trials over a
-matched current-state reader. In sequential pushing, learned recurrent
-state improved 16~s utility by 0.308 over a latest-transition predictor
-under withheld viscous drag (95\% paired interval $[0.249,0.368]$).
-Yet anticipating the first transient provided little incremental
-benefit in the learned controller. A binary release model identifies
-when persistence and delay make information worth its cost. Continuous
-MicroDuck missions exposed a ceiling at 94 of 96 checkpoints.
-After hidden object replacement, adaptive memory gained 0.208 in
-late pushing utility over fixed smoothing. In walking, changing the
-prediction target helped even a memoryless contact encoder.
-On 35.2~s routes, mixing walking and rolling beat either fixed
-gesture family. With a neural joint-embedding predictor, anticipating
-roll feedback changed actions but gave no clear utility gain
-($+0.0027$ per block, $[-0.0114,0.0154]$). Across
-these simulations, we find evidence for the value of history and
-limits on attributing successful first movements to information seeking.
+A robot can turn to test the ground or walk forward. How well can it predict the net benefit of turning before it moves? We check the calculation on an exact binary problem and compare paired MicroDuck maneuvers in MuJoCo. Across 720 contexts, a fitted lookup predicts a mean net gain of $-7.19$ points at a five-point cost. The observed mean is $-7.61$ and the mean absolute error is 1.78 points. The resulting two-action selector has zero empirical regret at this price. A simpler rule using only the goal and tolerance makes the same initial choices. The arc loses to a fitted fixed command in all 144 goal-averaged settings. These development results expose why accurate choices within a weak action menu can overstate the case for probing.
 \end{StudyAbstract}
-\captext{\textbf{Reading note.} This paper retains the 12 December study. The \href{https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/CALIBRATION.md}{16 December calibration pilot} failed the full feasibility screen on both tasks. The companion study uses a separate model and evaluation population.}
 
-\section{Introduction}
-Suppose a robot needs to turn and stop inside a marked region. A short pivot could reveal how its feet respond to the floor. The same pivot spends time and changes the robot's pose. Even a perfectly informative sensor can therefore make probing a poor first decision. Conversely, observing ordinary walking might resolve the uncertainty before the robot needs to turn. A fair assessment must let the direct controller adapt as it walks.
+\section{What does the first decision buy?}
+A robot approaching a seam must choose how to spend the next 1.2 seconds. Walking forward may already reveal the surface. An exploratory arc may improve the sensor reading, change the body position or leave the robot too far from the goal. The same final success can therefore arise for different reasons.
 
-Dual control accounts for this dependence of future decisions on observations \cite{dual}. Task-oriented exploration can identify the dynamics that matter for pouring and dragging \cite{liang}. Poke and Strike uses a privileged policy's sensitivity to estimation errors and an uncertainty-based stopping rule \cite{aoyama}. SPI-Active optimizes the informativeness of commands for legged system identification \cite{spi}. Our empirical question concerns the signed gain forecast for a particular goal. Would a controller that predicts ten additional successes per hundred attempts by probing actually realize that gain on independently randomized runs? Changing the goal tolerance while holding the physical setup fixed tests whether the forecast captures decision value.
-
-We test two uses of a world model at different decision times. Once a
-foot has moved, does rolling the observed state forward under candidate
-commands improve the next command? Before the foot moves, can the planner
-anticipate this benefit well enough to choose between probing and walking?
-A controller can succeed at the first task even when it fails at the second.
-We evaluate both on restored simulator states, so each choice can be scored
-against the outcome of its alternative. The signed-roll experiment tests
-whether identifying the support could change the best command in the first
-place.
-
-We then follow the information over multiple decisions. A controlled
-release task yields a decision boundary in terms of physical persistence,
-delay and measurement cost. Sequential pushing tests that mechanism
-when ordinary movement itself reveals dynamics, and an uninterrupted
-biped route tests whether short-block predictors retain utility over
-eight successive blocks.
-
-\paragraph{What the world model predicts.}
-Figure~\ref{fig:wm-overview} summarizes the latent geometry planner.
-Let $o_b$ be the 20-tick sensor window following first movement $b$.
-The encoder $E$ maps it to a 24-dimensional state. For a continuation
-command sequence $u_{1:K}$, the frozen transition $F$ predicts
-\[
- z_0=E(o_b),\qquad \hat z_{k+1}=F(\hat z_k,u_{k+1}),\quad
- \hat z_0=z_0,\qquad
- \hat p_g(u\mid o_b)=\Pr_{\varepsilon}
- \!\left[D_u(\hat z_K)+\varepsilon\in\mathcal G_g\right].
-\]
-Here $D_u$ decodes the final ten planar poses and minimum uprightness,
-$\varepsilon$ is sampled from held-out calibration residuals, and
-$\mathcal G_g$ is the goal's success region. The latent transition was
-trained to predict future embeddings of proprioception. Geometry labels
-fit the decoder separately. Before moving, we evaluate candidate first
-movements over empirical sensor windows collected on separate scenario
-starts. After moving, the robot's actual sensor window replaces those
-scenarios in the continuation decision. In this planner the first-window
-distribution is empirical; the learned dynamics roll forward from each
-window. No model weights change during evaluation.
-
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}[font=\small,
- stage/.style={draw=teal!65!black,rounded corners,align=center,inner sep=5pt},
- flow/.style={->,thick,teal!65!black}]
-\node[stage] (prior) at (-3.35,1.15) {Before moving\\Scenario windows for each gesture};
-\node[stage] (real) at (3.35,1.15) {After moving\\Observed gyro and joint window};
-\node[stage] (encode) at (0,0) {Encode a 24-dimensional state};
-\node[stage] (roll) at (-3.5,-1.15) {Roll forward under each\\candidate continuation};
-\node[stage] (decode) at (3.5,-1.15) {Decode terminal geometry\\and score the goal};
-\draw[flow] (prior.south) -- (encode.north west);
-\draw[flow] (real.south) -- (encode.north east);
-\draw[flow] (encode.south west) -- (roll.north);
-\draw[flow] (roll.east) -- (decode.west);
-\end{tikzpicture}
-\caption{The same frozen transition evaluates continuations before and
-after the first movement. Beforehand, scenario scores are averaged to rank
-gestures. At execution, the observed window determines which continuation
-to send to the gait controller. The fork-only ablation bypasses the
-transition and fits the same type of decoder on the encoded window.}
-\label{fig:wm-overview}
-\end{figure}
-
-\section{The pre-action prediction}
-Let $x=(h,g)$ contain the history available before the first movement and a goal specifying terminal pose, tolerances, dwell time and deadline. Let $Y=1$ indicate that the robot reaches the goal and completes its dwell on time. Fix the downstream policies, sensing interfaces and compute budget. Define $V_b(x)=\mathrm{E}[Y_b\mid x]$ for assignment to branch $b$. We consider a direct adaptive movement ($D$), a probe with its full sensory history ($P$), and the identical probe with reduced feedback ($R$). Our two estimands are
-\[
-  \Delta(x)=V_P(x)-V_D(x),\qquad I(x)=V_P(x)-V_R(x).
-\]
-The rich and reduced continuations receive the same pose estimate and clock. Only the rich continuation can use the transient probe trace at its first decision. Subsequent ordinary feedback is available to all three branches. Thus $I$ measures the contribution of the extra trace given pose and time. The pose can itself carry information. On hardware these contrasts pertain to specified policies and distributions of starts; a single episode supplies one outcome.
-
-A selector probes when its pre-action estimate $\widehat\Delta$ is positive. Its regret against the better of these two fixed branches is $|\Delta|$ on a wrong choice and zero on a correct one. A sign error entails $|\widehat\Delta-\Delta|\geq|\Delta|$. This elementary bound motivates measuring both forecast accuracy and realized policy value. A predictor that always reports the population mean may be calibrated in aggregate yet miss every useful change of decision.
-
-\section{Exact reference result}
-Two equally likely hidden regimes require different continuation commands. Movement $b$ returns a binary signal of accuracy $q_b\geq 1/2$ and independently leaves enough execution time with probability $s_b$. Given enough time, the matching command succeeds with probability one and the other with probability $t\in[0,1]$. A larger $t$ represents a more tolerant goal. The optimal continuation follows its signal by symmetry. Summing over matching and mismatching signals gives
-\[
- V_b=s_b[q_b+(1-q_b)t].
-\]
-Set $s_D=1$, $s_P=s<1$ and $A=sq_P-q_D$. Then $\Delta(t)=(1-t)A-t(1-s)$. If $A>0$, probing is strictly better exactly when $t<A/(A+1-s)$. If $A\leq0$, it never strictly improves success. The result requires no learned dynamics and makes the informativeness of direct motion explicit.
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=.90\linewidth,height=5.6cm,xmin=0,xmax=1,ymin=-18,ymax=20,
-xlabel={Success probability of a mismatched continuation ($t$)},
-ylabel={Net gain (percentage points)},legend style={font=\small,draw=none},legend pos=north east,grid=major]
-\addplot[gray,forget plot] coordinates {(0,0)(1,0)};
-\addplot[teal,thick,domain=0:1]{17.25*(1-x)-15*x};\addlegendentry{$q_D=0.55$}
-\addplot[orange!80!black,thick,dashed,domain=0:1]{7.25*(1-x)-15*x};\addlegendentry{$q_D=0.65$}
-\addplot[violet,thick,dotted,domain=0:1]{-2.75*(1-x)-15*x};\addlegendentry{$q_D=0.75$}
-\end{axis}
-\end{tikzpicture}
-\caption{Exact gain of probing over adaptive direct motion, with $q_P=s=0.85$. The zero crossing moves as ordinary motion becomes more informative. All three curves share a time penalty of 15 points when either continuation satisfies the goal.}
-\end{figure}
-
-For $q_D=0.65$, the crossing is $29/89\simeq0.326$. At $t=0$, net gain is 7.25 points, whereas using the probe signal instead of choosing blindly after that same probe gains 29.75 points. At $t=0.5$, direct success is 82.5\% and probe success is 78.625\%. These parameters illustrate the distinction between the two contrasts. No mapping from $t$ to a physical pose tolerance has yet been fitted.
-
-\section{MicroDuck simulation and Bayesian reference}
-We ran Pollen Robotics' ground-contact MicroDuck model with its published
-\texttt{velstand} walking policy, BAM M6 actuator dynamics and a seeded
-15--30 ms command delay. The gait controller ran at 50 Hz. Each start was
-settled on a common nominal surface. We restored the same physics,
-actuator and gait memory before branching. Two simulated supports had floor
-contact time constants of 20 and 65 ms. These are solver parameters chosen
-for this experiment. Each first movement lasted 0.5 s: a forward command of
-0.20 m/s or a pivot command of 1.0 rad/s. We paired all three continuations
-from each resulting state, each with 1.6 s of forward turning and 0.5 s of
-zero command. Success required the final ten pose samples to satisfy both
-tolerances and an upright trunk throughout the sampled motion.
-
-Figure~\ref{fig:protocol} shows the paired design. Figure~\ref{fig:replay}
-compares the two motions for the first held-out seed on the firm support.
-Holding the continuation fixed makes the effect of the first command visible.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.94\linewidth]{../research/microduck-sim/protocol.pdf}
-\caption{Paired rollout design. Both first movements start from the same
-saved state. Each resulting state is restored before each of three possible
-continuations. The Bayesian policy selects one continuation per branch.}
-\label{fig:protocol}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\linewidth]{../research/microduck-sim/mujoco-replay.jpg}
-
-\medskip
-\includegraphics[width=.73\linewidth]{../research/microduck-sim/replay-paths.pdf}
-\caption{MuJoCo replay of seed 1000 on the firm simulated support (20 ms).
-Top: six fixed-camera frames. Each branch uses the same continuation
-(0.23 m/s forward, 0.65 rad/s yaw). Bottom: trunk paths in the starting frame.
-Dots mark the end of the first motion and squares mark the deadline.
-The disk is the primary goal's positional tolerance; success also requires
-heading, dwell and uprightness. Terminal poses match the archived rollouts.
-Rendered model: \href{https://github.com/pollen-robotics/microduck_rl}{Pollen Robotics},
-\href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{CC BY-NC-SA 4.0}.}
-\label{fig:replay}
-\end{figure}
-
-We fit a Gaussian likelihood for each support and first movement to four
-log-RMS features of simulated trunk angular velocity and joint speed.
-Given an equal prior, the Bayesian controller picked the continuation with
-maximum posterior-weighted success, using Beta-smoothed success estimates
-from training rollouts. Before the first movement it integrated this value
-over draws from the fitted sensor distribution. Only the scorer used the true
-held-out pose trajectory. The support label was available during training.
-The 64 fitting seeds and 64 held-out seeds each generated twelve rollouts.
-The target geometry and command menu followed a separate smoke run.
-
-For a target 15 cm forward, 4 cm left and $25^\circ$ from the initial
-heading, with tolerances of 4 cm and $10^\circ$, the forecast for probing
-minus direct motion was $-31.85$ percentage points. Observed paired success
-was $87/128$ versus $128/128$, a difference of $-32.03$ points (pointwise
-95\% paired seed-bootstrap interval $[-39.84,-24.22]$). The probe's best
-fixed continuation succeeded in $68/128$ cases. Feedback therefore helped
-after that pivot, even though taking the pivot cost success overall.
-Direct movement alone classified the two supports correctly in $127/128$
-cases. A fixed direct continuation also succeeded in all 128 primary cases.
-The feedback comparison uses a fixed-action reference; it does not yet
-estimate the matched-pose contrast $I$. As a retrospective ceiling, at least one of the three
-post-pivot continuations succeeded in 36 of 64 firm-support starts and 60 of
-64 soft-support starts. Even a selector given all outcomes could therefore
-recover only nine of the 41 successes lost to the direct branch. This bound
-applies to the tested action menu and schedule.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=.94\linewidth]{../research/microduck-sim/paired-gains.pdf}
-\caption{Paired held-out gain of the Bayesian probe over direct motion in
-MuJoCo. Targets in the start frame were (15, 4) and (18, 8) cm. All cells
-reuse the same 64 starts and two supports. Changing tolerance yielded
-29 negative differences and three ties.}
-\end{figure}
-
-\section{Learned world model on fresh simulated starts}
-We implemented a small categorical recurrent state-space model inspired by
-DreamerV3~\cite{dreamer}. The gait policy remained frozen. The encoder used
-means and standard deviations of 31 proprioceptive channels over each phase.
-Its recurrent state predicted future sensor summaries and its supervised
-readout estimated terminal success for the fixed primary goal. At decision
-time it sampled possible observations after walking or pivoting, chose a
-continuation for each, and valued that choice using fresh terminal draws.
-The blind variant committed to one continuation before the observation.
-Both variants used the same weights. Simulator pose and support were
-excluded from model inputs. The recurrent state had 32 deterministic units
-and four categorical groups with four classes each. We trained the observation
-decoder and success head jointly, selected the checkpoint by validation
-loss, and used 24 imagined early observations and 24 terminal draws per
-candidate. The blind ablation removed observation-dependent choice in both
-planning and execution. It does not isolate a planning-only effect.
-
-The design used 32 training, eight validation and 32 fresh test starts.
-Each start branched over first movement, continuation and walking duration.
-Both durations included the same 0.5 s first movement and 0.5 s final hold.
-We evaluated the original three continuations and an expanded menu of five.
-The two training support settings were tested alongside a held-out 40 ms
-interpolation setting. All forecasts were reconstructed offline from
-pre-fork inputs on exhaustive paired trajectories. We used 1,280 training,
-320 validation and 1,920 test trajectories. Within each split, many
-trajectories share their initial state. For uncertainty estimates we resampled
-entire test starts, retaining all paired supports and branches. The estimates
-condition on one fitted checkpoint.
-
-\begin{table}[htbp]\centering
-\begin{tabular}{lrrrr}\toprule
-& \multicolumn{2}{c}{2.2 s total} & \multicolumn{2}{c}{2.6 s total}\\
-Method & Forecast $\Delta$ (pp) & Success & Forecast $\Delta$ (pp) & Success\\\midrule
-Always direct & --- & 19/64 & --- & 64/64\\
-Empirical table & +38.2 & 37/64 & $-41.2$ & 64/64\\
-Bayesian & +51.4 & 62/64 & $-23.6$ & 64/64\\
-RSSM, blind & +39.9 & 37/64 & $-36.3$ & 64/64\\
-RSSM, feedback & +43.9 & 37/64 & $-30.5$ & 64/64\\\bottomrule
+\begin{center}
+\begin{tabular}{@{}c@{\hspace{3pt}}c@{\hspace{3pt}}c@{}}
+\includegraphics[width=.321\linewidth]{figures/start.jpg}&
+\includegraphics[width=.321\linewidth]{figures/forward.jpg}&
+\includegraphics[width=.321\linewidth]{figures/arc.jpg}\\[-2pt]
+\small Shared reset &\small Forward at 1.2\,s &\small Arc at 1.2\,s
 \end{tabular}
-\caption{Five continuations, two familiar supports, 32 paired test starts.
-Forecasts value each method's own downstream policy. Counts give success
-when following the selector.}
-\end{table}
+\end{center}
+\captext{\textsf{\textbf{Figure 1.}} MuJoCo replay of family 320 at 67.5\,g with the original B tile. The two sensor packets match the stored measurements. Tile color is for the reader. Both branches retain 0.4\,s for a correction.}
 
-\paragraph{First-action choice and forecast accuracy.}
-With five continuations, each learned or tabulated selector chose the pivot
-on every short-schedule start and direct motion on every long-schedule start.
-The feedback RSSM forecast gains of $+43.9$ and $-30.5$ percentage points on
-the familiar supports. Its observed gains were $+21.9$ (95\% paired
-seed-bootstrap interval $[9.4,34.4]$) and $-37.5$ ($[-45.3,-28.1]$).
-On the held-out 40 ms support, it achieved 29/32 successes on the short
-schedule and 32/32 on the long schedule. Yet its long-schedule gain forecast
-remained $-30.5$ points against an observed $-81.25$. A rule using only the
-schedule reproduces every first-action choice in this experiment.
+\lab{What we evaluate}
+We compare a forecast made before the first movement with the paired net outcome on separate development starts. We then hold motion fixed and mask the reading used to choose the next command. Finally, we check whether the result survives a stronger alternative. This is a finite benchmark of calibration and opportunity. It uses no learned world-model forecast and establishes no physical transfer.
 
-\paragraph{Where the gap arises.}
-With the original three continuations, both feedback controllers achieved
-37/64 short-schedule successes. Adding two commands raised Bayesian success
-to 62/64 while RSSM success remained 37/64. Figure~\ref{fig:continuation}
-localizes the entire difference to the 65 ms support. The RSSM minus Bayesian
-difference in selected success was $-39.1$ points (paired 95\% interval
-$[-46.9,-29.7]$). The blind and feedback RSSMs obtained identical selected
-success counts on both schedules. Their branch-specific forecasts and
-outcomes could still differ, including on branches the selector discarded.
+\lab{A useful negative control}
+Make the two tiles identical and keep the middle payload of 67.5\,g. The packet now carries no information about tile identity. Averaged over the five goals, the arc still beats forward by 3.75 and 12.19 net points at 10 and 25\,mm, then loses by 7.19 and 33.44 at 50 and 100\,mm. This example uses all four tolerances at the reference price. It illustrates the effect of motion alone.
 
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}
-\begin{axis}[width=.76\linewidth,height=5.1cm,ybar,bar width=17pt,
-ymin=0,ymax=39,ytick={0,8,16,24,32},ylabel={Successful trials (out of 32)},
-symbolic x coords={Firm,Soft},xtick=data,xticklabels={Firm (20 ms),Soft (65 ms)},
-enlarge x limits=.65,nodes near coords,grid=major,xmajorgrids=false,
-legend style={at={(.5,1.04)},anchor=south,legend columns=2,draw=none}]
-\addplot[fill=teal!70,draw=teal!80!black] coordinates {(Firm,32) (Soft,30)};
-\addplot[fill=orange!65,draw=orange!70!black] coordinates {(Firm,32) (Soft,5)};
-\legend{Bayesian,RSSM with feedback}
-\end{axis}
-\end{tikzpicture}
-\caption{Success after the short-schedule pivot, using five available
-continuations. Both controllers chose C on the firm support. On the soft
-support the RSSM again chose C (0.28 m/s, 1.0 rad/s), while the Bayesian
-controller chose D (0.31 m/s, 0.30 rad/s). Each support uses the same
-32 held-out start IDs.}\label{fig:continuation}
-\end{figure}
-
-\section{Predicted and observed future representations}
-We ran a further 1,920 paired trajectories from 32 new starts, using the
-same five commands, two schedules and three support settings. For the
-short-schedule C/D comparison we evaluated a frozen RSSM on both its
-predicted terminal state and its terminal state updated with actual sensor
-measurements. The latter is an offline diagnostic. On the 65 ms support
-the native head selected a successful action in 13/32 cases with predicted
-states and 23/32 with observed states. A ridge readout fitted on observed
-training latents succeeded in 30/32 with either source. It reads mean
-categorical probabilities and recurrent features, while the native head
-scores sampled states. The predicted state retains information useful for
-this decision; these comparisons do not uniquely attribute error to one
-component.
-
-We also trained an action-conditioned encoder and transition on ordered
-20-tick proprioceptive windows from 24 starts, predicting either a
-moving-average target embedding or the future sensor window. Both used the
-same backbone and regularization. A frozen encoder supplied the input to
-a logistic success reader fitted on eight separate labeled starts. On the two
-familiar supports the latent selector achieved 16/64 successes short and
-0/64 long; the observation predictor achieved 0/64 and 1/64. Averaging over
-empirical fork-prediction residuals raised short-schedule latent success to
-34/64, with long-schedule success still 0/64. The Bayesian reference achieved
-62/64 and 64/64 on those same starts using 32 labeled training starts.
-Thus the label budgets differ. On the long schedule the latent controller's
-continuation choices failed after either first movement. A lower
-representation error for correctly matched commands establishes action
-sensitivity but gives no guarantee of successful planning.
-
-\section{Matching reader training to imagined futures}
-Figure~\ref{fig:encoder-detail} shows the latent training objective.
-We froze both prediction models. For each encoder we fitted logistic readers
-on exactly the same eight labeled starts (320 branch outcomes). Each reader
-received either the encoded terminal observation or a predicted terminal
-state paired with the same outcome. For predicted states we fitted separate
-readers for the two decision times: before the first movement, and after
-observing its sensor trace. Both readers used training-only standardization
-and the same regularization. We crossed the fitting domains for first-action
-selection and for continuation selection (Figure~\ref{fig:reader-design}).
-At test time every reader scored imagined futures using only information
-available at that decision time.
-
-\begin{figure}[htbp]\centering
-\includegraphics[width=.73\linewidth]{../research/reader-transfer/architecture.pdf}
-\caption{Action-conditioned latent prediction. The encoder flattens an
-ordered sensor window. A velocity command and its duration condition each
-transition. A moving-average encoder supplies the training target.}
-\label{fig:encoder-detail}\end{figure}
-\begin{figure}[htbp]\centering
-\includegraphics[width=.84\linewidth]{../research/reader-transfer/protocol.pdf}
-\caption{Reader-transfer experiment. Readers fitted to recorded or imagined
-terminal states are interchanged separately at the two decision stages.
-All variants have access to the same candidate commands and labels.}
-\label{fig:reader-design}\end{figure}
-
-Each of 32 fresh starts (7000--7031) branched into 60 trajectories. In the
-latent model, fitting both readers to predicted states changed short-schedule
-success from 17/64 to 24/64 on familiar supports (paired difference
-$+10.9$ points, 95\% seed-bootstrap interval $[-4.7,26.6]$). Long-schedule
-success rose from 0/64 to 24/64 ($+37.5$ points, $[26.6,48.4]$).
-Changing only the continuation reader raised long-schedule success to
-33/64; changing only the first-action reader left it at 0/64. At the
-intermediate support the fully matched latent readers achieved 31/32 short
-and 0/32 long. For the observation-prediction backbone the same switch
-raised familiar-support success from 0/64 to 44/64 at both durations.
-These are within-checkpoint, paired comparisons across fitting domains.
-
-\begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{../research/reader-transfer/mujoco-cd.jpg}
-\caption{Two fixed continuations after the same pivot on the 65 ms support
-(seed 7000). Rows show C and D at three instants and their trunk paths
-in the start frame. The disk marks the 4 cm position tolerance and squares
-mark final positions. During the final dwell, maximum position errors were
-5.17 cm for C and 0.75 cm for D. D met both pose tolerances. The snapshots
-illustrate the action menu independently of the readers' choices. Model by
-\href{https://github.com/pollen-robotics/microduck_rl}{Pollen Robotics},
-\href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{CC BY-NC-SA 4.0}.}
-\end{figure}
-
-\section{When does the pivot pay? Paired geometry forecasts}
-On the previous 40 ms long-schedule failure set, an alternative continuation
-succeeded in all 32 cases without changing the selected first movement.
-We therefore fitted a ridge decoder per command to the ten terminal trunk
-poses and minimum uprightness. For each candidate we added entire
-calibration residual vectors to the predicted mean, retaining temporal and
-cross-coordinate dependence before applying the exact success criterion.
-Direct prediction from the ordered fork window and prediction from its
-frozen embedding (without rolling forward) used the same labeled pairs.
-Eight starts fitted the decoders, eight independent starts calibrated their
-residuals, and eight further starts supplied an empirical distribution of
-possible early sensor histories under each first movement. Each first-action
-forecast averages over this distribution at an equal support prior. One
-calibration fold chose continuations and the other scored them. The adaptive
-selector may condition its continuation on the imagined history; the fixed
-selector commits before seeing it. Actual branch values use paired test
-trajectories and the corresponding deployed continuation rule. Direct Future Prediction motivates reusing predicted measurements across goals
-\cite{dfp}; our paired evaluation measures the signed gain of buying a
-particular observation. Let $J_b=V_b^{\rm adaptive}-V_b^{\rm fixed}$.
-Then $\Delta^{\rm adaptive}=\Delta^{\rm fixed}+J_P-J_D$. A positive
-$J_P$ alone cannot establish that anticipating feedback changes the first
-movement. We additionally cross the two forecast rules with the same
-adaptive execution rule to measure that change directly.
-
-The test used 32 fresh starts, two familiar supports and two interpolated
-settings (35 and 55 ms), equally weighted with two schedules. This produced
-2,560 trajectories and 256 paired comparisons per goal. Primary-goal
-success counts were 247 for adaptive latent geometry, 239 using only the
-fork embedding, 234 for direct geometry, and 249 for the Bayesian reference
-with training support labels. The paired latent minus direct difference was
-$+5.1$ points (95\% reset-bootstrap interval $[2.3,7.8]$); versus Bayes it
-was $-0.8$ points ($[-2.3,0.8]$). Feedback raised latent success from
-221 to 247. All 26 extra successes came from continuation choices. Holding
-the adaptive continuation policy fixed and switching the first-action
-forecast from fixed to adaptive changed no decisions.
-
-\begin{figure}[htbp]\centering
-\includegraphics[width=.95\linewidth]{../research/geometry-probe/probe-gain.pdf}
-\caption{Value of the pivot in simulation for the latent geometry planner.
-Dots show paired branch differences on the same starts; crosses show
-forecasts made before moving. Positive values favor the pivot. Both branches
-receive the same feedback interface within each comparison. Intervals
-resample complete starts and condition on the fitted model.}
-\end{figure}
-
-For the primary target, adaptive pivot-minus-direct success was $+32.0$
-points at 2.2 s and $-36.7$ at 2.6 s, versus forecasts of $+54.7$
-and $-45.3$. At 2.2 s the fixed-continuation probe gain was already
-$+43.8$ points. Giving both branches access to feedback narrowed the gain
-by 11.7 points (paired interval $[-20.3,-3.1]$). With a second target
-(17 cm forward, 6.5 cm left, $38^\circ$; tolerances 3.5 cm and $9^\circ$)
-the same geometry predictions led to walking first on the short schedule
-and pivoting on the long one. The latent and Bayesian selectors each
-succeeded in 182/256 cases. The new goal required no model refit. This
-transfer is limited to one additional target and interpolated simulated
-contacts. Schedules change the commanded walk duration as well as the
-deadline. The experiment identifies policy-specific total branch effects,
-not the isolated mechanical effect of spending 0.5 s on a pivot.
-
-\section{Does prior information change the decision to probe?}
-The previous experiments varied the goal or the schedule. Here we held both
-fixed within each comparison and intervened on what the planner knew before
-the first movement. We committed the
-\href{https://github.com/CLMNTGQ/probe-or-step/blob/cbef1ab90772a6db1995f6f36281160f11263c71/research/prior-intervention/design.json}{design, seeds and primary endpoint}
-before collecting the new test data. Each of 64 new task resets supplied
-both supports, actions, schedules and five continuations (2,560 trajectories).
-A separate paired reset supplied a preview: the final 20 gyro and joint-speed
-samples of a 0.5 s previous walk. The preview carries no current-episode
-time cost. All information channels replay the same current trajectories.
-
-\begin{figure}[htbp]\centering
-\includegraphics[width=.9\linewidth]{../research/prior-intervention/design.pdf}
-\caption{Prior-information intervention. In the matched channel the previous
-walk shares the current support but uses a different reset. In the independent
-channel the planner knows the two supports were drawn independently. The
-primary comparison holds the deployed continuation rule fixed.}
-\label{fig:prior-design}\end{figure}
-
-Let $S\in\{0,1\}$ encode firm and soft support, $U$ the preview and
-$q=\Pr(S=1\mid U)$. The masked and known-independent channels use $q=1/2$.
-For matched previews a training-only discriminant estimates
+\newpage
+\section{From a gain forecast to a decision}
+Let $x$ contain the known load, possible pair of materials, goal and radius. The realized tile is hidden. Use $D$ for the forward prefix and $P$ for the candidate arc. Write $S_a(x)$ for expected success after prefix $a$ and its fitted packet-dependent continuation. The arc pays a fee $c$ once, expressed in units of success. With a fixed time budget this fee represents an additional cost, separate from the mechanical consequences of moving.
 \[
- q(u)=\frac{\pi\,p(u\mid S=1)}
- {\pi\,p(u\mid S=1)+(1-\pi)\,p(u\mid S=0)},\qquad \pi=1/2.
+ \Delta(x,c)=S_P(x)-S_D(x)-c,\qquad
+ \widehat\pi(x,c)=\mathbf{1}\{\widehat\Delta(x,c)>0\}.
 \]
-Let $O_b$ be the early observation after candidate first motion $b$.
-For a common conditional action-value model $Q_b(o,a;q)$ the idealized
-adaptive and committed forecasts have the forms
+Ties take $D$. Neither the future bit nor the actual material is available when computing $\widehat\Delta$. In the tables we replace $\Delta$ with the paired development mean. A point is one hundredth of a success unit.
+
+\subsection*{Separate information from motion}
+Let $S_a^0$ use the same motion and normal gait feedback, with no packet available for choosing the suffix. Write $I_a=S_a-S_a^0$ for the packet contrast on that motion. Preserve the probe-only contrast $I_P$. Because ordinary motion also gives a reading, the shared design uses the excess contrast $I=I_P-I_D$. Then
 \[
- F_b^A(q)=\mathrm{E}_{O_b\mid q}\!\left[\max_a Q_b(O_b,a;q)\right],
- \qquad F_b^C(q)=\max_a\mathrm{E}_{O_b\mid q}\!\left[Q_b(O_b,a;q)\right].
+ \Delta=\underbrace{S_P^0-S_D^0}_{\text{motion with both packets masked}}
+          +\underbrace{I_P-I_D}_{\text{excess packet benefit}}-c.
 \]
-In implementation we use one residual fold to choose each continuation and a
-disjoint fold to score the resulting choices. The ideal max inequality need
-not hold for measured outcomes of approximate policies. Write $b_A,b_C$ for
-the first actions selected by the two forecasts (ties go to direct motion)
-and $Y_{b,A}$ for the outcome when the same adaptive controller executes
-branch $b$. With $h$ denoting a preview channel, define
+A positive $I$ can result from a harmful direct packet. Reporting each term prevents that case from being mistaken for useful probe feedback. A fitted packet policy can also lose to its masked counterpart.
+
+\subsection*{Regret and calibration measure different errors}
+Relative to the better expected arm in a context,
 \[
- T_h=\mathrm{E}[Y_{b_A,A}-Y_{b_C,A}\mid h],
- \qquad \Psi=T_{\rm matched}-T_{\rm masked}.
+ R(x,c)=\max(0,\Delta)-\widehat\pi\,\Delta\ \leq\ |\widehat\Delta-\Delta|.
 \]
-This contrasts planning for future feedback with merely having access to it
-during execution. Both outcomes are directly scoreable on the paired grid.
+If the chosen sign is correct, regret is zero. Otherwise the forecast must cross zero and the error is at least $|\Delta|$. The converse fails. Even a poor magnitude forecast can choose correctly far from the threshold. In data, the maximum of two evaluation means is an optimistic reference. A zero estimate of regret cannot certify population optimality.
 
-\paragraph{Prespecified outcome.}
-The preview identified 128/128 support instances. At 2.2 s, both forecast
-rules selected the pivot in every matched and masked case. Executed with
-feedback, the pivot succeeded in 118/128 cases and walking in 54/128.
-The primary geometric estimate of $\Psi$ was zero. All 64 paired contrasts
-were zero, giving a degenerate conditional bootstrap interval. As a sensitivity
-description, zero of 64 independent reset pairs had any first-action
-switch; the one-sided 95\% exact upper bound for that event under repeated
-independent reset pairs is $1-0.05^{1/64}=4.57\%$. This bounds switch
-frequency under the fixed policy and test distribution, not the population
-interaction across robots. At the secondary 2.6 s schedule both rules
-always walked (128/128 successes). The Bayesian control also had zero
-observed first-action switches due to anticipation. The known-independent
-channel reproduces the masked decisions by construction.
-
-\paragraph{Information changed the continuation.}
-On the primary schedule, a precommitted pivot continuation succeeded in
-82/128 cases with the preview hidden and 122/128 when it was matched.
-The adaptive geometry continuation, which conditions on current motion but
-does not fuse the preview into its terminal decoder, succeeded in 118/128
-under either channel. The preview therefore changed how useful it was to
-wait for feedback. The empirical cost of using the adaptive continuation
-with a matched preview was 4/128. These results concern specified
-approximate controllers; a decision maker free to ignore observations
-could retain the better continuation.
-
-\paragraph{A structural diagnostic (post hoc).}
-For this geometry forecast, $q$ changes the weights of the support scenarios;
-the adaptive continuation mapping within each scenario is fixed. Let $d_s$
-be the fitted pivot-minus-walk gain conditional on support $s$. Then
+\subsection*{Exact check on a binary task}
+One action succeeds in each hidden state and the other fails. Let $p$ be the prior, $m=\max(p,1-p)$ and $q\geq 1/2$ the symmetric accuracy of a binary packet. With no change in motion, summing the larger joint mass for each observation gives
 \[
- \widehat\Delta_A(q)=(1-q)d_0+q d_1.
+ S_P=\max\{(1-p)q,p(1-q)\}+\max\{(1-p)(1-q),pq\}=\max(m,q).
 \]
-With strict opposite endpoint signs the predicted decision boundary is
-$q^*=-d_0/(d_1-d_0)\in(0,1)$. Equal strict signs exclude a reversal for
-every prior. At 2.2 s the endpoints were $+14.1$ and $+95.3$ percentage
-points; at 2.6 s they were $-79.7$ and $-10.9$. These are fitted forecasts,
-not confidence bounds on the true physical gains. This affine argument does
-not apply to a continuation policy that itself updates with $q$. Nor does
-an absence of prior-induced reversals alone prove that $b_A=b_C$; the
-crossed policy evaluation tests the latter empirically.
+Thus $\Delta=[q-m]_+-c$. At $p=0.5$, $q=0.75$ and $c=0.05$, gain is 20 points. At $p=0.9$ it is $-5$ points. We checked the formula against joint-mass enumeration with rational arithmetic for nine priors from 0.1 to 0.9, five accuracies $(0.5,0.6,0.75,0.9,1)$ and four fees. All \results{exact}{180 cases} agree exactly. This verifies the calculation when probabilities are known.
 
-\begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{../research/prior-intervention/prior-response.pdf}
-\caption{Left: measured simulated yaw-rate traces from the first independent
-preview reset on both supports. Center: empirical distributions of the inferred
-soft-support probability across all previews. Right: fitted adaptive pivot
-gain over the full prior range. Dots mark pure supports and the equal mixture.
-The prior changes the predicted margin while preserving its sign.}
-\label{fig:prior-response}\end{figure}
+\newpage
+\section{The shared MicroDuck experiment}
+\lab{Design status}
+The \href{https://github.com/CLMNTGQ/probe-or-step/commit/c84a85ab2effe4be432a15f3c1e5901ae7c41bec}{development design} predates the new integrations. The starts had previously been exposed in Study 01. The experiment is exploratory. The earlier packet-purchase protocol A1 is still a separate draft, summarized in Appendix A.
 
-\section{Can a lateral command make exploration worthwhile?}
-We added one first command (0.08 m/s lateral for 0.5 s), preserving the
-target, 2.2 s schedule and five continuations. A zero command supplied a
-mechanical reference; it was excluded from the planning menu. An additional
-128 previous walks supplied independent matched preview observations. The
-\href{https://github.com/CLMNTGQ/probe-or-step/blob/47690f3e8e2bf8d2f1d397044e62c2fcfbc14bb9/research/weight-shift/design.json}{frozen design}
-specified an independent feasibility replication even if development failed
-to show a useful switch to the lateral action. Development did fail that
-criterion. We retained the original command and controller for the test.
+\subsection*{Identical states, two motions, one time budget}
+Simulate the articulated MicroDuck with BAM actuators and velstand v10. The controller runs at 50\,Hz with 5\,ms integration. Clone the complete reset, including actuator and control memory. The reference far tile has contact time constant 20\,ms, damping ratio 1 and sliding friction 1. The alternative is one of twelve settings including this null, friction alone, time constant alone, and $3\times3$ combinations of $(35,65,95)$\,ms and $(0.7,1,1.3)$ at friction 0.55. These are simulation settings. The payload is 15, 67.5 or 120\,g.
 
-\paragraph{Belief update.} Let $q$ denote the probability of the soft
-support from the preview (one half if masked). For gesture $b$ the frozen
-proprioceptive encoder supplies the final 20-sample embedding $z_b$.
-A regularized discriminant fitted with balanced support labels provides
-log likelihood ratios $\ell_b$. Given a realized or imagined observation,
-\[
-  q_b=\sigma(\operatorname{logit}(q)+\ell_b(z_b)),\quad
-  Q_b(a,z_b;q)=(1-q_b)r_{0ba}+q_b r_{1ba}.
-\]
-Here $r_{sba}$ is the Beta-smoothed empirical success of a continuation
-conditional on support, gesture and action. This discrete support model
-uses the latent encoder for sensing and fitted outcome tables for planning.
-The masked/matched preview classifier uses the same raw sensor summaries
-for both compared encoders. We fit on 24 starts and integrate over eight
-separate imagined-observation starts. Both planning rules receive the
-same posterior, candidate outcomes and integration budget; their first
-decisions use committed versus observation-contingent continuation values.
-Execution always updates its belief. A channel-specific constant gesture
-selected on the development split provides a simple comparator.
-
-\paragraph{Manipulation check.}
-At each control tick we summed the floor-normal contact force over each
-sole. Relative to the paired zero-command trace, the mean RMS difference
-in the left foot's share of normal load was 2.21 percentage points under
-the lateral command, 3.40 under walking and 8.35 under pivoting. The
-mean lateral-command endpoint displacement was 0.038 cm; the zero-command
-reference drifted 0.046 cm. Thus the lateral velocity request produced a
-small contact perturbation under the frozen gait. These measurements do
-not establish a substantial deliberate load transfer on hardware.
-
-\paragraph{Independent test.}
-On 64 test starts and two supports (1,920 task trajectories), the latent
-planner with masked preview predicted success probabilities of 96.2\%
-for adaptive pivoting and 94.1\% for the adaptive lateral branch.
-The committed forecast ranked the lateral command first. Anticipating
-feedback changed all 128 first actions from lateral to pivot; both rules
-then had access to the actual observations. There were two paired wins,
-four losses and 122 ties ($-1.56$ points, paired reset-bootstrap 95\%
-interval $[-5.47,2.34]$). Conditioning on pivot alone, adaptive
-continuations succeeded in 124/128 cases versus 70/128 with a fixed
-continuation. Conditioning on the lateral action, both achieved 126/128.
-A matched preview reduced first-action switches to 47/128, with identical
-success (124/128). A raw-feature belief filter yielded the same masked
-aggregate success, as did a development-selected constant pivot with
-the latent adaptive controller. These results condition on the tested
-gesture, one target, a single fit and two simulated surfaces.
-
-\begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{../research/weight-shift/gesture-test.pdf}
-\caption{Held-out three-gesture test. A: left-sole normal-load share
-relative to the paired zero-command trace. B: trunk endpoint displacement
-from the shared start. C: first-action choices of the two latent forecast
-rules with the preview masked. Both execute the same adaptive continuation
-policy after the first movement.}
-\end{figure}
-
-\section{Does a measurable diagnostic motion change the next command?}
-A diver can use an initial bounce to estimate the response of an unfamiliar
-board. For MicroDuck, ordinary walking can reveal the support as well, and
-a probe consumes part of the same deadline. Figure~\ref{fig:roll-choice}
-shows the alternatives at a shared reset. We substituted signed body-roll
-commands for the weak lateral-velocity stimulus of the previous experiment.
-
-\begin{figure}[htbp]\centering
-\includegraphics[width=.90\linewidth]{../research/roll-probe/decision.pdf}
-\caption{MicroDuck at 0.50 s in three MuJoCo replays from reset 14024
-on the 65 ms support. The signed angles are requested trunk commands.
-Only one branch would be executed on a physical trial.}
-\label{fig:roll-choice}
-\end{figure}
-
-\paragraph{Decision quantity.}
-For history $h$, first gesture $g$, its onboard response $Z_g$, and
-continuation $u$, let $Y_{g,u}$ denote target success at the common
-deadline. With expectations conditional on $h$, define
-\begin{align}
- A_g(h)&=\mathrm{E}_{Z_g\mid h}\!\left[\max_u
-       \mathrm{E}[Y_{g,u}\mid h,Z_g]\right],&
- C_g(h)&=\max_u \mathrm{E}[Y_{g,u}\mid h],\\
- I_g(h)&=A_g(h)-C_g(h),&
- \Delta_{g,w}(h)&=(C_g-C_w)+(I_g-I_w).
-\end{align}
-Here $w$ is walking. The first term compares movements with continuations
-committed in advance. The second isolates their differential value of
-feedback. The maxima describe population decision values. We estimate
-achievable returns with choices fitted on separate starts. Inferring the
-support perfectly can still yield $I_g=0$ when the same continuation
-maximizes success under either support.
-
-\paragraph{Development protocol.}
-We branched 40 reset seeds across two contact time constants, three first
-movements and five continuations (1,200 trajectories), plus zero-command
-mechanical references. A 0.5 s movement, 1.2 s continuation and 0.5 s
-hold shared the original target and tolerances. The signed roll occupied
-the body-pose input and was cleared before the continuation. On 24 fit
-starts we selected fixed and support-specific continuations by their mean
-task success and fitted one shrinkage linear discriminant per gesture to
-31 log-RMS gyro, joint-position and joint-velocity features. The remaining
-16 paired starts were reserved for development evaluation. Support labels
-were available during training. At inference the sensor-based selector
-used the last 20 control ticks of the first movement.
-
-\paragraph{Results and stopping decision.}
-Mean paired RMS deviations in left-sole load share from the zero command
-were 3.38 points for walking, 13.60 for positive roll and 12.70 for
-negative roll. All three classifiers identified the simulated support on
-32/32 development cases. Positive roll was the preferred roll on both
-supports in the fit split. On development it succeeded in 16/16 starts on
-each support with the same fixed continuation. Negative roll succeeded in
-11/16 and 13/16, also with a common continuation. Walking succeeded in
-15/16 and 0/16 with the fixed continuation, or 15/16 and 2/16 with sensor
-feedback. Thus the positive-roll advantage over adaptive walking was
-1/16 at 20 ms and 14/16 at 65 ms. The reversal required by the
-design did not occur, and neither roll required support-specific
-continuations. The large task advantage on the 65 ms support was already
-available with a fixed roll sequence. This menu yielded no evidence that
-anticipating information was required. Figure~\ref{fig:roll-result}
-reports development measurements, conditional on one controller and one
-goal. We stopped before the history intervention, recurrent-policy
-comparison and independent physical transfer test for this menu.
-
-\begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{../research/roll-probe/results.pdf}
-\caption{Development set. A: mean paired left-foot share of normal load
-relative to zero command. B: support identification from onboard channels
-on 16 starts crossed with two supports. C: task successes when the true
-support selects a continuation fitted on separate starts. The sensor-based
-selector attains identical counts. Roll direction changes the mechanical
-response, but the positive-roll continuation is shared across supports.}
-\label{fig:roll-result}
-\end{figure}
-
-\section{Does the transient change the first movement?}
-We compared walking with a positive body roll while controlling the
-information available at the continuation fork. Both selectors receive
-the post-movement pose, uprightness, clock and continuation menu.
-The full selector also receives the transient gyro and joint trace.
-Let \(V_I(a)\) be realized success with first movement \(a\) and
-information set \(I\), and write
-\(\Delta_I=V_I(\mathrm{roll})-V_I(\mathrm{walk})\).
-The history intervention changes the relative value of the branches by
-\[
-\Delta_F-\Delta_R =
-  [V_F(\mathrm{roll})-V_R(\mathrm{roll})]
- -[V_F(\mathrm{walk})-V_R(\mathrm{walk})].
-\]
-The reversal criterion is \(\Delta_R<0<\Delta_F\).
-
-The discrete-context reference marginalizes continuation success over a
-posterior for each imagined response, maximizes over continuations, and
-then averages over possible responses before the first action.
-The likelihood fit and response dictionary use disjoint subsets of
-24 fit starts. A trajectory predictor replaces the empirical
-continuation score with goal scoring on decoded samples from a
-12-dimensional, action- and context-conditioned trajectory model.
-Both methods use the same response dictionary and likelihoods.
-
-We searched 2,340 goal--prior pairs on 16 development starts and found
-two candidates that met a two-point reversal margin in both forecasts
-and observed branch values. We froze three regimes, including one
-reversal candidate, before collecting 64 independent reset seeds
-crossed with the four familiar contact conditions. Table~\ref{tab:frontier}
-reports the reference's branch values. Each row scores 256 outcomes per
-first movement; uncertainty is clustered by reset.
-
-\begin{table}[htbp]
-\centering
-\begin{tabular}{lrrr}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
 \toprule
-Frozen regime & Pose only & Pose and trace & Full forecast \\
+Branch & First 60 ticks & Final 20 ticks\\
 \midrule
-Walking favored              & $-92.6$ & $-92.6$ & $-96.8$ \\
-Roll already favored         & $+88.7$ & $+89.8$ & $+89.5$ \\
-Candidate trace reversal     & $-7.4$  & $-1.2$  & $+2.1$ \\
+Forward $D$ & Command 6, 0.30\,m/s, no yaw & Best fitted suffix given bit\\
+Arc $P$ & Command 2, 0.28\,m/s, $-0.75$\,rad/s & Best fitted suffix given bit\\
+Masked $D$ or $P$ & Same respective prefix & Best fitted suffix without bit\\
+Fixed command & Best fitted choice of eight & Continue that command\\
 \bottomrule
 \end{tabular}
-\caption{Roll minus walking success, in percentage points. The first two
-columns report observed branch differences on fresh starts. The forecast
-was frozen before collection.}
-\label{tab:frontier}
-\end{table}
+\end{center}
+\captext{\textsf{\textbf{Table 1.}} Fitting uses separate starts. The fixed command depends on the known context and cannot see the realized tile. All suffixes use the same eight-command catalogue. Fees are $0,0.01,0.05,0.10$.}
 
-In the candidate reversal, trace access improved roll success from
-133/256 to 149/256 while walking remained at 152/256. The observed full
-gap was \(-1.2\) points (95\% paired reset-bootstrap interval
-\([-7.8,5.9]\)). The latent comparator forecast an even more negative
-full gap (\(-17.1\) points); it selected walking with either information
-set. Across the three equally weighted goals, the reference's adaptive
-first-action selector gained 30.9 points over the development-selected
-fixed roll, with full continuation feedback for both. Almost all of the
-gain came from the goal that clearly favored walking. Against a
-pose-only first-action selector that also receives the trace at the
-continuation fork, the gain was \(-0.4\) points
-(\([-2.6,2.0]\)). Thus the observed improvement from using the trace
-after the roll did not translate into a confirmed gain from
-anticipating it before the roll.
+\lab{Scoring}
+Use terminal XY relative to the starting body frame. Keep the five original goals $(0,0)$, $(100,0)$, $(180,-70)$, $(180,70)$ and $(250,0)$\,mm. Success requires terminal distance within $10,25,50$ or $100$\,mm and minimum vertical trunk alignment of 0.5. Retain all failures. Give both hidden tiles, both reset draws and each goal equal weight. Each contrast averages the five goals before a regime is judged.
 
-\subsection{Does reducing the first movement's duration help?}
-We crossed walking and positive roll with first-movement durations of
-0.30 and 0.50~s. The continuation ended at the same absolute time
-(1.70~s), so the short condition spent the recovered 0.20~s on
-additional active continuation. No scenario on the 2,340-cell
-development grid met the prespecified three-point reversal margin.
-At the previous boundary goal, evaluated on 64 fresh starts, the
-Bayesian reference scored 32/256 for the short roll and 44/256 for
-the short walk with full feedback. For the 0.50~s gestures, the full
-roll scored 164/256 against 163/256 for walking, a difference of
-\(0.4\) points (95\% paired interval \([-7.8,8.6]\)). Trace access
-recovered 12 roll successes at 0.50~s. The Bayesian reference selected
-the long roll under both information sets, while the latent predictor
-selected the long walk under both. Neither selector changed its first
-movement when it anticipated the transient.
+\subsection*{How the pre-action estimate is fitted}
+For each load and pair, fit a nearest-centroid bit for each prefix from standardized angular velocities, accelerations and relative joint positions at 0.8, 1.0 and 1.2\,s. For each bit and goal condition select the suffix maximizing the empirical joint count of that bit and success. Ties use the lowest index. Average success on those same fitting starts to predict each arm's value. This plug-in estimate may be optimistic. A separate reader has access to the true tile for diagnosis.
 
-A post hoc control on 24 discovery starts held the first movement
-at 0.30~s and moved the recovered time from active continuation to the
-terminal hold. The 2.20~s goal deadline and first-movement observations
-were identical. Under hindsight continuation selection the fraction
-of reachable trials rose from 18/96 to 52/96 for walking and from
-14/96 to 58/96 for rolling. Thus the shorter first movement's low
-success under the initial schedule depended in part on forcing the
-controller to spend the recovered time on continued motion. The
-hindsight diagnostic gives a menu ceiling; it does not establish an
-improvement in a deployed first-action policy.
+Families 256--271 supply the lookup. Families 320--351 evaluate it. The two repeats redraw initial jitter, settling and command delay within family. The 3,456 world starts yield 76,032 distinct scheduled branches, counting identical uninterrupted continuations once. All 288 uninterrupted checks reproduced the stored outcomes. The 720 contexts reuse the same 32 evaluation families. They are not independent robot trials.
 
-\subsection{A shared choice of when to stop}
-We then gave all four first movements the same ten continuations:
-five commands crossed with active durations of 1.00 and 1.20~s.
-Each branch then held until the same absolute deadline. We verified
-identical fork observations for the two available continuation lengths.
-No goal--prior pair passed the three-point development reversal gate.
-On 64 independent resets at the frozen boundary goal, the extra stop
-option increased hindsight reachability after the short roll from
-153/256 to 180/256. Yet support-informed continuation attained
-146/256 after that roll, versus 159/256 after long walking.
-The full Bayesian selector chose the long roll over long walking by
-less than \(0.001\) predicted percentage points. With the same full
-continuation on both branches, it succeeded in 160/256 cases versus
-159/256 for the pose-only first choice. The paired gain was
-\(0.4\) points (95\% interval \([-7.0,8.2]\)).
-Using the trace after the same long roll recovered ten net successes.
+\newpage
+\section{Results on the 720 contexts}
+\lab{At a five-point price}
+The mean forecast is $-7.19$ points and the paired mean is $-7.61$. The signed bias is $+0.42$ points and the mean absolute error across contexts is 1.78 points. The largest absolute error is 20.31 points. Estimated net gain is positive for 108 of 720 contexts. A good mean need not imply useful resolution near zero.
 
-The latent model chose the short walk with either information set,
-achieving 132/256 versus 160/256 for the Bayesian selector.
-In a post hoc ablation, immediately reconstructing the raw fit
-trajectories through the same 12-component PCA basis without
-regression or residual redistribution flipped 5.1\% of fit rollout
-labels and yielded the same first choice and 28-success deficit.
-Thus the encoding and decoding alone was sufficient to degrade
-the decision at this boundary. Forecast accuracy should be checked
-at the terminal tolerance and dwell thresholds as well as over
-complete trajectories.
+\begin{center}
+\includegraphics[width=\linewidth]{figures/calibration.pdf}
+\end{center}
+\captext{\textsf{\textbf{Figure 2.}} Panel A shows all contexts, with overlapping points, a diagonal for exact calibration and diamonds for occupied-bin means. Panel B averages all goals, loads and materials at each tolerance. At two tolerances the sign of the comparison changes when the alternative is allowed to be a fitted fixed command.}
 
-\section{How long does information remain useful?}
-An agent can benefit from remembering a long sequence even when
-the first measurement is redundant. We measure three paired
-quantities at deadline $H$. Let $G_H(a,I)$ denote cumulative utility
-after taking $a$, with the continuation granted the initial transient
-($I=F$) or only the resulting pose ($I=R$). Both policies observe
-subsequent transitions. Let $a_F$ and $a_R$ maximize their respective
-forecasts, and let $d_F$ be the best forecast ordinary first action.
-Our decision contrasts are
-\begin{align*}
- A_H &= \mathbb{E}[G_H(a_F,F)-G_H(a_R,F)],\\
- B_H &= \mathbb{E}[G_H(a_F,F)-G_H(d_F,F)],\\
- I_H(p) &= \mathbb{E}[G_H(p,F)-G_H(p,R)] .
-\end{align*}
-$A_H$ isolates the first choice induced by anticipating the trace,
-$B_H$ measures the gain from admitting a dedicated probe to the
-menu, and $I_H(p)$ measures the trace benefit after the same
-prescribed action. A positive $A_H$ can also arise from switching
-between ordinary actions. The outcomes are paired under common
-physical conditions and random disturbances. We report pointwise
-95\% episode-bootstrap intervals with 2,000 resamples. All fitted
-models remain fixed during resampling.
+\subsection*{Resolution near the switch}
+Compute binned error as the count-weighted absolute difference of mean forecast and mean paired gain in each fixed bin. At the reference price it is 0.55 points. The \results{reliability}{six bins} below use percentage points. The two empty bins cannot establish calibration just above zero.
 
-\paragraph{Delayed release as a positive control.}
-Consider an object of one of two equally likely masses. It is
-retained with probability $\rho$ per four-second interval and
-otherwise redrawn from the original prior. A test at time zero
-costs $c$ and reports the initial mass with accuracy $q>1/2$.
-The first useful release occurs $k$ intervals later. Each mass
-has a distinct successful command. If the initial cue is uninformative,
-the probability that the test sign matches the mass at release is
-$\rho^k q+(1-\rho^k)/2$. The incremental expected return through
-that release is therefore
-\[
-  \Delta_{4k}=\rho^k(q-\tfrac12)-c.
-\]
-Before the release the difference is $-c$. For $0<\rho<1$ and
-$0<c<q-1/2$, the test pays when
-$k<\log[c/(q-1/2)]/\log\rho$. This boundary depends on task timing
-and the persistence of the hidden property. A more accurate
-independent initial cue can already determine the binary command,
-in which case the extra test has zero decision value before costs.
-
-A fixture resets the launch position between lanes. We calibrated
-one successful force for each mass (0.80 and 1.12~kg) and simulated
-noisy travel feedback after each release. Across 4,096 paired draws
-per condition, with $q=0.90$ and $c=0.12$, a first release at 12~s
-yielded $+0.284$ for persistent mass and $-0.058$ at $\rho=0.5$.
-A policy using the analytic sign of the first-release gain improved
-16~s utility by 0.078 over always skipping and 0.064 over always
-testing, averaging the 18 prespecified conditions equally.
-We preserved the common random draws across conditions in the
-bootstrap. The diagnostic channel and object replacement law are
-designed into this control. It verifies the estimand under known
-identifiability and delayed use.
-
-\begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{../research/sequential-pushing/horizons.pdf}
-\caption{A. A measurement can repay its cost at a later release.
-B. On the sliding track, retaining the entire history improves
-cumulative utility over a latest-transition controller. The first
-transient alone contributes little after a prescribed test. Shading
-shows paired intervals. C. At matched grid size, bilinear and
-physical decoding yield similar mean utility on 512 new draws.}
-\label{fig:sequential}
-\end{figure}
-
-\subsection{Sequential pushing under changing contact}
-A puck moves on a straight track under finite force pulses.
-At 4, 8, 12 and 16~s, it earns one point if it lies within
-4.5~cm of the current target. We subtract 0.05 points per joule
-of applied work. The eight two-second slots allow settling between
-pulses. Ordinary actions are waiting and three pulse magnitudes
-in both directions. An additional 7.5~N, 75~ms pulse is available
-only at the first decision. All methods observe noisy displacement.
-Full feedback also supplies drive and coast accelerations. For a
-dry friction coefficient $\mu$, mass $m$, pulse width $w$ and
-positive force magnitude $f$, the acceleration magnitude
-$a=[f/m-\mu g]_+$ gives total travel
-$aw^2/2+(aw)^2/(2\mu g)$. Later decisions can reverse direction.
-The planner samples 384 response scenarios for each route, simulates
-the closed-loop consequences of each first action through the final
-deadline, then uses a local two-slot controller. The local controller
-selects a pair of ordinary commands at the start of each leg and
-replans the last command after observing the first.
-
-We clustered 384 calibration records of repeated interactions
-into four contexts and fitted response tables without context labels.
-On 512 persistent-contact episodes, the full selector chose
-the dedicated pulse in 34.6\% of cases and gained 0.041 utility
-over the ordinary menu (interval $[0.022,0.063]$). Its first
-choice was identical with the initial transient masked in the forecast,
-so $A_{16}=0$. Forcing that pulse on every route instead yielded
-$-0.194$ relative to adaptive direct execution. Under previously
-unseen mass--friction combinations the selector lost 0.152 relative
-to the ordinary menu. This makes the role of mechanical progress
-and distribution shift explicit.
-
-\paragraph{Memory and context coverage.}
-In a separate comparison with the same local controller, accumulating
-the observation history instead of using only the latest
-transition improved 16~s return by 0.449 on persistent contact
-(interval $[0.390,0.509]$). The initial transient after a forced
-pulse accounted for a much smaller paired effect of 0.010
-($[-0.006,0.025]$). These contrasts use different interventions
-and do not add. With a known time of contact change after 8~s, the
-history controller propagated belief through a transition to a
-different context and gained 0.415 over the latest-transition baseline.
-
-We estimated inverse mass and friction from calibration responses.
-A $5\times5$ grid on these coordinates improved coverage on continuous
-test parameters. To distinguish coverage from the benefit of the
-decoder, we held this grid fixed and compared analytical dry-contact
-decoding to bilinear interpolation and extrapolation of the four
-response tables. On 512 new paired episodes the analytical decoder
-gained 0.548 over four prototypes on dry contact, and 0.425 when
-viscous drag was added. Against the 25-point bilinear model the
-differences were $-0.003$ ($[-0.058,0.050]$) and $+0.006$
-($[-0.053,0.063]$). With the analytical decoder, extending first-choice
-planning from 4 to 16~s improved return by 0.041 and 0.043 respectively.
-Both corresponding intervals include zero.
-
-\subsection{Learning a predictive state from interaction}
-We trained a 32-unit gated recurrent network on 4,096 eight-step
-histories for each of three seeds. Inputs comprise action identity,
-noisy displacement, acceleration channels and a missing-data
-indicator. During training we mask acceleration channels on 15\%
-of transitions. A shared head predicts displacement and work for
-every candidate command using paired simulator outcomes as targets.
-A matched network resets its recurrent state at every transition.
-A third model adds a logistic pairwise loss for ranking commands
-by distance error and work at random target offsets. Mass and
-friction are withheld from the network. The simulator supplies
-counterfactual outcomes for supervision.
-
-\begin{table}[htbp]\centering
-\begin{tabular}{lrrr}
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Regime & Latest & Recurrent & Memory gain (95\% interval)\\
+Forecast & $< -10$ & $[-10,-5)$ & $[-5,0)$ & $[0,5)$ & $[5,10)$ & $\ge 10$\\
 \midrule
-Training range & 3.055 & 3.410 & $0.354\ [0.297,0.411]$\\
-Wider dry range & 2.796 & 3.189 & $0.394\ [0.332,0.454]$\\
-Dry plus viscous & 2.785 & 3.095 & $0.308\ [0.249,0.368]$\\
+Contexts &168&12&432&0&0&108\\
+Mean forecast & $-60.18$ & $-7.73$ & $-5.00$ & --- & --- & 66.54\\
+Mean observed & $-60.12$ & $-9.23$ & $-4.91$ & --- & --- & 63.48\\
 \bottomrule
 \end{tabular}
-\caption{Mean docks reached out of four after a shared first push.
-The final column measures paired utility including work. Intervals
-resample 512 episodes after averaging within episode over three fits.}
-\end{table}
+\end{center}
+\captext{\textsf{\textbf{Table 2.}} A continuous range of gains can fall in the outer bins. The smallest strictly positive forecast was 20 points. Counts refer to contexts sharing the same starts.}
 
-The ranking term changed mixed-contact utility by $+0.015$
-($[-0.008,0.039]$) relative to recurrent prediction alone.
-In a separate first-action test, 512 simulator-generated calibration
-scenarios per route supplied possible future observations while
-the recurrent controller chose subsequent commands. Across three
-routes and three fits the planner always selected an ordinary action.
-The 16~s anticipation gains on another 512 paired episodes were
-0.003, 0.004 and $-0.001$ across the three regimes. All intervals
-include zero. This hybrid test establishes the limits of the
-current first-choice policy. The learned network supplies local
-predictions, while the simulator supplies the long imagined histories.
+\lab{A simpler explanation for zero regret}
+At this price the selector earns 35.02 net points, above always going forward (25.50) and always taking the arc (17.89). It never chooses the empirically worse of those two options. The fitted fixed alternative earns 57.02. In a \results{coarsening}{post hoc diagnostic} we averaged the fitted gain forecasts across the 36 physical settings before the first choice, retaining only goal and radius. This increases the mean absolute error to 3.73 points yet leaves all 720 first choices unchanged. Suffixes remain the same. The data support finer estimates of magnitude without showing a need for that extra context in the first decision.
 
-\subsection{Continuous MicroDuck route}
-We carried robot, actuator and policy state across eight consecutive
-2.20~s blocks. A curved reference route composes 12~cm forward,
-2~cm lateral and 0.40~rad of rotation per block. Every second block
-we require the final ten samples within 8~cm and 20 degrees and
-uprightness throughout. An isolated-block predictor replans at each
-block using ideal localization, the same ten continuation choices,
-and a posterior over four support settings. The posterior receives
-a 2\% uniform mixture before each new measurement.
-This pilot tests local replanning over a 17.6~s mission.
+\newpage
+\section{Where does the arc pay?}
+For a given load, material pair and tolerance, the break-even fee against forward motion is the five-goal mean $S_P-S_D$. The arc wins strictly below that fee. This is a relative comparison. The table retains all four tolerances and the fee of five points.
 
-On 24 new paired resets, history, latest-transition, first-trace
-masking, and pose-only first-choice forecasts all achieved 94/96
-checkpoint hits under persistent contact and 96/96 under a hidden
-contact-time change after block four. The history and latest policies
-differed in their action sequences on four persistent and three
-changing runs. No falls occurred. Checkpoints share the same robot
-trajectory; the effective sample is 24 reset pairs. This ceiling
-limits sensitivity to information value in this route.
-
-\section{When should a controller forget a contact?}
-We distinguish three decisions: how much to trust a new measurement,
-whether to pay for one, and which subsequent command to execute.
-The \href{https://github.com/CLMNTGQ/probe-or-step/blob/4187d56cd2caba3bc6b5bbc071510ed6c241ad4d/research/two-timescale/protocol.md}{protocol}
-specified the three tests below before evaluation. The gate exchange,
-interpolation comparison and independent-reset follow-up are exploratory.
-
-\paragraph{Two time scales.}
-A fast encoder maps a standardized action and sensor packet to
-$z_t\in\mathbb{R}^{32}$. A slow state predicts the response vector for
-all commands. With $h_1=z_1$, the learned scalar update is
-\[
-  \alpha_t=\sigma(g_\theta(z_t,|z_t-h_{t-1}|)),\qquad
-  h_t=(1-\alpha_t)h_{t-1}+\alpha_t z_t,\qquad
-  \hat y_t=D_\theta(h_t).
-\]
-Separate fits fix $\alpha$ at 1 (latest) or 0.25 (slow). Each model
-minimizes squared error on standardized action outcomes. The gate
-sees latent disagreement and the current embedding. It has no explicit
-change label. The targets require simulator interventions.
-
-\paragraph{Hidden replacement.}
-For each of three training seeds, half of 4,096 eight-push histories
-change object once at a random interior boundary. We evaluate 512
-paired draws with either constant dry contact, a new dry object after
-8~s, or a new object with unseen viscous drag at the same time.
-A common random sequence of nonzero ordinary commands isolates model
-error from the feedback policy. Before observing the fifth push on
-a replacement object, adaptive displacement error averaged 34.0~mm
-over all eight commands. After that observation it fell to 12.0~mm
-versus 26.0~mm for slow and 8.9~mm for latest. By push eight the
-respective errors were 5.2, 12.3 and 9.0~mm. The first update weight
-after replacement rose from 0.408 on stable controls to 0.594
-(paired difference $0.186\ [0.168,0.204]$).
-
-\begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{../research/two-timescale/revision.pdf}
-\caption{A and B use identical replay commands. The vertical line marks
-the hidden change. Bands show pointwise 95\% episode bootstrap intervals.
-C shows the delayed-release control with an uninformative cue. At low
-retention the two time interpolation rules disagree on buying a test.}
-\end{figure}
-
-\begin{table}[htbp]\centering
-\begin{tabular}{lrrrl}
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Contact & Latest & Slow & Adaptive & Adaptive minus slow (95\%)\\
+Radius & Break-even & $\Delta$ & Wins & Clear & $I_P-I_D$ & vs.\ fixed\\
 \midrule
-Stable & 1.484 & 1.726 & 1.727 & $0.001\ [-0.022,0.024]$\\
-Replacement & 1.365 & 1.254 & 1.462 & $0.208\ [0.163,0.255]$\\
-New object with drag & 1.341 & 1.291 & 1.426 & $0.135\ [0.093,0.178]$\\
+10\,mm &6.51&1.51&26&4&0.065&$-19.68$\\
+25\,mm &18.09&13.09&36&36&0.152&$-24.29$\\
+50\,mm &$-3.43$&$-8.43$&0&0&0.022&$-54.82$\\
+100\,mm &$-31.61$&$-36.61$&0&0&$-0.082$&$-57.72$\\
 \bottomrule
 \end{tabular}
-\caption{Closed-loop utility over the last two docks (8--16~s), with
-a common first push. Each policy carries its own position into the
-second half. Intervals average three fits within each episode before
-resampling and are conditional on those fits.}
-\end{table}
+\end{center}
+\captext{\textsf{\textbf{Table 3.}} Means in points across all 36 physical settings. Wins count positive net gains over forward. Clear counts positive simultaneous lower bounds for that contrast. The best uninterrupted command is chosen from the fitting starts. \results{frontier}{Every cell}, \results{joint_counts}{counts by price}.}
 
-To isolate the role of assigning updates to the right history, we
-exchanged gate weights between paired episodes at every step with
-network weights held fixed. The original controller gained
-$0.070\ [0.036,0.104]$ in late utility after replacement and
-$0.048\ [0.009,0.087]$ with added drag (256 resampled pairs).
-This intervention changes later states as well as current updates.
-For initial action choice we simulated 256 common training-distribution
-histories per route and candidate, anticipating full or masked first
-acceleration with full feedback at execution. The adaptive controller
-chose ordinary actions in all nine route--fit combinations. Its
-16~s anticipation effect after replacement was
-$-0.003\ [-0.016,0.010]$. Rapid revision alone gives little evidence
-for seeking a dedicated measurement.
+\lab{What did the packet add?}
+The mean packet contrasts are $I_P=-0.018$ and $I_D=-0.058$ points. Their difference is $+0.039$ points before rounding. Both fitted packet policies can lose to masked policies. No setting has a positive simultaneous lower bound for $I_P-I_D$. On identical tiles the bit has accuracy 0.5 and both contrasts are zero. Gains over forward motion can arise with no tile information at all.
 
-\subsection{Which part transfers to continuous walking?}
-We refit the architecture to predict local final poses for four gestures
-and ten continuations from a first gesture, local pose and motion trace.
-Histories resample 24 isolated training resets by support. Each live
-block begins with the same 0.50~s forward command, allowing only the
-continuation to vary. This differs from the earlier free-choice pilot.
-We average the maximum position error during each of four checkpoint
-dwells within a reset. On 24 fresh resets with changing support the
-adaptive model gave 9.05~cm, latest 8.56~cm and slow 3.30~cm. The
-adaptive gate put over 99.9\% weight on the new contact at block five,
-even under stable conditions.
+\lab{Conditional uncertainty}
+Use 5,000 common resamples of the 32 evaluation families with their settings, branches, repeats and goals intact. For each metric subtract the 95th percentile of the maximum centered deviation over 144 settings. Price shifts cancel within bootstrap deviations. These exploratory one-sided bounds are conditional on training and do not provide simultaneous coverage across different metrics.
 
-\begin{table}[htbp]\centering
-\begin{tabular}{llrrr}
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Target reset & Update & Stable (cm) & Change (cm) & Change hits$^{*}$\\
+Fee & Forecast & Observed & Binned error & Regret & Selector & Fixed\\
 \midrule
-Same & Latest & 9.84 & 10.19 & 32/96\\
-Same & Slow & 3.30 & 3.31 & 90/96\\
-Same & Adaptive & 10.82 & 10.47 & 26/96\\
-Independent & Latest & 3.23 & 3.02 & 88/96\\
-Independent & Slow & 3.35 & 3.20 & 93/96\\
-Independent & Adaptive & 3.49 & 3.20 & 91/96\\
+0 & $-2.19$ & $-2.61$ &0.559&0.052&35.77&57.02\\
+1 & $-3.19$ & $-3.61$ &0.509&0.020&35.62&57.02\\
+5 & $-7.19$ & $-7.61$ &0.548&0.000&35.02&57.02\\
+10 & $-12.19$ & $-12.61$ &0.522&0.000&34.27&57.02\\
 \bottomrule
 \end{tabular}
-\caption{Exploratory replication on 24 further matched resets. $^{*}$All
-four checkpoints on routes with a support change, including the two
-before the switch. No falls occurred.}
-\end{table}
+\end{center}
+\captext{\textsf{\textbf{Table 4.}} All entries are in points. Regret concerns only the two specified prefixes. The fixed command column uses a broader first-action menu. \results{summary}{Machine-readable scores}.}
 
-We hypothesized that predicting the same reset rewards encoding
-trial-specific motion. In a follow-up we independently sampled the
-target reset on the same support, keeping the input histories fixed.
-For the adaptive model this reduced changing-route error by
-$7.26$~cm (paired 95\% interval $[5.65,8.80]$). Its difference from
-the independently trained latest model was $+0.18$~cm
-$[-0.64,1.00]$. The gate still weighted the new packet by 0.995
-at the change. The target intervention improved prediction-based
-control without establishing a transfer of selective memory.
-Only the architecture and fitting procedure were shared across tasks,
-with one robot fit seed and separate parameters.
+\lab{Joint outcome with Study 01}
+The arc beats forward in 62 of 144 settings at five points, with 40 positive lower bounds. It loses to the fitted fixed command in all 144, even with no fee. Consequently none of the \results{joint}{576 cells} combines a predictive win over zero change, positive $\Delta$, positive excess packet contrast and improvement over the fixed alternative. The conclusion holds for every tested predictor. We found no joint regime on this grid.
 
-\subsection{Can predicted outcomes guide information purchase?}
-In the binary control we estimated command success conditional on
-cue agreement with each possible sign and with no sign. We estimated
-agreement frequencies separately. For each known retention and cue
-quality, training used 131,072 simulated paired command outcomes at
-each of 4 and 12~s, without mass labels. At 8~s we interpolate the
-signed success advantage over chance by its geometric mean when
-the sign agrees, otherwise setting the advantage to zero. This
-assumes exponential loss of information. The controller buys if
-\[
-  \sum_s \hat p(s\mid c)\max_a\hat p(\mathrm{hit}\mid c,s,a)
-  -\max_a\hat p(\mathrm{hit}\mid c,a)>0.12 .
-\]
-On 4,096 fresh draws shared across the six conditions it bought for
-uninformative cues with retention 1 and 0.8 only. All six choices
-agreed with the analytic first-release rule. Equal-weight first-release
-utility was 0.713, gaining $0.068\ [0.062,0.073]$ over skipping and
-$0.063\ [0.059,0.066]$ over always buying. Linear interpolation
-incorrectly bought at retention 0.5 with an uninformative cue
-(predicted $+0.006$, analytic $-0.020$). The channel, persistence
-regime and functional form supply strong structure. This control
-tests interpolation at one withheld delay. Learning diagnostic
-movements from unstructured robot interaction remains open.
+\newpage
+\section{What the benchmark can establish}
+\subsection*{The control set changes the question}
+Study 01 assigns perfect knowledge of the tile a mean value of 0.029\,mm in its original five-goal distance test. This is a conditional comparison of the same eight commands with both outcome matrices known. On the shared grid, perfect tile identity changes binary success in that exercise by at most 0.469 points after averaging goals. Neither number is the value of a physical arc. A movement can change the reachable set, and a sensor packet can also reveal reset variation. We do not convert millimetres into prices.
 
-\section{Does a controller roll to learn or to move?}
-The same body roll can be a useful turn and a diagnostic action.
-To separate the two, we varied the information expected from rolling
-while leaving the physical motion and actual feedback available in both
-arms. The \href{https://github.com/CLMNTGQ/probe-or-step/blob/aadf5fa3c2ae2723c4cc458ee3949e69a542a762/research/active-route/protocol.md}{prospective protocol}
-specified the primary comparison and controls. The latent variant,
-replays and numerical checks are exploratory.
+The practical result is a diagnostic. Testing only whether the arc beats a specific forward movement gives a favorable answer for narrow tolerances. The extra packet contrast is very small, the alternative fixed command is stronger, and the selector rarely faces a difficult positive boundary. Good average calibration, low regret and positive value of exploration are separate claims.
 
-\paragraph{Task.}
-Each of 24 paired MuJoCo starts runs for 16 consecutive 2.2~s blocks.
-Eight local goals repeat twice. Each is anchored at the current block
-origin, so tracking error does not accumulate against a global route.
-Eight starts retain their support, eight change twice among familiar
-settings and eight change twice to intermediate parameter pairs.
-We change the floor in time without a cue. No spatial boundary or
-visual sensing is simulated. The controller picks forward walking or
-a $+10^\circ$ roll for 0.30 or 0.50~s, reads a contact signal and
-selects a continuation. A block scores
-$-d/0.08-|\theta|/(20^\circ)-0.03\,\mathbf{1}_{\rm roll}$
-using maximum dwell errors in metres and degrees, with an additional
-penalty of five from the first loss of uprightness onward.
+\subsection*{Relation to prior work}
+\href{https://jmlr.org/papers/v17/15-162.html}{Klenske and Hennig (2016)} address dual control and the information consequences of an action. \href{https://proceedings.mlr.press/v305/aoyama25a.html}{Poke and Strike} (Aoyama et al., CoRL 2025) uses task-informed exploration. \href{https://arxiv.org/abs/2505.14266}{SPI-Active} (Sobanbabu et al., 2025) seeks informative legged system identification. These precedents rule out a broad claim to introducing task-directed probing. Our narrower question is whether a quoted net gain before the first movement agrees with paired outcomes, which part comes from the packet and how much is lost at the resulting decision threshold.
 
-\paragraph{Forecast intervention.}
-A discriminant reader trained on 12 isolated resets maps pose and
-proprioception to a discrete observation. Twelve more resets estimate
-a smoothed channel $p(o\mid s,g)$ for four support classes and four
-gestures. With prior $b$, posterior $b_{go}$, empirical score $r_t$
-and a transition $T$ mixing 15\% uniform probability into the belief,
-we approximate
-\[
- Q_{t,h}(b,g)=\sum_o p(o\mid b,g)
- \left[\max_a\sum_s b_{go}(s)r_t(s,g,a)
- +V_{t+1,h-1}(b_{go}T)\right].
-\]
-Here $V$ maximizes over gestures and vanishes at the horizon or
-mission end. We plan six blocks (13.2~s) with nearest-grid continuation
-values at spacing $1/12$. The model propagates support beliefs, omitting
-carryover of body state across blocks, although the simulator retains it.
-The blind forecast substitutes a uniform observation channel for rolls
-throughout planning. Both controllers update with real simulated
-observations before choosing the continuation.
+\href{https://arxiv.org/abs/2610.18826}{WorldOracle} (Duan et al., 2026 preprint) compares action-conditioned models with paired real executions in manipulation. \href{https://arxiv.org/abs/2512.01924}{Fujii and Murata} (2025, \href{https://doi.org/10.1109/LRA.2025.3636032}{IEEE RA-L}) study hierarchical active inference for robot control. Neither supplies validation for the costs, sensor or dynamics in this benchmark. The \study{sweep/REFERENCES.md}{reference notes} specify the scope of each comparison.
 
-\begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{../research/active-route/route.pdf}
-\caption{A. Frequent switching between gesture families tracks local
-goals. B. Full forecast minus each control within model. Intervals
-resample paired starts within three strata (5,000 draws). The latest
-control also uses a one-block horizon. The one-block control keeps
-memory. The first three comparisons use only the labelled model.}
-\end{figure}
+\subsection*{Limitations and evidence status}
+The known regime and the equal mixture of tiles simplify the first decision. A single gait, a short horizon, a modest fitting set and one binary decoder restrict the conclusions. Measuring utility on the fitting starts that selected the continuations may inflate the forecast. Reusing the 32 exposed families across contexts limits precision. No radius or goal was selected for a new primary. There is no independent confirmation, validated change of dynamics family or physical robot result.
 
-\paragraph{Primary finding.}
-The labelled model rolled in 185 of 384 decisions. It gained
-$0.070\ [0.045,0.096]$ per block over walking only and
-$0.099\ [0.075,0.121]$ over rolling only. Yet full minus blind was
-$-0.00036\ [-0.00107,0.00000]$. At identical live priors the
-forecasts changed duration once and never changed gesture family.
-All eight labelled arms hit all checkpoints. Neither the 32 changes
-nor the longer horizon revealed a clear benefit of testing. For example,
-the first block following a change contained 16 rolls versus 15 in
-stable runs matched by initial support and block index. These are
-descriptive counts with repeated starts. The 35.2~s duration establishes
-closed-loop operation, not a 35.2~s information benefit.
+\lab{Reproduction}
+The \study{sweep/README.md}{replay guide} includes checksums, simulation settings and commands for offline scoring, regeneration and the joint table. Study 01 and Study 02 share an outcome bank while fitting and scoring independently. Figure 1 uses unmodified meshes \copyright\ \href{https://github.com/pollen-robotics/microduck_rl}{Pollen Robotics}. Renderings are licensed under \href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{CC BY-NC-SA 4.0}.
 
-\paragraph{Learning the state from action outcomes.}
-We removed support labels, projecting the bank of 40 simulated
-continuation outcomes onto eight principal components and clustering
-these targets into four states. Ridge regression predicts the target
-embedding from each gesture's packet. This approach requires paired
-simulator forks. It gave 239 rolls. At the same priors, anticipating
-feedback introduced 15 rolls across 12 starts. Full minus blind was
-$-0.020\ [-0.040,0.001]$ per block. The latest control outperformed
-the full model by $0.055\ [0.036,0.074]$.
+\newpage
+\appendix
+\section{Historical experiments}
+The \old{full earlier manuscript} and \study{paper/appendix.md}{indexed supplement} retain all prior substudies, original metrics, failed screens and proposed experiments. Their different action menus and costs preclude pooling. The following results motivate the present controls.
 
-\paragraph{Replaying the 15 decisions.}
-Each replay reproduced the full prefix, intervened once and resumed
-the full policy. We summed utility over the remaining horizon capped
-at six blocks, averaging events within each selected start. Compared
-with taking the blind forecast's walk, the chosen roll gained
-$0.008\ [-0.375,0.425]$. Keeping the roll and discarding its contact
-update left all 15 immediate continuations unchanged. Retaining the
-update gained $-0.026\ [-0.126,0.072]$. These conditional intervals
-are wide. Selection on predicted benefit precludes treating the
-subset as representative of all decisions.
+\lab{Feedback after a movement}
+In an earlier 256-comparison walking task, adding feedback increased the success count from 221 to 247. All 26 gains came from changing the continuation. Anticipating that feedback changed zero first actions. A separate comparison gave 239 successes with only the fork embedding and 249 with the Bayesian reference. The \study{revision/AUDIT.md}{archive audit} also found that only six of 99 earlier apparent events survived interpolation.
 
-\paragraph{Numerical sensitivity.}
-At spacing $1/36$ only five of the original 15 extra rolls
-persisted on the recorded priors. Replacing nearest-grid projection
-by simplex interpolation on the initial grid gave seven extra
-rolls in new simulations on the same starts. Full minus blind was
-$-0.009\ [-0.027,0.006]$. Small margins and grid resolution
-can change apparent exploration. A follow-up could vary
-the informativeness of ordinary motion while holding its mechanics
-fixed, then check whether the preferred continuation actually depends
-on the additional signal.
+\lab{Paying for a packet at a fixed fork}
+In \study{revision/A1.md}{A1}, conditioning the purchase threshold on the prior improved net performance over price alone by 1.60 points in walking and 1.58 in pushing. A perfect binary example already gives $1/64$ or 1.5625 points under A1's continuous price distribution. These development results do not isolate a learned representation. A1 retains its separate draft primary.
 
-\section{Can a neural predictive representation improve testing?}
-\label{sec:contact-jepa}
-A linear model may discard the very part of a contact response that
-would make a test useful. We replaced its representation with a small
-action-conditioned joint-embedding predictive architecture (JEPA).
-We borrow the moving target encoder from I-JEPA~\cite{ijepa} and the idea
-of action-conditioned latent prediction from V-JEPA~2~\cite{vjepa}.
-Our inputs are proprioception and simulated pose. We train from scratch
-without images, pretrained weights or support labels.
+\lab{Feasibility failure}
+The \study{revision/CALIBRATION.md}{16 December pilot} failed its two-task screen. Perfect information induced no walking switches on either grid. Pushing had 88/256 and 91/256 switches but failed the specified fixed-plan check. In \study{revision/correction_window.md}{1B}, another 100\,ms created disjoint corrections on only two of 32 walking starts. The neighboring-history policy gained zero from access at that duration. We retain the original limit and the failed screen.
 
-\begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{../research/contact-jepa/architecture.pdf}
-\caption{The deployment path uses only the top row and stored prototypes.
-The target path sees disjoint future pose windows during fitting. An
-auxiliary next-window predictor shares the online pose encoder.}
-\end{figure}
+\section{Future protocol, inactive}
+\lab{Simulation first}
+Before any confirmation, a new prospective design would need a defensible decision with physically feasible alternatives and enough examples on both sides of the break-even threshold. It would have to lock a comparator, a meaningful utility margin, independent sampling units, multiplicity handling and a power calculation. No new test families have been assigned. A new task could not validate the current one retrospectively.
 
-\paragraph{Predicting residual motion.}
-For each observed gesture $g$ we have a packet $x$ comprising local
-position, yaw, uprightness and 31 motion features. Each of ten candidate
-continuations $a$ leads to three mean pose windows $y_{gak}$ of 0.20~s
-ending 1.10, 1.60 and 2.20~s from block start. We standardize each
-target coordinate separately for $(g,a,k)$ using fitting starts. This
-removes the typical motion of the command, leaving the model to predict
-deviations from that motion. Denote the residual by $\tilde y_{gak}$.
-The context encoder $C_\theta$ combines a shared pose encoder
-$E_\theta$, a sensor network and the gesture. A predictor $P_\phi$
-outputs three 16-dimensional embeddings per candidate:
-\[
- \hat z_{ak}=P_\phi(C_\theta(x,g),a)_k,\qquad
- z_{ak}=\operatorname{sg}\!\left[E_{\bar\theta}(\tilde y_{gak})\right],
- \qquad \bar\theta\leftarrow0.99\bar\theta+0.01\theta_E .
-\]
-Here $\operatorname{sg}$ stops gradients and $\theta_E$ denotes the
-online pose weights. The primary loss averages squared coordinate
-differences between $\hat z$ and $z$. During training, the same online
-pose encoder also predicts the next target embedding from each of the
-first two future windows via an auxiliary head. We add variance and
-off-diagonal covariance penalties to discourage collapse. Future
-windows never enter the deployed packet.
+\lab{Hardware scope}
+The earlier proposal for 60 fixed-continuation trials could characterize timing and variability. It cannot evaluate an adaptive selector and has not run. For scale only, a two-sided independent-proportions normal approximation at 5\% size and 80\% power, with success changing from 45\% to 55\%, gives about 390 trials per arm. This illustration does not power a paired or clustered robot study. No physical efficacy experiment or transfer claim is planned here.
 
-\paragraph{From predictions to actions.}
-The \href{https://github.com/CLMNTGQ/probe-or-step/blob/f3a023f429b29570b35b115aa02d55fe2db9d730/research/contact-jepa/protocol.md}{evaluation plan}
-kept the preceding route, observation budget and planner.
-Twelve fitting resets each yielded four support forks. We grouped
-their complete target banks into four prototypes by $k$-means.
-At execution the nearest prototype is chosen using only its slice for
-the observed gesture and the ten predicted continuations. Twelve other
-resets calibrate the resulting observation channel. All 24 contribute
-to empirical rewards. Neural prediction therefore ends at 2.20~s
-from block start. Planning to 13.2~s propagates a discrete belief.
-The direct model predicts standardized pose coordinates with the same
-inputs and downstream procedure. It uses 14,896 trainable parameters
-versus 18,976 for JEPA. An exploratory control holds the initial
-random target encoder fixed at the JEPA parameter count.
-
-\begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{../research/contact-jepa/comparison.pdf}
-\caption{A. Frozen linear readouts of predictions on 64 isolated
-starts, compared with using only the training mean for each gesture,
-action and window. B. Closed-loop utility on 24 fresh continuous
-starts. Points average three neural fits within start before bootstrap
-resampling. The linear and labelled controls each use one fit.
-Intervals are pointwise 95\% estimates conditional on training.}
-\end{figure}
-
-\paragraph{What the representation predicts.}
-The predicted embeddings had mean effective covariance rank 6.36
-of 16. At the final window, mean squared latent error was 0.490,
-rising to 0.668 when we shifted predictions by one action index and
-0.927 when we exchanged contact packets across supports within reset.
-A ridge readout fitted on calibration starts gave 6.81~mm position
-error versus 8.24~mm for the action mean. The corresponding direct
-readout gave 6.75~mm (JEPA minus direct $+0.059$~mm,
-$[-0.042,0.157]$). These isolated starts were used in earlier work.
-The readouts serve only to measure prediction quality.
-
-\paragraph{What the controller gains.}
-We paired 24 new resets with the previous support schedules, retaining
-all 16 decisions per run. Our primary contrast, full versus blind
-roll forecast with real feedback in both arms, was
-$+0.0027\ [-0.0114,0.0154]$ per block. The three fit differences
-were $-0.0085$, $+0.0062$ and $+0.0104$. On the old resets the
-first fit had given $+0.0172\ [0.0068,0.0276]$, illustrating the
-risk of relying on one familiar cohort. On fresh resets, JEPA scored
-below direct prediction by 0.0147 and below labelled Bayesian
-planning by 0.0312. Neither the difference from linear prediction
-nor that from the fixed target resolved a positive gain.
-All 1,152 full JEPA checkpoints met the original tolerance. The
-continuous error and roll cost still distinguish policies.
-
-\paragraph{When did the information affect behaviour?}
-At identical live priors, anticipating feedback added 99 rolls across
-the three fits and removed none. We replayed each event twice, once
-taking the blind forecast's walk and once keeping the roll while
-erasing its single observation update. Removing the measurement
-changed the immediate continuation once. The first action difference
-appeared one block later in 50 cases and two blocks later in 20.
-The remaining 28 had identical commands throughout the available
-window. Over at most six blocks, retaining the measurement gained
-$0.041\ [-0.082,0.192]$ in summed utility. Rolling versus the
-alternative walk gained $0.097\ [-0.070,0.262]$. We averaged events
-within each reset before resampling. These exploratory replays
-condition on the full policy having chosen an additional roll.
-
-\paragraph{Numerical control.}
-With simplex interpolation instead of nearest-grid values, only six
-of the 99 extra rolls persisted on the original priors. The interpolated
-controller chose seven extra rolls in total on those priors. In 144
-live runs with interpolation across all three fits and both arms,
-the full forecast added six rolls at its own visited priors, with
-utility difference $-0.0025\ [-0.0083,0.0031]$. Thus an observation
-can change later actions while its value remains unresolved. Counting
-diagnostic movements alone would substantially overstate the evidence
-for selective information seeking.
-
-\section{What does the world model contribute?}
-On the primary goal, rolling the latent state forward improved success
-by eight cases relative to reading the current embedding with matched
-geometry labels. On the second goal the gap was one case in 256.
-The same predictions could be reused for a different target, but the
-advantage of the transition depended on which terminal poses counted
-as success. The Bayesian reference matched or exceeded the latent
-planner on both goals. The body-roll development study sharpens the
-interpretation: the two supports were distinguishable from either roll,
-yet a fixed continuation already succeeded after positive roll on every
-development start. Even perfect identification offered no further success
-on that branch. A physical test of first-action planning should therefore
-include regimes requiring different continuations and compare against a
-reactive controller with the same observations and deadline.
-
-\paragraph{Representation and readout.}
-Changing the reader's training inputs can recover successful decisions
-without updating the encoder or transition model. The preferred reader
-combination varies by schedule and support. Training on predictions can
-also teach a reader to compensate for systematic errors in imagined
-states. Higher success therefore establishes a decision benefit for the
-tested selector; it does not establish improved dynamics fidelity.
-
-\paragraph{Adapting the world model at deployment.}
-We propose to freeze the encoder and transition weights and infer a
-low-dimensional dynamics context \(c\) from the onboard response to
-the first movement. Let \(h\) be the pre-action history, \(a\) the
-first command, and \(y\) its gyro and joint trace. A probabilistic
-observation head would support the update
-\[
-q(c\mid h,a,y)\propto p_\phi(y\mid h,a,c)\,q(c\mid h).
-\]
-The planner would then roll out each candidate continuation under
-this updated distribution and score the terminal pose and remaining
-time against goal \(g\). This is the robot equivalent of a diver
-testing the springboard: the measured response changes the forecast
-for the next movement. The same update applies after ordinary walking,
-so the probe must earn its time through a better downstream decision.
-The existing frozen RSSM experiment did not implement this explicit
-context update.
-
-\paragraph{Testing the adaptation mechanism.}
-Let \(U_g(h,a,y,b,c)\) denote the model's
-predicted success probability for continuation \(b\), with the deadline
-clock running from before \(a\). The proposed first-action score is
-\[
-V_g(a\mid h)=
-\mathbb E_{y\sim p_\phi(\cdot\mid h,a)}
-\left[\max_b \mathbb E_{c\sim q(\cdot\mid h,a,y)}
- U_g(h,a,y,b,c)\right].
-\]
-Here the predictive trace distribution marginalizes the pre-action
-context. The maximization occurs after the imagined observation,
-and the estimate is formed before the first command. To isolate
-context adaptation, compare the full planner with an intervention
-that keeps \(q(c\mid h)\) fixed while supplying both planners the same
-post-action pose estimate, clock and candidate commands. To isolate
-anticipation, compare the full planner with a reactive policy that
-uses the same context update only after a fixed first command.
-Use held-out sessions to test three links separately: prediction of
-the measured response, changes in the selected continuation, and
-realized goal success. A better response forecast with unchanged
-continuations would establish prediction improvement only. The
-first-action claim requires a prospective improvement over adaptive
-walking under the same deadline.
-
-\paragraph{Feasibility pilot.} MicroDuck will walk, turn and settle at a target on visually matched rigid and compliant supports. An external camera will score motion independently. The proposed pilot comprises five randomized blocks of two supports, two first movements and three fixed continuations, across at least three days. These 60 fixed-continuation trials will characterize reset noise, timing and signal utility. The pilot has fixed continuations; it cannot measure the success of the final adaptive policy. A useful stopping result would be that ordinary motion reveals the relevant dynamics as reliably as probing before a different continuation can matter.
-
-\paragraph{Confirmatory design.} Use development episodes to freeze policies, deadlines, tolerances, forecast bands and meaningful effect sizes. Lock held-out sessions and specimens before slicing trajectories. Record both forecasts on every run, then randomize the first branch within blocks. Estimate the observed gain within each prespecified forecast band using assignment-probability weighting when needed. Report uncertainty at the block and session level and separate branch probability scores. Compare the deployed selector prospectively with the strongest baseline chosen on validation. Set the hardware sample size from pilot variability; repeated scoring of an episode across goals does not increase the number of independent trials.
-
-\paragraph{Scope.}
-The analytic example isolates a tolerance effect. In MuJoCo, the change of
-sign arose when the forward-turn command and its scheduled stopping time
-changed together. This experiment cannot identify the effect of extra
-deadline slack alone. The 40 ms condition interpolates a single contact
-solver parameter between training settings. Ideal sensors, one supervised
-goal, one fit seed and a common warm-up limit extrapolation to other
-surfaces or robots. No hardware runs have been collected.
-
-\paragraph{Reproducibility.}
-The \href{https://github.com/CLMNTGQ/probe-or-step/tree/a8a6b1304dfd2c199a49c1bbbbfb4905ddde5b43/research/world-model-v1}{experiment archive}
-contains the frozen checkpoint, split design, sequence hashes and per-start
-forecasts, actions and outcomes for both menus. The
-\href{https://github.com/CLMNTGQ/probe-or-step/tree/a8a6b1304dfd2c199a49c1bbbbfb4905ddde5b43/research/microduck-sim}{first simulation archive}
-includes the paired rollout records and the pinned robot and walking policy.
-Offline forecasts use only observations available at the corresponding
-decision. Onboard inference latency remains unmeasured.
-
-\begin{thebibliography}{9}
-\bibitem{ijepa} M. Assran et al. \href{https://arxiv.org/abs/2301.08243}{Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture}. 2023.
-\bibitem{vjepa} M. Assran et al. \href{https://arxiv.org/abs/2506.09985}{V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning}. 2025.
-\bibitem{dfp} A. Dosovitskiy and V. Koltun. \href{https://openreview.net/forum?id=rJLS7qKel}{Learning to Act by Predicting the Future}. ICLR, 2017.
-\bibitem{dreamer} D. Hafner et al. \href{https://doi.org/10.1038/s41586-025-08744-2}{Mastering diverse control tasks through world models}. Nature, 2025.
-\bibitem{dual} E. D. Klenske and P. Hennig. \href{https://jmlr.org/papers/v17/15-162.html}{Dual Control for Approximate Bayesian Reinforcement Learning}. JMLR, 2016.
-\bibitem{liang} J. Liang, S. Saxena and O. Kroemer. \href{https://roboticsproceedings.org/rss16/p085.html}{Learning Active Task-Oriented Exploration Policies for Bridging the Sim-to-Real Gap}. RSS, 2020.
-\bibitem{aoyama} M. Y. Aoyama, J. Moura, J. Del Aguila Ferrandis and S. Vijayakumar. \href{https://proceedings.mlr.press/v305/aoyama25a.html}{Poke and Strike: Learning Task-Informed Exploration Policies}. CoRL, 2025.
-\bibitem{spi} N. Sobanbabu, G. He, T. He, Y. Yang and G. Shi. \href{https://proceedings.mlr.press/v305/sobanbabu25a.html}{Sampling-based System Identification with Active Exploration for Legged Sim2Real Learning}. CoRL, 2025.
-\end{thebibliography}
+\Companion{https://github.com/CLMNTGQ/probe-or-step/blob/main/nextstep.md}{Decision record and next steps}{The current result is a simulation benchmark. The historical tests keep their original decision criteria.}
 \end{document}

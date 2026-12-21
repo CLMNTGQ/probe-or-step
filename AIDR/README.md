@@ -28,6 +28,7 @@ This register covers model choices, observations, learning objectives, metrics a
 | [AIDR-0020](0020-retain-the-failed-command-calibration-screen.md) | Retain the failed command-calibration screen | Accepted |
 | [AIDR-0021](0021-study-the-time-remaining-for-correction.md) | Study the time remaining for correction | Accepted |
 | [AIDR-0022](0022-keep-measurement-purchase-separate-from-a-longer-turn.md) | Keep measurement purchase separate from a longer turn | Accepted |
+| [AIDR-0023](0023-audit-net-gain-against-masked-and-fixed-controls.md) | Audit net gain against masked and fixed controls | Accepted |
 
 ## Add a decision
 

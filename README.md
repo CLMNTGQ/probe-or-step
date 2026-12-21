@@ -1,20 +1,22 @@
 # Probe-or-Step
 
-**[Read the paper (PDF)](paper/main.pdf)** · *When Is an Exploratory Step Worth Taking?*
+**[Read the paper (PDF)](paper/main.pdf) · Study 02 · When Is an Exploratory Step Worth Taking?**<br>
+**Question.** Before moving, can a robot predict whether testing the floor will repay its cost?<br>
+**Method.** Check net gain Δ, packet value and regret on an exact binary task and paired MicroDuck simulations in MuJoCo.<br>
+**Result.** At a five-point cost, predicted gain averaged −7.19 points and observed gain −7.61. The arc beat forward motion in 62 of 144 settings and a fitted fixed command in **none**.<br>
+**Limit.** Only 32 evaluation families were reused across the grid. No untouched confirmation or hardware trial was run.
 
-MicroDuck can walk toward its goal or first pivot to test the ground. Can a world model predict **when the information from that pivot is worth the time it costs**?
+| Same reset | Forward after 1.2 s | Exploratory arc after 1.2 s |
+| --- | --- | --- |
+| ![Initial state in MuJoCo](paper/figures/start.jpg) | ![Forward motion](paper/figures/forward.jpg) | ![Exploratory arc](paper/figures/arc.jpg) |
 
-We replay alternative moves from identical starting states in MuJoCo and study simulated pushing separately. We measure whether feedback improves the next action and whether anticipating that benefit changes the first action.
+**Why the distinction matters.** Even on identical tiles an arc can improve the final position. Masking the packet while keeping the movement fixed isolates what the reading adds. At the reference price, a rule using only the goal and tolerance reproduces all 720 first choices.
 
-**Paper result.** In 256 paired comparisons on one walking task, feedback increased the number of successes **from 221 to 247**. All 26 additional successes came from better follow-up actions. Anticipating feedback never changed the first move in this experiment.
+[Reproduce](sweep/README.md) · [Calibration plot](paper/figures/calibration.pdf) · [Results by price](sweep/results/summary.csv) · [Historical studies and failed pilots](paper/appendix.md)
 
-![MuJoCo replay of MicroDuck walking directly and pivoting first. Both branches start from the same state and execute the same subsequent turn and hold.](research/microduck-sim/mujoco-replay.jpg)
+**[Study 01 · Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/paper/main.pdf)** predicts the effect of a floor change before the first crossing. We share its simulation bank and evaluate the decision independently.
 
-**Follow-up.** With [100 ms more time to correct](revision/correction_window.md), a probe revealed which turn would work in 2 of 32 starts. The controller using sensor history missed both opportunities.
-
-**Companion paper · Study 1.** [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/paper/main.pdf) asks what a robot can predict from past experience before trying a new combination of payload and floor.
-
-[Reproduce the walking result](research/geometry-probe/README.md#reproduce) · [Further experiments](revision/README.md) · [Paper source](paper/main.tex) · [Next steps](nextstep.md)
+[Paper source](paper/main.tex) · [Future protocol and limits](nextstep.md) · [Research archive](revision/README.md)
 
 <details>
 <summary>Research notes and credits</summary>

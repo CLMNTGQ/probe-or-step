@@ -145,3 +145,13 @@ The user requested 1A and 1B. The [prospective 1B amendment](https://github.com/
 With free waiting, the paired planner switches on 0/32 under the original duration and 1/32 or 2/32 with the extension. The four-neighbor rule gains zero at 1.3 s. The literal zero-opportunity stopping rule is not met. The prior two-task failure stands.
 
 **Review before 2B.** Retain A1. No selector training, test allocation, protocol freeze, manuscript change, rating increase, external release or further timing search.
+
+## 2026-12-21 · Development benchmark · Pre-action calibration
+
+The requested paper revision keeps the [historical studies](../paper/appendix.md) and their failed comparisons. [A1](A1.md) remains its own draft primary. The shared [design](https://github.com/CLMNTGQ/probe-or-step/commit/c84a85ab2effe4be432a15f3c1e5901ae7c41bec) preceded the sweep. The [code and results](https://github.com/CLMNTGQ/probe-or-step/commit/7a82020850a7d457ff0770d370a6ea7042393637) reuse 16 lookup families and 32 evaluation families with two reset draws. The exact toy passed all 180 rational cases. The new integrated experiment is development only. No Study 01 forecast entered the lookup.
+
+At the five-point fee, mean predicted and observed gains were −7.19 and −7.61 points. The arc beat forward in 62/144 settings and the fitted fixed command in 0/144. No joint candidate qualified across 576 cells. In the [post hoc coarsening check](../sweep/results/coarsening.csv), removing regime dependence from the first gain estimate changed zero of 720 choices at that price. It increased mean absolute error. This check is descriptive. All older pilot failures remain visible.
+
+Both repositories reproduce the same physical and joint tables. The Study 02 wrapper independently reproduced families 256 and 351. Three manuscript views use family 320 and verify the two sensor packets. References were checked against the [primary records](../sweep/REFERENCES.md). See the [decision and remaining work](../nextstep.md).
+
+**Stop before confirmation.** No primary change, test allocation, transfer training, registration, hardware exercise, external submission or rating increase.
