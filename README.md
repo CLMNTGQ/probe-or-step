@@ -1,5 +1,13 @@
 # Probe or Step
 
+**Physical memory and action · Study 02 of 02**
+
+[Next steps](nextstep.md) · [Architecture decisions](ADR/README.md) · [AI decisions](AIDR/README.md) · [Paper and build](paper/README.md) · [Study 01 · Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/paper/main.pdf)
+
+Begin with what can be forecast before trying the target pair. Then ask whether acquiring a reading changes the action enough to repay its cost. This paper uses its own controllers. The series order is conceptual.
+
+The [12 December manuscript](paper/main.pdf) and [later development journal](revision/JOURNAL.md) cover different stages. The [16 December calibration pilot](revision/CALIBRATION.md) missed the full feasibility screen on both tasks. [A1](revision/A1.md) remains the draft primary for a fixed-motion measurement purchase. The movement question remains exploratory.
+
 **When Is an Exploratory Step Worth Taking? Memory and Information Value in Locomotion and Pushing**
 
 **[Neural contact JEPA](research/contact-jepa/README.md)** An action-conditioned neural model predicts three future motion embeddings. On 24 fresh MicroDuck starts, forecasting roll feedback changed decisions without a clear utility gain. [Architecture](research/contact-jepa/architecture.pdf) · [Paired evidence](research/contact-jepa/comparison.pdf) · [Manuscript §16](paper/main.pdf)

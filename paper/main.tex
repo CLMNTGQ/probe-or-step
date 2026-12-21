@@ -1,15 +1,13 @@
-% Build from paper/ with tectonic main.tex or latexmk -pdf main.tex
-\documentclass[11pt]{article}
-\usepackage[margin=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,graphicx,pgfplots,hyperref}
+% Run pdflatex twice from paper/. The original study is dated 12 December 2026.
+\documentclass[10pt,a4paper]{article}
+\usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
-\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal}
-\title{When Is an Exploratory Step Worth Taking?\\Memory and Information Value in Locomotion and Pushing}
-\author{Working manuscript}
-\date{12 December 2026}
+\usepackage{series}
+\SeriesSetup{02}{Probe-or-Step}{The value of a measurement}{12 December 2026}{When Is an Exploratory Step Worth Taking?}
 \begin{document}
-\maketitle
-\begin{abstract}
+\PaperTitle{When Is an Exploratory Step\\Worth Taking?}{Memory and information value in simulated locomotion and pushing}
+\Companion{\PhysicalPaper}{Study 01\enspace / \enspace Physical-JEPA}{What can a robot predict before it tries a new combination of load and floor? Here we ask when a fresh reading changes the action enough to repay its cost.}
+\begin{StudyAbstract}
 A controller can benefit from memory while gaining little by making
 a special movement to collect information. We test this distinction
 using paired interventions on feedback and first-action forecasts.
@@ -32,7 +30,8 @@ roll feedback changed actions but gave no clear utility gain
 ($+0.0027$ per block, $[-0.0114,0.0154]$). Across
 these simulations, we find evidence for the value of history and
 limits on attributing successful first movements to information seeking.
-\end{abstract}
+\end{StudyAbstract}
+\captext{\textbf{Reading note.} This paper retains the 12 December study. The \href{https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/CALIBRATION.md}{16 December calibration pilot} failed the full feasibility screen on both tasks. The companion study uses a separate model and evaluation population.}
 
 \section{Introduction}
 Suppose a robot needs to turn and stop inside a marked region. A short pivot could reveal how its feet respond to the floor. The same pivot spends time and changes the robot's pose. Even a perfectly informative sensor can therefore make probing a poor first decision. Conversely, observing ordinary walking might resolve the uncertainty before the robot needs to turn. A fair assessment must let the direct controller adapt as it walks.

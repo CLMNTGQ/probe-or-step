@@ -21,4 +21,4 @@
 | Which conclusions survive the audit? | [Audit](AUDIT.md) · [Claim ledger](claims.csv) · [Literature](PHASE2.md) |
 | What is still pending? | [Journal](JOURNAL.md) · [Protocol history](protocol.md) · [Seed exclusions](SEEDS.md) · [Scorecard](SCORECARD.md) |
 
-The study remains in simulation. The protocol is unfrozen and the original manuscript is unchanged.
+The study remains in simulation. The protocol is unfrozen. The [companion layout](../paper/README.md) preserves the scientific content of the original manuscript. See the [joint development plan](../nextstep.md), [architecture records](../ADR/README.md) and [AI records](../AIDR/README.md).

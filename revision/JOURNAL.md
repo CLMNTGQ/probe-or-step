@@ -129,3 +129,9 @@ On previously exposed development data, 69,120 original validation masks and 576
 The user requested continuation. [Design before collection](https://github.com/CLMNTGQ/probe-or-step/commit/2ffbac9c3f9a4e075eab2ed2e081fd676f23a8d5) · [Results and controls](CALIBRATION.md) · [Tables](CALIBRATION_TABLES.md). The fine menus include 31,104 walking branches and 419,328 pushing outcomes. The paired planner switches on 0/32 walking starts on both grids and 88/256 and 91/256 pushing objects. Both tasks fail the full screen. All five outputs matched on archive replay. Public direct state conditioning is post hoc and does not replace the failed fixed-plan comparison.
 
 **STOP for review.** Preserve A1. No transfer training, primary change, test allocation, protocol freeze, manuscript change or rating increase.
+
+## 2026-12-21 · Companion papers and decision records
+
+The requested [joint plan](../nextstep.md), [architecture decisions](../ADR/README.md) and [AI decisions](../AIDR/README.md) separate forecast fidelity, measurement purchase and movement selection. The two manuscripts now use the same local LaTeX style and reciprocal links. Study numbers indicate reading order. The [prior manuscript](https://github.com/CLMNTGQ/probe-or-step/blob/4a4796e710e795c8fb3599c0a7a5bb3cfc6e6acb/paper/main.pdf) retains its original layout. The new reading note identifies the later failed screen. The abstract, scientific sections, equations, figures and references are preserved.
+
+The development review remains open. A1 is still the draft primary. The proposed forecast interface and correction-time diagnostic remain proposals. No data collection, training, test allocation, protocol freeze, score changes or external release accompanied this documentation work.
