@@ -14,7 +14,9 @@
 
 [Reproduce](sweep/README.md) · [Calibration plot](paper/figures/calibration.pdf) · [Results by price](sweep/results/summary.csv) · [Historical studies and failed pilots](paper/appendix.md)
 
-**[Study 01 · Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/paper/main.pdf)** predicts the effect of a floor change before the first crossing. We share its simulation bank and evaluate the decision independently.
+**[Study 01 · Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA)** predicts the effect of a floor change before the first crossing. We share its simulation bank and evaluate the decision independently. [Read the paper (PDF)](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/paper/main.pdf)
+
+**[Démiurge](https://github.com/CLMNTGQ/Demiurge)** is the shared MuJoCo simulator for the next experiments. Its [plate with mechanical memory](https://github.com/CLMNTGQ/Demiurge/blob/main/docs/MicroDuck-Specification.pdf) has been tested in isolation. The results above use the original two-tile setup.
 
 [Paper source](paper/main.tex) · [Future protocol and limits](nextstep.md) · [Research archive](revision/README.md)
 
