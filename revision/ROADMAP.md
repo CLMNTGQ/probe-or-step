@@ -1,68 +1,68 @@
-# Quand faut-il obtenir la mesure avant le prochain mouvement ?
+# When should the robot obtain a measurement before its next move?
 
-Plan de travail proposé le 12 décembre 2026 à partir de main, commit 6e76ade. Phase 3, développement en simulation. Ce plan conserve la question de l'accès anticipé. La comparaison confirmatoire reste à approuver. Les jalons sont ordonnés par dépendance. Chaque lot peut conduire à un arrêt.
+**Proposed work plan · 12 December 2026 · Phase 3, simulation development.** This plan starts from `main` at commit `6e76ade`. It keeps the question of early access open. The confirmatory comparison still requires approval. The stages follow their dependencies, and each can end the investigation.
 
-## Décision de recherche
+## Research question
 
-Sur une famille de trajectoires jamais calibrée, un contrôleur qui simule les corrections futures décide-t-il mieux de payer pour une mesure immédiate qu'un contrôleur qui prédit directement le bénéfice de cet achat à partir des mêmes données ?
+On a family of trajectories with no prior calibration, does a controller that simulates future corrections make better decisions about paying for an immediate measurement than a controller that predicts the benefit directly from the same data?
 
-Le [dernier essai](https://github.com/CLMNTGQ/probe-or-step/blob/6e76ade5794559afbc19edfb51f9d092b4262503/revision/RECOVERY.md) borne le gain d'une table rétrospective sur la règle de distance à 0,773 point en marche et 0,481 point en poussée. Cette limite vaut sur la banque existante, pour les mêmes informations publiques et les mêmes contrôleurs après le choix. Elle ne s'applique pas à un signal différent pour chaque contact. Le modèle envisagé doit exploiter une variation physique observable qui manque à la table.
+The [latest experiment](https://github.com/CLMNTGQ/probe-or-step/blob/6e76ade5794559afbc19edfb51f9d092b4262503/revision/RECOVERY.md) bounds the improvement of a retrospective lookup table over the distance rule at 0.773 points for walking and 0.481 points for pushing. This bound applies to the existing bank, public inputs and downstream controllers. A signal that varies with each contact falls outside its scope. The proposed model would need to exploit observable physical variation missing from the table.
 
-## Lot 1 — Vérifier l'information disponible avant achat
+## Stage 1 · Check what the robot knows before it pays
 
-**Livrable proposé** — Spécification du signal, des délais et des données autorisées, puis un petit jeu de traces appariées.
+**Proposed deliverable.** Specify the signal, delays and permissible inputs, then produce a small set of paired traces.
 
-- Repartir des archives pour contrôler le code et définir les témoins. Les résumés RMS seuls ne permettent pas de reconstruire les préfixes temporels. Pour la marche, enregistrer de nouvelles traces brutes de développement. Pour la poussée, définir une observation pendant l'impulsion, puis une observation de décélération ou de glissement disponible plus tard.
-- Construire le signal gratuit avec un préfixe causal de l'historique de commandes, vitesses et contacts. Utiliser comme mesure précise une estimation issue d'un traitement plus complet d'informations **déjà acquises** au moment du choix. Si une donnée n'existe physiquement que plus tard, l'exclure de l'option immédiate. Décrire le prix comme hypothétique tant que son coût matériel n'a pas été mesuré.
-- Apparier le mouvement initial, les bruits et la mesure précise entre livraison immédiate et livraison différée. Après révélation, autoriser les politiques à diverger. Aucun accès aux états cachés, fichiers, identifiants de simulation ou observations futures.
-- Décrire les familles physiques avant examen des performances. Pour la marche, croiser la réponse du contact et le délai d'actionnement. Pour la poussée, croiser masse, friction et distance de freinage disponible. Introduire les innovations une à une. Éviter qu'une combinaison soit déductible d'un identifiant.
-- Comparer un signal nul, le préfixe réel, un préfixe permuté à contexte identique et le paquet complet. Le signal gratuit n'est utile que s'il améliore la décision sur des départs indépendants. Une classification correcte du support ne garantit pas cet effet.
+- Use the archives to check the code and define controls. RMS summaries alone cannot reconstruct a time series. Record new raw development traces for walking. For pushing, define an observation during the impulse and a later observation of deceleration or slip.
+- Build the free signal from a causal prefix of commands, velocities and contacts. Derive the precise measurement by processing information **already acquired** at decision time in more detail. Exclude anything that only becomes physically available later from the immediate option. Treat the price as hypothetical until the hardware cost has been measured.
+- Match the initial motion, noise and precise measurement across immediate and delayed delivery. Allow policies to diverge after disclosure. Exclude hidden states, files, simulation identifiers and future observations.
+- Describe physical families before examining performance. Cross contact response with actuation delay for walking. Cross mass, friction and available braking distance for pushing. Introduce each change separately and ensure identifiers cannot reveal a combination.
+- Compare a null signal, the real prefix, a prefix shuffled within the same context and the full packet. The free signal is useful only if it improves decisions on independent starts. Accurate support classification alone cannot establish that improvement.
 
-**Arrêt** — Si le préfixe révèle déjà toute l'information utile, mesurer le bénéfice résiduel. S'il ne dit rien sur la correction future, conserver ce résultat. Ne pas injecter du bruit en cherchant le niveau qui avantage un réseau.
+**Stopping rule.** If the prefix already reveals all useful information, measure the remaining benefit. If it says nothing about the future correction, retain that finding. Do not tune added noise to favor a network.
 
-## Lot 2 — Mesurer la marge exploitable avant le JEPA
+## Stage 2 · Measure the room for improvement before training a JEPA
 
-**Livrable proposé** — Tableau des gains, par tâche et famille de trajectoires, avec scénarios impossibles et échecs compris.
+**Proposed deliverable.** Tabulate gains by task and trajectory family. Include infeasible scenarios and failures.
 
-Conserver pour la première étude les trois commandes, les deux délais, le prix de 0,05 et les droits de correction du dernier essai. Fixer un contrôleur de continuation commun. Rejouer chaque départ avec et sans accès immédiat. Pour une même histoire, la cible appariée est la différence de réussite moins le prix. Elle peut être négative.
+For the first study, retain the previous experiment’s three commands, two delays, price of 0.05 and permitted corrections. Fix a common continuation controller. Replay each start with and without immediate access. For the same history, the paired target is the difference in success minus the price. It can be negative.
 
-Distinguer trois niveaux de preuve.
+Distinguish three levels of evidence.
 
-1. Un oracle connaissant l'état physique estime une marge privilégiée. Un choix par trajectoire qui voit les deux issues réalisées est encore plus optimiste. Aucune de ces références n'est déployable.
-2. Une règle de distance, un seuil selon le délai et les corrections, un filtre bayésien avec dynamique ajustée et un prédicteur direct reçoivent les mêmes informations déployables. Évaluer les ajustements sur des familles distinctes de celles qui servent à les apprendre.
-3. Un petit planificateur de référence avec les équations de simulation estime ce que pourrait apporter un modèle précis. Il ne voit pas le véritable état caché du départ évalué. Il raisonne sur une distribution d'hypothèses et respecte la date de révélation. Son accès aux équations est un privilège à signaler.
+1. An oracle that knows the physical state estimates the potential gain with privileged access. A per-trajectory selector that sees both realized outcomes is even more optimistic. Neither is deployable.
+2. Give the same deployable information to a distance rule, a threshold based on delay and remaining corrections, a Bayesian filter with fitted dynamics and a direct predictor. Evaluate them on families disjoint from those used for fitting.
+3. A small reference planner with the simulation equations estimates the contribution of an accurate model. It must reason over a distribution of hypotheses without seeing the true hidden state of the evaluated start. Disclose its privileged access to the equations.
 
-Rapporter séparément les résultats sur configurations familières, compositions inédites de facteurs connus et paramètres physiques hors plage. La première cible de transfert est la composition inédite. Ne pas mélanger ces catégories. Comparer les règles sur les mêmes départs, y compris les situations où attendre est préférable.
+Report familiar settings, unseen combinations of known factors and out-of-range physical parameters separately. Unseen combinations are the first transfer target. Compare rules on the same starts, including those where waiting is preferable.
 
-**Décision proposée** — Le seuil de travail reste un point de réussite nette. Avant un entraînement lourd, demander une marge d'au moins un point du planificateur de référence sur la meilleure règle simple retenue sur une partition indépendante, avec borne descriptive inférieure positive sur chacune des deux tâches. Exiger aussi un avantage observable sur la tête directe. Si l'estimation reste trop imprécise, revoir le dimensionnement avant toute décision. Si les références simples saturent à nouveau, documenter où elles suffisent.
+**Proposed decision.** Retain a working threshold of one point of net success. Before expensive training, require a reference planner advantage of at least one point over the best simple rule selected on an independent split, with a positive descriptive lower bound on each task. Also require an observable advantage over the direct head. If the estimate is too imprecise, revisit sample size before deciding. If simple baselines again reach the ceiling, document where they suffice.
 
-## Lot 3 — Isoler la contribution de la simulation latente
+## Stage 3 · Isolate the contribution of latent rollouts
 
-**Livrable proposé** — Prototype à encodeur partagé et rapport d'ablation.
+**Proposed deliverable.** Build a shared-encoder prototype and report ablations.
 
-| Variante | Ce qu'elle permet d'isoler |
-|---|---|
-| Encodeur et tête directe du gain | Décision accessible sans simuler les commandes futures |
-| Même encodeur et dynamique latente à une étape | Apport de la prédiction locale |
-| Même encodeur et simulation de plusieurs commandes | Apport de l'anticipation des corrections |
-| Filtre physique bayésien et prédiction directe des états | Possibilité de faire aussi bien avec un modèle plus simple |
+| Variant | What it tests |
+| --- | --- |
+| Encoder with a direct gain head | How well the robot can decide without simulating future commands |
+| Same encoder with one-step latent dynamics | Contribution of local prediction |
+| Same encoder with rollouts over several commands | Contribution of anticipating corrections |
+| Bayesian physical filter and direct state prediction | Whether a simpler model can match the result |
 
-Employer les mêmes exemples, étiquettes, objectifs annoncés et budgets de calcul. La tête directe reçoit aussi la séquence des contraintes futures. Entraîner un prédicteur autonome pour vérifier que l'encodeur partagé ne pénalise pas artificiellement cette référence. Conserver les références récurrentes, RMA, gain d'information, toujours payer et toujours attendre pour le bilan.
+Use the same examples, labels, announced goals and compute budgets. Give the direct head the future constraint sequence as well. Train a standalone predictor to check whether the shared encoder disadvantages this baseline. Include recurrent policies, RMA, information gain, always pay and always wait in the final comparison.
 
-Simuler deux calendriers avec les mêmes hypothèses physiques. Empêcher toute commande de dépendre d'une information encore cachée. Tester d'abord les horizons un, deux et trois sur le même problème. Allonger ensuite à quatre et huit sur un banc distinct si le premier résultat le justifie. Mesurer coût et latence, et vérifier que permuter les futurs entre contextes comparables supprime bien un éventuel avantage attribué à leur anticipation.
+Simulate the two delivery schedules under the same physical hypotheses. No command may depend on information that remains hidden. First test horizons of one, two and three on the same problem. Extend to four and eight on a separate bench only if the initial result warrants it. Measure cost and latency. If anticipating future outcomes seems beneficial, verify that shuffling futures among comparable contexts removes that benefit.
 
-**Arrêt** — Une meilleure prédiction de pose seule ne suffit pas. Si la tête directe fait aussi bien à moindre coût, la recommander. Si le réseau gagne uniquement sur les cas calibrés, limiter la conclusion à ces cas.
+**Stopping rule.** Better pose prediction alone is insufficient. Recommend the direct head if it matches performance at a lower cost. If the network wins only in calibrated cases, limit the conclusion to those cases.
 
-## Lot 4 — Préparer une validation indépendante
+## Stage 4 · Prepare independent validation
 
-**Livrable proposé** — Proposition de protocole révisé, note de puissance et rapport de faisabilité. Arrêt pour validation humaine.
+**Proposed deliverable.** Draft a revised protocol, a power analysis and a feasibility report. Stop for human review.
 
-- Comparaison principale candidate, soumise à accord explicite avant tout remplacement de la comparaison A1 existante — simulation latente contre tête directe appariée, sur des compositions jamais calibrées.
-- Métrique — différence de réussite nette, avec le même prix de mesure et un plafond de latence commun. Les deux tâches doivent réussir séparément. Pour conclure à un effet positif, la borne inférieure doit dépasser zéro. Pour établir une utilité pratique, cette même borne doit dépasser la marge retenue. Dans ce dernier cas, dimensionner sous une hypothèse de gain strictement supérieure à la marge.
-- Recalculer la puissance conjointe visée d'au moins 80 % avec la règle finale, en variant les familles physiques, les états initiaux et les entraînements. L'ancien effectif ne se transpose pas. Prévoir au minimum cinq entraînements indépendants et viser seize si le coût le permet. Corriger les comparaisons secondaires et publier les résultats nuls.
-- Réconcilier l'inventaire des graines déjà utilisées et les exécutions externes avant toute réservation de test. Séparer familles de conception, calibration, validation de développement et test. Ne pas ouvrir les résultats de test pendant la conception.
-- Avant le gel, fournir une estimation de coût à partir d'un court chronométrage. Accord séparé avant tout calcul payant ou de plus de 24 heures.
+- The candidate primary comparison is latent rollouts versus the matched direct head on previously uncalibrated combinations. Replacing the existing A1 comparison requires explicit approval.
+- Measure the difference in net success under the same measurement price and latency cap. Each task must pass separately. The lower bound must exceed zero to establish a positive effect and the chosen margin to establish practical value. In the latter case, size the study under an anticipated gain strictly above that margin.
+- Recalculate the target joint power of at least 80% using the final decision rule, varying physical families, initial states and training runs. The previous sample size does not carry over. Plan at least five independent fits and aim for sixteen if affordable. Correct secondary comparisons and publish null results.
+- Reconcile the inventory of used seeds and external runs before reserving any test data. Separate design, calibration, development validation and test families. Keep test outcomes closed during design.
+- Estimate costs from a short timing run before freezing the design. Paid computation or a run longer than 24 hours requires separate approval.
 
-## Ordre de livraison
+## Delivery order
 
-La prochaine action proposée est le lot 1. Commencer par la poussée pour vérifier les dates d'accès et le calcul des décisions, puis enregistrer les trajectoires MicroDuck avec les mêmes contrôles. Le premier point de décision scientifique arrive à la fin du lot 2. Le gel, le test unique, la réécriture, la reproduction indépendante et la relecture restent ultérieurs. Les précédents résultats défavorables restent archivés.
+The proposed next step is Stage 1. Start with pushing to check when information becomes available and how decisions are calculated. Then record MicroDuck trajectories under the same controls. The first scientific decision comes at the end of Stage 2. A protocol freeze, a single test run, rewriting, independent reproduction and review would follow later. Preserve previous unfavorable results in the archive.

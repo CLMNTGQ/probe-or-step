@@ -1,77 +1,84 @@
-# Jusqu’à quand une mesure peut-elle encore changer l’issue ?
+# How late can a measurement still change the outcome?
 
-**Proposition du 12 décembre 2026 · Simulation · À discuter.** A1 reste la question validée. Aucun changement de critère principal, gel, collecte ou choix de graine.
+**Proposal for discussion · 12 December 2026 · Simulation.** A1 remains the approved question. The primary criterion is unchanged. No protocol freeze, data collection or seed selection has taken place.
 
-## Décision de conception
+## Design decision
 
-Le robot dispose d'une estimation rapide et gratuite. Il peut payer pour obtenir immédiatement une mesure plus précise qui sera disponible gratuitement après un délai connu. Peut-il anticiper, avant de la voir et sans recalibrage sur la nouvelle tâche, si attendre lui fera perdre une possibilité de correction ?
+The robot has a quick estimate at no cost. It can pay for immediate access to a more precise measurement that will become free after a known delay. Before seeing the measurement, can it predict whether waiting will cost it an opportunity to correct its movement, without recalibrating on the new task?
 
-Le prix de cet accès anticipé est une pénalité expérimentale. La latence et le coût d'un traitement embarqué restent à mesurer sur matériel. Cette intervention diffère de la version initiale d'A1 où le paquet pouvait être perdu définitivement. Garder cette version comme témoin.
+The price of early access is an experimental penalty. The latency and cost of onboard processing remain to be measured on hardware. In the initial A1 design the packet could be lost permanently. Retain that version as a control.
 
-Dans [l'expérience sur les continuations](MENUS.md), le gain moyen du calcul bayésien sur le gain d'information calibré par paire avoisine 0,016 point dans chaque tâche. Une seule paire de poussée sur 21 est viable selon le filtre proposé. Une calibration locale peut absorber presque toute la structure utile. Les prédicteurs ont appris des issues terminales de commandes connues. Il reste à isoler la contribution de la simulation de plusieurs actions successives.
+In the [continuation experiment](MENUS.md), the mean advantage of Bayesian computation over information gain calibrated per pair was about 0.016 points in each task. Only one of 21 pushing pairs passed the proposed feasibility screen. Local calibration can capture almost all the useful structure. The predictors learned terminal outcomes for familiar commands. The contribution of simulating several successive actions remains to be isolated.
 
-## 1. Construire deux futurs pour un même passé
+## 1. Construct two futures from the same past
 
-Enregistrer une seule fois la séquence de contact initiale et le paquet précis. Cloner le simulateur, les actionneurs, la mémoire et les bruits exogènes. Associer plusieurs plans de tâches au même état. À l'instant de l'achat, toutes les politiques voient l'historique rapide, les commandes disponibles, la géométrie, le délai de livraison, le prix et les objectifs annoncés. Aucune ne voit la mesure précise, le vrai support, une étiquette de récupérabilité ou le futur tirage aléatoire.
+Record the initial contact sequence and the precise packet once. Clone the simulator, actuator states, memory and exogenous noise. Assign several task plans to the same state. At purchase time, all policies see the fast observation history, available commands, geometry, delivery delay, price and announced goals. Withhold the precise measurement, true support, recoverability labels and future random draws from every policy.
 
-| Tâche | Correction encore possible | Correction devenue trop tardive |
-|---|---|---|
-| MicroDuck sous MuJoCo | Après le même premier appui, le trajet laisse plusieurs appuis pour corriger l'orientation avant la cible. | Une porte intermédiaire impose de préparer le virage avant la prochaine mise à jour précise. |
-| Objet glissant | Après la même première impulsion, plusieurs contacts permettent de freiner ou de dévier avant la cible. | Une contrainte de passage ou de freinage impose de préparer la correction plus tôt. |
+| Task | A correction remains possible | A correction would come too late |
+| --- | --- | --- |
+| MicroDuck in MuJoCo | After the same first footfall, several more steps remain to adjust heading before reaching the target. | An intermediate gate requires preparing the turn before the next precise update. |
+| Sliding object | After the same initial impulse, further contacts can slow or redirect the object before it reaches the target. | A passage or braking constraint requires preparing the correction sooner. |
 
-Conserver le même nombre de décisions, le même temps total, le même ensemble initial de commandes et le même mécanisme d'observation. Croiser géométries, délais et contraintes. Inclure des configurations de même largeur, délai et distance où les dynamiques changent la bonne décision. Comparer à une règle fondée sur le seul temps restant avant le passage. Une consigne qui révèle directement la bonne réponse invalide l'interprétation.
+Keep the number of decisions, total time, initial command set and observation process fixed. Cross geometries, delays and constraints. Include settings where different dynamics change the correct decision at the same width, delay and distance. Compare with a rule that uses only the time left before the crossing. An instruction that directly reveals the correct answer invalidates the interpretation.
 
-Le premier essai utilise des commandes communes et des enchaînements inédits. Ensuite seulement, isoler une amplitude nouvelle, une propriété physique nouvelle puis un changement d'objectif annoncé en cours d'épisode. Si le futur objectif est inconnu, fournir la même distribution à tous. Ne jamais montrer à un modèle son issue réalisée avant l'annonce.
+Start with familiar commands in unseen sequences. Then isolate, in order, a new amplitude, a new physical property and a change of goal announced during the episode. If the future goal is unknown, give every model the same distribution. Never reveal the realized goal before the announcement.
 
-## 2. Mesurer ce qui disparaît quand on attend
+## 2. Measure what waiting costs
 
-Soit V(d) la meilleure espérance de réussite sans prix, lorsque le même paquet enregistré au départ est révélé juste avant la décision d. Toutes les autres observations suivent la même règle. V(∞) correspond à l'absence de révélation. Sous mémoire parfaite et droits d'action identiques, une politique informée plus tôt peut ignorer le paquet jusqu'à la date tardive. Ainsi V(d) ≥ V(d+1). Cette propriété concerne l'optimum. Un contrôleur appris et imparfait peut violer cet ordre. Afficher alors ses valeurs brutes.
+Let $V(d)$ be the highest expected success before fees when the same packet recorded at the start is revealed immediately before decision $d$. Keep the rule for all other observations fixed. Write $V(\infty)$ for the case where the packet is never revealed. With perfect memory and identical action rights, a policy that learns the information earlier can ignore it until the later delivery time. Thus $V(d)\geq V(d+1)$. This ordering holds at the optimum. If an imperfect learned controller violates it, report its raw values.
 
-**G(D) = V(0) − V(D) = Σ de d = 0 à D−1 [V(d) − V(d+1)].**
+$$
+G(D)=V(0)-V(D)=\sum_{d=0}^{D-1}\big[V(d)-V(d+1)\big].
+$$
 
-Chaque différence localise le coût d'un délai supplémentaire. Payer si G(D) dépasse le prix. Évaluer séparément l'absence totale de paquet, car V(0) − V(∞) répond à une autre question. En simulation, révéler exactement le même paquet horodaté dans les deux branches. Autoriser des actions différentes après réception et restaurer l'état à la date de départ, sans forcer une trajectoire identique ensuite. Pour une politique de continuation commune, évaluer son propre gain réalisé avec les deux calendriers. Ne jamais présenter ce gain comme l'optimum.
+Each term gives the cost of one additional step of delay. Pay when $G(D)$ exceeds the price. Evaluate complete loss of the packet separately, since $V(0)-V(\infty)$ answers a different question. In simulation, reveal exactly the same timestamped packet in both branches. Restore the initial state, then allow actions to diverge after receipt. When using a common continuation policy, report its own realized gain under the two schedules. Keep this estimate distinct from the optimum.
 
-### Exemple analytique vérifiable
+### A checkable analytical example
 
-Deux supports équiprobables, une mesure parfaite et une seule décision qui exige de distinguer les supports. Une mauvaise décision échoue, une bonne réussit. La même mesure est gratuite juste avant la deuxième décision. Dans le premier scénario, seule la deuxième décision engage le résultat. Attendre réussit avec probabilité 1. Dans le second, la première engage déjà le résultat. Attendre réussit avec probabilité 1/2. Acheter réussit toujours dans les deux scénarios. Le gain d'information immédiat vaut un bit dans les deux cas, mais l'anticipation vaut respectivement zéro et un demi-point d'utilité. Tout prix strictement compris entre ces deux valeurs inverse la décision selon le scénario.
+Consider two equally likely supports, a perfect measurement and a single consequential decision that requires distinguishing the supports. A wrong decision fails and a correct one succeeds. The measurement becomes free just before the second decision.
 
-Si les deux scénarios sont équiprobables, une règle ignorant le scénario perd au moins min(c, 1/2 − c)/2 face à la décision informée, pour un prix c entre 0 et 1/2. Acheter partout gaspille c dans la moitié des cas, attendre partout perd 1/2 − c dans l'autre moitié, et toute randomisation indépendante est une combinaison des deux. Cette borne ne s'applique pas à un prédicteur direct voyant les mêmes contraintes. Il peut résoudre ce problème sans simuler.
+- In the first scenario, only the second decision determines success. Waiting succeeds with probability 1.
+- In the second, the first decision already determines success. Waiting succeeds with probability 1/2.
 
-### Contrôle quantitatif avant entraînement
+Buying succeeds in both scenarios. Immediate information gain is one bit in each case, yet the value of early access is zero in the first scenario and half a unit of utility in the second. For any price strictly between those values, the preferred decision reverses across scenarios.
 
-Sur des tâches courtes, énumérer les politiques contingentes ou résoudre un petit problème en croyance, avec les mêmes informations déployables. Une référence connaissant le support est un plafond séparé. Contrôler que les deux trajectoires restent réalisables sous chaque support et que des scénarios inversent la décision pour un même prix. Publier la distribution de G, les échecs et les exclusions. Garder les seuils de discrimination d'A1 pour les cas où ils s'appliquent. Si l'oracle temporel n'apporte presque rien face à la meilleure règle simple, arrêter cette piste avant d'entraîner le réseau.
+If the two scenarios are equally likely, a rule that ignores the scenario loses at least $\min(c,1/2-c)/2$ relative to an informed decision, for prices $c$ between 0 and 1/2. Always buying wastes $c$ in half the cases. Always waiting loses $1/2-c$ in the other half. Any independent randomization mixes these two outcomes. This bound does not apply to a direct predictor that observes the same constraints. It can solve the problem without simulation.
 
-## 3. Construire le modèle et son adversaire le plus sérieux
+### Quantitative check before training
 
-1. **État latent.** Encoder l'historique de commandes, positions articulaires, vitesses et contacts. Distinguer une croyance sur les propriétés physiques persistantes de l'état de mouvement qui évolue vite. Apprendre à prédire des représentations futures conditionnées par les commandes, sur des trajectoires indépendantes du futur prix de la mesure. Prévoir plusieurs hypothèses physiques compatibles avec le passé. Vérifier la dispersion et la calibration des prédictions.
-2. **Deux calendriers de révélation.** Échantillonner une même hypothèse physique et les mêmes innovations exogènes pour les deux branches. Simuler des politiques qui pourront modifier leurs commandes une fois la mesure reçue. Le planificateur ne doit pas voir l'hypothèse cachée utilisée pour tirer une trajectoire. Les commandes restent communes entre scénarios dont les historiques observables sont identiques. Une optimisation séparée connaissant le vrai support produirait un oracle artificiel.
-3. **Prédiction des conséquences.** Comparer les retours attendus sous les calendriers immédiat et différé. Réutiliser les transitions apprises lorsque la géométrie, la cible ou la contrainte change. Évaluer d'abord le choix d'achat avec une politique aval commune et fixe. Mesurer ensuite séparément le système complet en boucle fermée.
-4. **Adversaire direct.** Entraîner un réseau de même capacité qui reçoit les mêmes signaux, les mêmes descriptions de tâche et les mêmes exemples avec et sans information. Lui permettre de prédire directement le gain, avec une représentation des commandes futures et un entraînement auxiliaire identique. Pour mesurer la contribution de la simulation latente, partager l'encodeur et remplacer seulement la simulation à l'inférence par cette tête directe. Réentraîner aussi une version autonome.
-5. **Autres références.** Filtre bayésien couplé à une dynamique physique ajustée, régression directe de l'état futur, gain d'information conditionné par la tâche, politique récurrente, adaptation de type RMA, toujours payer, toujours attendre. Autoriser chacune à exploiter les covariables du nouveau scénario. Aucun ajustement sur ses résultats au régime zéro donnée locale. Rapporter séparément une courbe d'adaptation à budget égal. Comparer les performances à latence et appels de modèle plafonnés, et publier les coûts réels.
+On short tasks, enumerate contingent policies or solve a small belief-state problem using the same deployable information. Keep a support-aware reference as a separate upper bound. Check that both trajectories are feasible on each support and that some scenarios reverse the preferred decision at a common price. Publish the distribution of $G$, failures and exclusions. Retain A1’s discrimination thresholds where applicable. If the timing oracle adds almost nothing over the best simple rule, stop before training the network.
 
-## 4. Expérience qui pourrait réfuter l'intérêt du modèle
+## 3. Build the model and its strongest competitor
 
-Conserver A1 tant qu'aucun remplacement n'est approuvé. Si la question devient la démonstration du bénéfice de la simulation latente, je propose comme **unique comparaison candidate** le modèle avec simulation contre la tête directe appariée, sans trajectoire de calibration sur les compositions réservées. Les comparaisons aux références physiques et bayésiennes bornent la portée pratique.
+1. **Latent state.** Encode the history of commands, joint positions, velocities and contacts. Distinguish beliefs about persistent physical properties from rapidly changing motion. Learn to predict action-conditioned future representations from trajectories independent of the future measurement price. Allow for several physical hypotheses consistent with the past. Check prediction spread and calibration.
+2. **Two delivery schedules.** Sample the same physical hypothesis and exogenous innovations for both branches. Simulate policies that can change commands once the measurement arrives. Hide the hypothesis used to sample a trajectory from the planner. Scenarios with identical observable histories must share commands. Optimizing each scenario separately with knowledge of the true support would create an artificial oracle.
+3. **Predict consequences.** Compare expected returns under immediate and delayed delivery. Reuse the learned transitions when geometry, target or constraints change. First assess the purchase decision with a common fixed downstream policy. Then evaluate the full closed-loop system separately.
+4. **Direct competitor.** Train a network of matching capacity on the same signals, task descriptions and examples with and without information. Let it predict gain directly, with a representation of future commands and identical auxiliary training. To isolate latent simulation, share the encoder and replace only the rollout at inference with this direct head. Also train a standalone version.
+5. **Other baselines.** Compare a Bayesian filter with fitted physical dynamics, direct future-state regression, task-conditioned information gain, a recurrent policy, RMA-style adaptation, always pay and always wait. Each may use the covariates of the new scenario. For zero-shot evaluation, forbid fitting to its outcomes. Report a separate adaptation curve under equal budgets. Cap latency and model calls, then publish actual costs.
 
-Mesurer la différence appariée de réussite moins prix payé. Comparer à capacité de calcul égale, avec des plafonds de latence séparés. Une avance sur la tête directe ne justifie pas le coût de déploiement si une autre méthode plus simple fait aussi bien à moindre coût. Proposer une marge minimale d'un point net comme dans A1, à justifier par le budget de calcul et la valeur d'une réussite avant tout gel. Pour soutenir une utilité pratique, demander que la borne inférieure dépasse la marge sur chaque tâche. Dimensionner alors sous une alternative strictement supérieure à cette marge. Les 128 départs précédemment proposés ne sont pas transférables.
+## 4. An experiment that could refute the model’s value
 
-Réserver des familles entières de scénarios et des combinaisons de contraintes, en plus des départs et graines d'entraînement. Évaluer l'incertitude sur ces trois niveaux. Refaire la puissance par simulation de développement en contrôlant le taux de faux positifs et une puissance conjointe d'au moins 80 %. Utiliser au moins cinq entraînements indépendants, viser seize si le coût le permet. Garder les analyses secondaires peu nombreuses et appliquer Holm. Examiner les horizons 1, 2, 4 et 8 décisions, la taille du budget d'échantillonnage et la résolution du planificateur.
+Keep A1 unless a replacement is approved. If the question shifts to demonstrating the benefit of latent simulation, the **single candidate comparison** is the rollout model against the matched direct head, with no calibration trajectory on the held-out combinations. Comparisons with physical and Bayesian baselines delimit practical relevance.
 
-| Observation | Conclusion admissible |
-|---|---|
-| Avantage sur le réseau direct et les alternatives simples, répliqué et robuste au coût | Intérêt pratique dans les familles de simulations étudiées |
-| Avantage sur le réseau direct, parité avec la physique bayésienne | Apport de la simulation dans cette architecture, choix industriel encore ouvert |
-| Avantage limité aux contextes déjà calibrés ou à un seul domaine | Transfert général non établi |
-| Aucun gain utile, même lorsque l'oracle montre une marge | Limite de cette méthode ou du planificateur, à isoler avec un simulateur de référence |
-| Aucune marge de l'oracle | Tâche incapable de départager les approches |
+Measure the paired difference in success net of the price paid. Match compute capacity and apply separate latency caps. A lead over the direct head cannot justify deployment costs if a simpler method performs equally well for less. The proposed minimum margin is one net point, as in A1. Justify it against the compute budget and value of a success before any freeze. To claim practical value, require the lower bound to exceed the margin on each task. Size the study under an alternative strictly above that margin. The previously proposed 128 starts do not carry over.
 
-## 5. Travaux qui réduisent la nouveauté
+Reserve entire scenario families and combinations of constraints as well as starts and training seeds. Assess uncertainty at all three levels. Recalculate power in development simulations, controlling the false positive rate and targeting joint power of at least 80%. Use at least five independent training runs and aim for sixteen if affordable. Limit secondary analyses and apply Holm’s correction. Examine horizons of 1, 2, 4 and 8 decisions, sampling budget and planner resolution.
 
-Sources originales consultées, résumés lus. Cette recherche ciblée ne garantit aucune priorité.
+| Observation | Supported conclusion |
+| --- | --- |
+| Replicated advantage over the direct network and simple alternatives, robust to cost | Practical value within the simulated families studied |
+| Advantage over the direct network and a tie with Bayesian physics | Rollouts help within this architecture. The deployment choice remains open. |
+| Advantage limited to previously calibrated contexts or a single domain | General transfer remains unproven. |
+| No useful gain despite room for improvement under the oracle | A reference simulator could isolate a limitation of the method or planner. |
+| No room for improvement under the oracle | The task cannot distinguish the approaches. |
 
-- Merlijn Krale, Thiago D. Simão et Nils Jansen, 2023. [Act-Then-Measure: Reinforcement Learning for Partially Observable Environments with Active Measuring](https://tdsimao.github.io/assets/pdf/Krale2023act.pdf). La dissociation entre contrôle et mesure et l'évaluation de cette dernière ont un précédent explicite.
-- Marina Y. Aoyama, Joao Moura, Juan Del Aguila Ferrandis et Sethu Vijayakumar, 2025. [Poke and Strike: Learning Task-Informed Exploration Policies](https://proceedings.mlr.press/v305/aoyama25a.html). L'exploration physique avant une action difficile à rattraper et la décision d'arrêter sont déjà étudiées.
-- Mido Assran et ses coauteurs, 2025. [V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning](https://arxiv.org/abs/2506.09985). La planification robotique par prédiction latente conditionnée par l'action existe déjà.
-- Zakariya Laouar, Qi Heng Ho et Zachary Sunberg, 2026. [Leveraging the Value of Information in POMDP Planning](https://arxiv.org/abs/2604.01434). La sélection des observations à traiter en planification a déjà une formulation explicite.
+## 5. Prior work limiting novelty
 
-L'apport à vérifier serait la capacité d'un même modèle à prédire **où le délai fait perdre une possibilité de correction**, puis à transférer cette prédiction à des séquences nouvelles, sans recalibrage local, face à une alternative directe qui voit exactement les mêmes informations.
+The original targeted review consulted primary sources and read the abstracts. It cannot establish priority.
+
+- Merlijn Krale, Thiago D. Simão and Nils Jansen, 2023. [Act-Then-Measure: Reinforcement Learning for Partially Observable Environments with Active Measuring](https://tdsimao.github.io/assets/pdf/Krale2023act.pdf). Separating control from measurement and evaluating the measurement explicitly have clear precedents.
+- Marina Y. Aoyama, Joao Moura, Juan Del Aguila Ferrandis and Sethu Vijayakumar, 2025. [Poke and Strike: Learning Task-Informed Exploration Policies](https://proceedings.mlr.press/v305/aoyama25a.html). Prior work has studied physical exploration before a hard-to-reverse action and the decision to stop exploring.
+- Mido Assran and coauthors, 2025. [V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning](https://arxiv.org/abs/2506.09985). Action-conditioned latent prediction has already been used for robot planning.
+- Zakariya Laouar, Qi Heng Ho and Zachary Sunberg, 2026. [Leveraging the Value of Information in POMDP Planning](https://arxiv.org/abs/2604.01434). The problem of selecting observations to process during planning already has an explicit formulation.
+
+The proposed contribution is to test whether a single model can predict **when a delay eliminates a possible correction** and transfer that prediction to new sequences without local recalibration, against a direct alternative with exactly the same information.

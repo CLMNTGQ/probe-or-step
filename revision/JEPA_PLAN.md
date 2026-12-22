@@ -1,66 +1,66 @@
-# JEPA et mémoire des contacts · Plan de recherche
+# JEPA and contact memory · Research plan
 
-Proposition de développement en simulation, 12 décembre 2026. Base [ae2f6d6](https://github.com/CLMNTGQ/probe-or-step/tree/ae2f6d6cc198b17492f77cf5393d7bb77ad19d06). Aucune nouvelle expérience ou modification du protocole confirmatoire.
+Simulation development proposal, 12 December 2026. Starting point [ae2f6d6](https://github.com/CLMNTGQ/probe-or-step/tree/ae2f6d6cc198b17492f77cf5393d7bb77ad19d06). This proposal introduces no new experiment or change to the confirmatory protocol.
 
-## La question qui départage les approches
+## What would distinguish the approaches?
 
-À observation présente, prix et échéance comparables, l'ordre des contacts passés permet-il de prévoir si l'attente supprimera une possibilité de correction dans une situation nouvelle ? Si oui, la simulation latente exploite-t-elle cette mémoire mieux qu'une politique récurrente directe ou qu'un filtre physique dynamique ?
+Given comparable current observations, prices and deadlines, can the order of past contacts predict whether waiting will eliminate a chance to correct a movement in a new situation? If so, can latent rollouts use this memory better than a direct recurrent policy or a dynamic physical filter?
 
-La distinction importante est entre trois capacités. Un historique peut aider à identifier un paramètre constant. Un matériau peut aussi conserver un état interne qui dépend de la charge passée. Enfin un planificateur peut tirer parti de cet état pour choisir quand mesurer. Un gain dans le premier cas ne démontre ni le deuxième ni le troisième.
+Three capabilities matter. A history may help identify a constant parameter. A material may retain an internal state that depends on previous loading. Finally, a planner may use that state to decide when to measure. Demonstrating the first capability leaves the other two unproven.
 
-## Point de départ vérifié dans le dépôt
+## Starting point verified in the repository
 
-- [ContactPredictor](https://github.com/CLMNTGQ/probe-or-step/blob/ae2f6d6cc198b17492f77cf5393d7bb77ad19d06/experiments/contact_jepa/network.py) encode un paquet et prédit dix continuations en parallèle, avec trois cibles de pose résiduelle à 1,10, 1,60 et 2,20 s. La prédiction auxiliaire entre fenêtres intervient à l'entraînement. Le prédicteur seul ne propage pas une croyance récurrente au fil d'une séquence de commandes.
-- [La collecte continue](https://github.com/CLMNTGQ/probe-or-step/blob/ae2f6d6cc198b17492f77cf5393d7bb77ad19d06/experiments/contact_jepa/collect_stream.py) contient déjà des séquences et des changements de régime. Elle exécute une seule continuation par observation. Elle permet un diagnostic de mémoire sur les données de développement. Elle ne contient pas les deux résultats contrefactuels nécessaires à la question d'achat.
-- [Le dernier écran](https://github.com/CLMNTGQ/probe-or-step/blob/ae2f6d6cc198b17492f77cf5393d7bb77ad19d06/revision/PREFIX.md) mesure un avantage de 0,18 point contre la distance en marche et une égalité avec le filtre en poussée. La représentation utilisée pour la décision y résume les 100 premières millisecondes par un bit. Un signal ordonné et une séquence de contacts sont deux changements à tester séparément.
+- [ContactPredictor](https://github.com/CLMNTGQ/probe-or-step/blob/ae2f6d6cc198b17492f77cf5393d7bb77ad19d06/experiments/contact_jepa/network.py) encodes one packet and predicts ten continuations in parallel, with three residual pose targets at 1.10, 1.60 and 2.20 s. An auxiliary prediction across windows contributes during training. The predictor alone does not propagate a recurrent belief through a sequence of commands.
+- [Continuous collection](https://github.com/CLMNTGQ/probe-or-step/blob/ae2f6d6cc198b17492f77cf5393d7bb77ad19d06/experiments/contact_jepa/collect_stream.py) already includes sequences and regime changes. It executes one continuation per observation. These development data support a memory diagnostic. They lack the two counterfactual outcomes required to assess the purchase.
+- The [latest feasibility check](https://github.com/CLMNTGQ/probe-or-step/blob/ae2f6d6cc198b17492f77cf5393d7bb77ad19d06/revision/PREFIX.md) found an advantage of 0.18 points over distance for walking and a tie with the filter for pushing. The decision representation compresses the first 100 milliseconds into one bit. Test the order of samples within one contact separately from the sequence of multiple contacts.
 
-## Lot 0 · Audit économique avant toute collecte
+## Stage 0 · Audit existing data before collecting more
 
-1. Vérifier la disponibilité des flux d'entraînement et les exclusions dans SEEDS.md. Conserver les anciens résultats de validation comme données déjà vues. Ne pas consommer les réservations du protocole de transfert. Inscrire les nouveaux choix de développement avant calcul.
-2. Sur les seules données de développement, comparer quatre entrées sous un même prédicteur léger. Employer le dernier état, le résumé RMS continu, les échantillons ordonnés du contact actuel, puis plusieurs contacts et commandes. Utiliser uniquement les signaux réellement disponibles avant le choix. Le reste de la fenêtre payante est interdit. Ne pas concaténer des départs indépendants pour simuler un historique.
-3. Déterminer ce qui est identifiable dans chaque archive. Sur les flux à une seule action, prédire la réponse observée à la commande absolument identique entre méthodes. Comparer les erreurs de pose et de réponse au contact sur trajectoires disjointes. Un modèle simple de l'état courant et des retards sert de contrôle. Le bénéfice de l'achat demeure non identifié à ce stade.
-4. Si les données manquent, collecter seulement les champs manquants sur développement après inscription du protocole. Journaliser les dates de commande et de disponibilité de chaque capteur. Estimer le coût par trajectoire avant tout lancement long.
+1. Check the availability of training streams and the exclusions in [SEEDS.md](SEEDS.md). Treat previous validation results as exposed data. Preserve the transfer protocol’s reserved data. Record new development choices before running calculations.
+2. On development data alone, compare four inputs using the same lightweight predictor. Try the latest state, the continuous RMS summary, the ordered samples of the current contact, then several contacts and commands. Use only signals available before the choice. Exclude the rest of the paid window. Never concatenate independent starts to simulate a history.
+3. Establish what each archive can identify. On streams with a single action, predict the observed response to exactly the same command across methods. Compare errors in pose and contact response on disjoint trajectories. Include a simple model of the current state and delays as a control. The benefit of purchasing remains unidentified at this stage.
+4. If data are missing, record the protocol and collect only the missing fields on development runs. Log command times and when each sensor reading becomes available. Estimate the cost per trajectory before a long run.
 
-**Livrable** — matrice des champs, temps d'accès et comparaisons possibles. Un résultat nul sur le simulateur sans mémoire constitue un témoin valable.
+**Deliverable.** Make a table of fields, access times and feasible comparisons. A null result on the memoryless simulator is a valid control.
 
-## Lot 1 · Construire un test causal de mémoire
+## Stage 1 · Build a causal test of memory
 
-Commencer avec la poussée. Ajouter d'abord un seul mécanisme à état interne, par exemple un déplacement élastique résiduel au contact qui se relâche avec le temps. Sur MicroDuck, tester ensuite un support déformable avec récupération entre deux appuis sur la même zone. Le modèle physique et ses paramètres doivent être justifiés à partir de sources primaires ou explicitement qualifiés de constructions synthétiques. Ne pas confondre une variation commandée du solveur avec une propriété mesurée du matériau.
+Start with pushing. Introduce a single mechanism with an internal state, such as residual elastic displacement at contact that relaxes over time. Then test a deformable support on MicroDuck that recovers between two footfalls on the same area. Justify the physical model and parameters with primary sources or explicitly label them as synthetic. Changing a solver setting does not establish a measured material property.
 
-| Paire de trajectoires | Ce qu'elle vérifie |
-|---|---|
-| Même état visible, passés de charge différents, réponse future différente | L'historique contient potentiellement une information manquante |
-| Même passé, état interne restauré à l'équilibre dans une copie | L'effet provient-il du mécanisme ajouté ? |
-| Passés différents, temps de repos suffisant pour retrouver l'équilibre | Contrôle d'extinction de l'effet |
-| Même état interne, même capteur, échéances de correction différentes | L'information change-t-elle de valeur selon les actions encore possibles ? |
+| Paired trajectories | What the pair tests |
+| --- | --- |
+| Same visible state, different loading histories, different future responses | The history may contain information missing from the current observation. |
+| Same past, with the internal state restored to equilibrium in one copy | Does the added mechanism cause the effect? |
+| Different histories followed by enough rest to return to equilibrium | Does the effect disappear as expected? |
+| Same internal state and sensor, different correction deadlines | Does the value of information depend on which actions remain possible? |
 
-Apparier position, vitesse, état des actionneurs, commandes en attente et temps disponible. Mesurer les écarts résiduels. Restaurer les variables du simulateur de manière physiquement cohérente. Garder les interventions artificielles de remise à zéro dans les diagnostics. Évaluer la performance principale sur des trajectoires réalisables sans téléportation. Les actions et charges passées doivent être accessibles à toutes les références.
+Match position, velocity, actuator state, queued commands and remaining time. Measure residual discrepancies. Restore simulator variables in a physically consistent way. Reserve artificial resets for diagnostics. Measure primary performance on feasible trajectories without teleportation. Give all baselines access to past actions and loads.
 
-Restaurer chaque départ avec ses bruits appariés. Rejouer acheter maintenant, attendre la même donnée horodatée et ne jamais la recevoir. Fixer la politique de continuation commune. Garder le prix de 0,05, trois commandes, les échéances et les droits de correction du dernier banc pour la première comparaison. Vérifier que la nouvelle mesure peut encore apporter de l'information après l'historique gratuit.
+Restore each start with matched noise. Replay three options. The robot can buy the measurement now, wait for the same timestamped data or never receive them. Fix the common continuation policy. For the first comparison, retain the previous bench’s price of 0.05, three commands, deadlines and permitted corrections. Check that the measurement can still add information after the free history.
 
-**Décision** — vérifier la discrimination prévue par le protocole, la présence de décisions inversées au même prix et la marge contre les meilleures références simples. Conserver le seuil de développement d'un point net avec borne descriptive inférieure positive sur les deux tâches et un avantage sur la prédiction directe. Sinon, comprendre et publier la limite avant un entraînement lourd.
+**Decision.** Check the protocol’s discrimination criteria, cases where the preferred decision reverses at the same price and the margin over the strongest simple baselines. Retain the development threshold of one net point, a positive descriptive lower bound on both tasks and an advantage over direct prediction. If these conditions fail, explain and publish the limitation before expensive training.
 
-## Lot 2 · Architecture candidate si la marge existe
+## Stage 2 · Candidate architecture if the margin exists
 
-1. Ajouter une mémoire récurrente des commandes et contacts à l'encodeur commun. Une branche suit le mouvement rapide, une autre conserve la réponse du contact. Comparer à un GRU unique de capacité équivalente. Aucun état interne du simulateur en entrée de déploiement.
-2. À partir du même état, tirer deux suites de commandes réalisables qui divergent à une seule étape. Entraîner la prédiction des représentations futures et, en ablation, de leur différence entre branches. Employer les mêmes cibles et normalisations pour les deux branches. Éviter les normalisations propres à un identifiant d'action inédit. Contrôler la variance latente, le rang effectif et la sensibilité à une permutation des commandes.
-3. Tester un prédicteur déterministe avant une distribution de futurs. N'ajouter plusieurs hypothèses persistantes que si des réponses incompatibles subsistent conditionnellement à l'historique disponible. Contrôler la calibration avec un score probabiliste et la réussite nette. Garder les hypothèses cohérentes d'un pas à l'autre.
-4. Simuler les calendriers immédiat et différé avec bruits appariés. Les actions antérieures à la révélation doivent être communes entre hypothèses indiscernables. L'encodeur cible ne voit les fenêtres futures qu'à l'entraînement.
-5. Pour isoler l'apport de la simulation, comparer une tête directe et des simulations à 1, 2 et 3 commandes à encodeur partagé. Former aussi un GRU direct indépendant. Le filtre dynamique reçoit la même histoire et ajuste ses paramètres uniquement sur développement. Conserver les autres références de la feuille de route et des plafonds communs de données, étiquettes, latence et calcul.
+1. Add recurrent memory of commands and contacts to the shared encoder. One branch tracks fast motion and another retains the contact response. Compare with a single GRU of matching capacity. Keep internal simulator state out of deployment inputs.
+2. From the same state, sample two feasible command sequences that differ at just one step. Train the model to predict future representations and, in an ablation, the difference between branches. Give both branches the same targets and normalization. Avoid normalization specific to an unseen action identifier. Check latent variance, effective rank and sensitivity to shuffling commands.
+3. Test a deterministic predictor first. Introduce several persistent hypotheses only if incompatible responses remain possible given the available history. Check calibration with a probabilistic score and measure net success. Keep hypotheses consistent across steps.
+4. Simulate immediate and delayed delivery with matched noise. Before disclosure, hypotheses that generate indistinguishable histories must share actions. The target encoder sees future windows only during training.
+5. To isolate the contribution of simulation, use a shared encoder to compare a direct head with rollouts over 1, 2 and 3 commands. Also train a separate direct GRU. Give the dynamic filter the same history and fit its parameters on development data only. Keep the remaining baselines from the roadmap and common limits on data, labels, latency and computation.
 
-## Lot 3 · Preuve et portée
+## Stage 3 · Evidence and scope
 
-- Réserver des familles de charge, repos et séquences de commandes. Scinder avant de produire les fenêtres. Les deux membres d'une paire et toutes les branches d'un même départ restent dans la même partition.
-- Rapporter la valeur d'achat nette sous le même contrôleur aval. Distinguer gain de mémoire, gain de simulation et avantage contre la physique. Une meilleure reconstruction ne valide aucun de ces trois gains à elle seule.
-- Si l'effet reste identique après effacement contrôlé de la mémoire physique, rechercher un raccourci. Si le GRU fait aussi bien, préférer le GRU sous contrainte de calcul. Si le filtre dynamique gagne, documenter son coût de calibration et son domaine de validité.
-- Avant tout test, proposer une seule comparaison principale à valider par l'humain, recalculer la puissance conjointe et couvrir les familles, départs et graines. Le résultat de cette exploration n'autorise aucun gel automatique.
+- Reserve families of loads, rest periods and command sequences. Split the data before generating windows. Keep both members of a pair and every branch from the same start in one split.
+- Report the net value of purchasing under the same downstream controller. Separate the benefit of memory, the benefit of simulation and the advantage over a physical model. Better reconstruction alone establishes none of these.
+- If the effect persists unchanged after controlled removal of physical memory, look for a shortcut. If the GRU matches performance, prefer it under compute constraints. If the dynamic filter wins, document its calibration cost and range of validity.
+- Before any test, submit a single primary comparison for human review, recalculate joint power and account for families, starts and seeds. This exploration does not automatically authorize a protocol freeze.
 
-## Lecture ciblée et limites de nouveauté
+## Focused reading and limits on novelty
 
-Résumés originaux consultés. Pour PAST-WM et Tactile-JEPA, vérification à partir des résumés arXiv indexés. Ces prépublications ne garantissent pas la priorité de l'idée.
+The original review consulted abstracts and used indexed arXiv abstracts for PAST-WM and Tactile-JEPA. These preprints do not establish priority for the proposed idea.
 
-- Danny Tran et Kristen Grauman (2026), [Learning Persistent-State World Models from Video](https://arxiv.org/abs/2612.06840). Une mémoire persistante conditionnée par les actions a déjà été étudiée. La question proposée concerne la perte d'une correction pendant le délai.
-- Santosh Kumar Radha et Oktay Goktas (2026), [UWM-JEPA: Predictive World Models That Imagine in Belief Space](https://arxiv.org/abs/2605.25313). Étudier la conservation de plusieurs futurs et les cibles contrefactuelles. Leur tâche de vitesse cachée ne démontre pas le bénéfice sur notre robot.
-- Elizaveta Kovtun, Matvey Konovalov, Andrey Sakhovskiy et Semen Budennyy (2026), [Tactile-JEPA: Topology-Aware Self-Supervised Representation Learning for Distributed Tactile Sensors](https://arxiv.org/abs/2609.24385). Tester un masquage par groupes articulaires seulement si les signaux distincts sont enregistrés. La peau tactile et la proprioception sont des modalités différentes.
-- Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun et Randall Balestriero (2026), [LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels](https://arxiv.org/abs/2603.19312). Alternative de stabilisation à comparer séparément sur les mêmes données.
-- Randall Balestriero et Yann LeCun (2025), [LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics](https://arxiv.org/abs/2511.08544). SIGReg fournit un contrôle de régularisation. Cette technique seule ne démontre ni mémoire physique ni valeur décisionnelle.
+- Danny Tran and Kristen Grauman (2026), [Learning Persistent-State World Models from Video](https://arxiv.org/abs/2612.06840). Prior work has studied persistent action-conditioned memory. This proposal asks whether a correction becomes unavailable during a delay.
+- Santosh Kumar Radha and Oktay Goktas (2026), [UWM-JEPA: Predictive World Models That Imagine in Belief Space](https://arxiv.org/abs/2605.25313). Examine how to retain multiple futures and use counterfactual targets. Their hidden-velocity task leaves the benefit for our robot open.
+- Elizaveta Kovtun, Matvey Konovalov, Andrey Sakhovskiy and Semen Budennyy (2026), [Tactile-JEPA: Topology-Aware Self-Supervised Representation Learning for Distributed Tactile Sensors](https://arxiv.org/abs/2609.24385). Test masking by joint group only if separate signals are recorded. Tactile skin and proprioception are different modalities.
+- Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun and Randall Balestriero (2026), [LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels](https://arxiv.org/abs/2603.19312). Compare this alternative stabilization method separately on the same data.
+- Randall Balestriero and Yann LeCun (2025), [LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics](https://arxiv.org/abs/2511.08544). SIGReg provides a regularization control. This technique alone establishes neither physical memory nor decision value.
