@@ -161,3 +161,15 @@ Both repositories reproduce the same physical and joint tables. The Study 02 wra
 The requested development follow-up replayed the frozen two-tile archive and all original scores. The [post hoc audit](decision_boundary.md) found disjoint successful corrections in 88 of 46,080 dependent comparisons after the arc and one after forward motion. Of 84 arc rows affected on either reset, four were affected on both. At five points, 61 of 62 goal-averaged advantages over forward remain with both packets masked. The only reversal trails the fitted uninterrupted command by 21.875 points.
 
 [ADR-0016](../ADR/0016-isolate-the-packet-at-the-correction-boundary.md) separates the prospective 50 + 70 interface from the historical 60 + 20 collector. All 65,536 binary outcome pairs and the time-cutoff controls passed. These checks used archived or constructed data. The 50 + 70 decision policy has not been evaluated on a new robot bank. No change to A1, test allocation, registration, transfer training, hardware trial or score.
+
+## 2026-12-22 · Cycle 02 · Robustness of floor-specific corrections
+
+The [design](radius_design.md) preceded the new interval calculation on exposed families 320–351. The [historical audit](decision_boundary.md) had already established four repeated arc opportunities at 10 mm. [The new check](radius_robustness.md) finds a fixed successful suffix per world across both draws in two of those four. None of the four survives the entire ±0.5 mm band. Even allowing every finite radius, one common radius covers at most 10 of 5,760 arc rows under the persistent-pair criterion.
+
+The original four radii and all five goals remain in the tables. No use of new simulator outcomes, fitting, confirmation, change to A1 or score increase. The next decision experiment still depends on simulator acceptance.
+
+## 2026-12-23 · Which information could change a correction?
+
+The [four-state comparison](reveal.md) uses all five goals and all archived two-tile launches. Even with both labels the largest goal-averaged arc gain is 2.8125 points. A perfect binary message covers 320 of 329 extra successful states. Nine rows disprove exact sufficiency. At a single goal, 23 cells cross five points, so the negative goal-averaged result cannot be applied to every task. See [AIDR-0024](../AIDR/0024-measure-what-a-correction-message-can-change.md).
+
+The manuscript now presents the two-draw sensitivity and this oracle comparison as exploratory limitations. A1, original outcomes, stopping rules, seed exclusions and the scorecard remain unchanged. No confirmation, transfer, neural training or hardware trial.

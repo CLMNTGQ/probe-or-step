@@ -1,0 +1,21 @@
+# Which distinctions between futures can change a correction?
+
+23 December 2026 · Development design written locally before the four-state computation. [The floor given the launch](decision_boundary.md) and [the sensitivity of those events to radius](radius_robustness.md) were already known. The source bank and [original design](../sweep/DESIGN.md) come from [22c289a](https://github.com/CLMNTGQ/probe-or-step/tree/22c289ac0d7d834be6f2c2d9b39c793f8aa2c41b). Keep [A1](A1.md), the historical scores and the release criteria unchanged. No new walks, training, calibration, test allocation or Démiurge labels.
+
+## Question and competing explanations
+
+Which distinctions should a predictive model preserve if its purpose is choosing among eight corrections? We expect the launch index to be worth more on average than floor identity after **each** prefix. An alternative is that few decisions require either distinction, even if the responses are measurable. A second question is whether choosing the best pair of actions and revealing one bit that selects between them retains the full four-state oracle value. A positive residual rejects exact sufficiency of this one-bit scheme on the archive.
+
+## Fixed outcomes
+
+Use only the 32 exposed evaluation families 320–351. For each family, load, tile pair, prefix, goal and radius give the evaluator the same table of completed trajectories. A row has four equally weighted states, obtained by crossing the two launch draws with worlds A and B. Use the same physical start across floors within a draw. Retain the A/A control, all failures, the historical forward (6) and arc (2) prefixes of 60 ticks and every correction of 20 ticks. The five goals, three loads, twelve tile pairs and radii of 10, 25, 50 and 100 mm give 23,040 rows per prefix. Each state succeeds for an action if the Euclidean endpoint error is within the radius and minimum trunk alignment reaches 0.5. Ties in utility can take the lowest action index.
+
+For a partition of the four states, maximize successful states separately within each group using one action per group. Sum these counts and divide by four. Score no message, floor, launch, and both. Subtract the coarser utility to obtain each marginal and conditional gain. Report the signed interaction as both minus floor minus launch plus none. Check that the floor increment given launch reproduces the previous disjoint-set calculation for every row. Count the rows that benefit and how often the interaction has either sign. Check independent swaps of the floor and launch labels, repeated states, ties, impossible outcomes and complementary information.
+
+Also score the largest fraction of states reached by the union of any two of the eight action success sets. An evaluator can then transmit a bit to select a successful member of the pair whenever one exists. Compare its gain to the better of the two identity bits **in each row**, and compare its residual loss to full state revelation. Enumerate all binary partitions of the four states independently as a check. This additional bound uses future outcomes even to choose its partition. No bit, launch label or counterfactual is given to a robot.
+
+## Interpretation and stop rule
+
+Average over 32 families and all five goals for each of 144 load, tile and radius cells per prefix. Report grid means, cell maxima and number of cells strictly above the reference fee of five success points for the gains. Use integer counts for decisions. Display goal-specific descriptive results separately. These comparisons are dependent. Families are the unit of replication. Do not select goals, radii, prefixes, seeds or a new training target based on a winning cell.
+
+If a gain never exceeds five points in the 144 cells, stop the claim that buying that message at that fee helps under this finite table and averaging convention. Keep any observed scope for information separate from a learnable policy. The evaluator knows the family and all potential outcomes. Two sampled launch indices do not identify a generalizable physical state. A bit can depend on the goal. The historical bank cannot establish decision benefit on new starts or validate a first movement, a simulator or a representation transfer.

@@ -1,7 +1,7 @@
 % Run pdflatex twice from paper/.
 \documentclass[10pt,a4paper]{article}
 \usepackage{series}
-\SeriesSetup{02}{Probe-or-Step}{Pre-action calibration and regret}{21 December 2026}{When Is an Exploratory Step Worth Taking?}
+\SeriesSetup{02}{Probe-or-Step}{Pre-action calibration and regret}{23 December 2026}{When Is an Exploratory Step Worth Taking?}
 \newcommand{\study}[2]{\href{https://github.com/CLMNTGQ/probe-or-step/blob/main/#1}{#2}}
 \newcommand{\results}[2]{\study{sweep/results/#1.csv}{#2}}
 \newcommand{\E}{\mathbb E}
@@ -10,7 +10,7 @@
 \PaperTitle{When Is an Exploratory Step\\Worth Taking?}{A calibration benchmark for predicted net gain before acting}
 \Companion{\PhysicalPaper}{Study 01\enspace / \enspace Physical-JEPA}{Can a world model predict a new load--floor combination? We use the same simulated starts to ask what a new observation is worth.}
 \begin{StudyAbstract}
-A robot can turn to test the ground or walk forward. How well can it predict the net benefit of turning before it moves? We check the calculation on an exact binary problem and compare paired MicroDuck maneuvers in MuJoCo. Across 720 contexts, a fitted lookup predicts a mean net gain of $-7.19$ points at a five-point cost. The observed mean is $-7.61$ and the mean absolute error is 1.78 points. The resulting two-action selector has zero empirical regret at this price. A simpler rule using only the goal and tolerance makes the same initial choices. The arc loses to a fitted fixed command in all 144 goal-averaged settings. These development results expose why accurate choices within a weak action menu can overstate the case for probing.
+A robot can turn to test the ground or walk forward. Across 720 simulated contexts, the predicted gain from turning averaged $-7.19$ points at a five-point cost, versus $-7.61$ observed. A rule using only goal and tolerance made the same initial choices. We then held motion fixed and enumerated the information needed to choose a correction. With all futures known, choosing between two corrections after the arc recovers 320 of 329 additional successful states accessible with perfect floor and launch labels. The mean gain is just 0.347 points. Its concentration at one goal limits what this benchmark can show about paid exploration.
 \end{StudyAbstract}
 
 \section{What does the first decision buy?}
@@ -26,11 +26,11 @@ A robot approaching a seam must choose how to spend the next 1.2 seconds. Walkin
 \end{center}
 \captext{\textsf{\textbf{Figure 1.}} MuJoCo replay of family 320 at 67.5\,g with the original B tile. The two sensor packets match the stored measurements. Tile color is for the reader. Both branches retain 0.4\,s for a correction.}
 
-\lab{What we evaluate}
+\lab{Verified progress}
 We compare a forecast made before the first movement with the paired net outcome on separate development starts. We then hold motion fixed and mask the reading used to choose the next command. Finally, we check whether the result survives a stronger alternative. This is a finite benchmark of calibration and opportunity. It uses no learned world-model forecast and establishes no physical transfer.
 
-\lab{A useful negative control}
-Make the two tiles identical and keep the middle payload of 67.5\,g. The packet now carries no information about tile identity. Averaged over the five goals, the arc still beats forward by 3.75 and 12.19 net points at 10 and 25\,mm, then loses by 7.19 and 33.44 at 50 and 100\,mm. This example uses all four tolerances at the reference price. It illustrates the effect of motion alone.
+\lab{Failures and limitations}
+Make the two tiles identical and keep the middle payload of 67.5\,g. The packet now carries no information about tile identity. Averaged over the five goals, the arc still beats forward by 3.75 and 12.19 net points at 10 and 25\,mm, then loses by 7.19 and 33.44 at 50 and 100\,mm. This example uses all four tolerances at the reference price. Motion alone can improve the score. The arc loses to a fitted fixed command in all 144 goal-averaged settings.
 
 \newpage
 \section{From a gain forecast to a decision}
@@ -162,6 +162,48 @@ Fee & Forecast & Observed & Binned error & Regret & Selector & Fixed\\
 
 \lab{Joint outcome with Study 01}
 The arc beats forward in 62 of 144 settings at five points, with 40 positive lower bounds. It loses to the fitted fixed command in all 144, even with no fee. Consequently none of the \results{joint}{576 cells} combines a predictive win over zero change, positive $\Delta$, positive excess packet contrast and improvement over the fixed alternative. The conclusion holds for every tested predictor. We found no joint regime on this grid.
+
+\newpage
+\section{What information could change the correction?}
+\lab{Verified progress}
+We can separate the value of knowing the floor from the value of knowing which start occurred. Fix one family, load, pair of tiles, prefix, goal and radius. Consider the four equiprobable states $s$ given by two launches and two tiles. Let $Y_{sb}$ mark success after correction $b$. An evaluator knows every outcome. The best expected success after observing which group of a partition $\mathcal P$ contains $s$ is
+\[
+ V(\mathcal P)=\tfrac14\sum_{G\in\mathcal P}\max_b\sum_{s\in G}Y_{sb}.
+\]
+No message leaves one group. Floor and launch each define two groups. Both labels give four singletons. A single unrestricted bit can tell the controller which member of a pair of corrections to take. The best such message achieves
+\[
+ V_1=\tfrac14\max_{a<b}\sum_s\max(Y_{sa},Y_{sb}).
+\]
+A binary decoder can choose at most two actions. Conversely, an informed sender can select a successful member whenever one exists. We also enumerated all 16 binary encodings.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Message & Forward mean & Forward max & Arc mean & Arc max\\
+\midrule
+Floor alone & 0.0011 & 0.1563 & 0.1367 & 1.5625\\
+Launch alone & 0.0282 & 0.4688 & 0.2615 & 1.8750\\
+Both labels & 0.0293 & 0.4688 & 0.3570 & 2.8125\\
+Best one-bit message & 0.0293 & 0.4688 & 0.3472 & 2.6563\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{\textsf{\textbf{Table 5.}} Additional percentage points of success at a fixed prefix, relative to the best correction without a message. Maxima across 144 settings average five goals and 32 families first. The launch label is an index into the two archived draws.}
+
+\lab{What a single bit misses}
+Across $23{,}040$ rows after the arc, an unrestricted bit covers 320 of the 329 additional successful states accessible with both labels. Nine rows need at least three corrections for full coverage. The bit can group states across floors. It beats the better individual label in 24 rows. Its absolute gain is small. Success moves from 23.7999\% to 24.1471\%, compared with 24.1569\% for both labels.
+
+\subsection*{When knowing the floor is insufficient}
+One example selected after scoring is family 328, 120\,g, tile pair A and 5, goal $(180,-70)$\,mm and radius 10\,mm. After the arc, command 7 works on A on both launches. On tile 5 only command 7 works on the first launch and only 5 works on the second. Floor alone and launch alone each cover three states. A bit signaling whether command 7 still works allows a switch to 5 in the fourth. Constructing that bit uses the future. A sensor-based policy would need to forecast the exception.
+
+\lab{Failures and limitations}
+Even perfect knowledge falls short of five points in every goal-averaged setting. At the single goal $(180,-70)$\,mm, however, 23 of 144 settings exceed five points. This goal accounts for 289 of 296 rows benefiting from both labels. The evaluator selects a message using actual outcomes. We have no evidence a robot could infer that message on a new start.
+
+\lab{Sensitivity to the radius}
+Knowing the floor given a fixed launch can help only if the two sets of successful commands are nonempty and disjoint. After the arc this happens in 88 of 46,080 launch comparisons. Four rows repeat on both launches, all at 10\,mm. Two retain a fixed correction per floor. None remains disjoint and feasible throughout 9.5--10.5\,mm. This is sensitivity to the success rule, with no change to physical noise.
+
+\Companion{https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/reveal.md}{Evidence and scope}{The four-state tables and radius audit retain all failures. The 60 + 20 tick archive contains no new plate trials and gives no measured gain from a learned world model.}
 
 \newpage
 \section{What the benchmark can establish}

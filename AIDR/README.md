@@ -29,6 +29,7 @@ This register covers model choices, observations, learning objectives, metrics a
 | [AIDR-0021](0021-study-the-time-remaining-for-correction.md) | Study the time remaining for correction | Accepted |
 | [AIDR-0022](0022-keep-measurement-purchase-separate-from-a-longer-turn.md) | Keep measurement purchase separate from a longer turn | Accepted |
 | [AIDR-0023](0023-audit-net-gain-against-masked-and-fixed-controls.md) | Audit net gain against masked and fixed controls | Accepted |
+| [AIDR-0024](0024-measure-what-a-correction-message-can-change.md) | Measure what a correction message can change | Accepted for development |
 
 ## Add a decision
 

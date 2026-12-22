@@ -6,6 +6,16 @@
 **Result.** At a five-point cost, predicted gain averaged −7.19 points and observed gain −7.61. The arc beat forward motion in 62 of 144 settings and a fitted fixed command in **none**.<br>
 **Limit.** Only 32 evaluation families were reused across the grid. No untouched confirmation or hardware trial was run.
 
+## What information would change the correction? · 23 December 2026
+
+**Verified progress.** After the arc, an oracle choosing between two corrections captures **320 of 329** extra successful states available with perfect knowledge of floor and launch. This is a calculation with all outcomes known. The best binary message can group different floors together.
+
+**Failures and limitations.** Even perfect information gains only **0.357 percentage points** on average. Its best setting averaged over the five goals reaches **2.8125 points**, below the five-point fee. A single goal exceeds the fee in 23 of 144 settings. Two corrections fall short in nine rows. No message has been inferred from real sensors on new starts.
+
+[Information by source](revision/reveal.md) · [Sensitivity to the radius](revision/radius_robustness.md) · [Executable checks](sweep/verify_reveal.sh) · [Next experiments](nextstep.md)
+
+## Original comparison
+
 | Same reset | Forward after 1.2 s | Exploratory arc after 1.2 s |
 | --- | --- | --- |
 | ![Initial state in MuJoCo](paper/figures/start.jpg) | ![Forward motion](paper/figures/forward.jpg) | ![Exploratory arc](paper/figures/arc.jpg) |
