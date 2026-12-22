@@ -212,6 +212,13 @@ Study 01 assigns perfect knowledge of the tile a mean value of 0.029\,mm in its 
 
 The practical result is a diagnostic. Testing only whether the arc beats a specific forward movement gives a favorable answer for narrow tolerances. The extra packet contrast is very small, the alternative fixed command is stronger, and the selector rarely faces a difficult positive boundary. Good average calibration, low regret and positive value of exploration are separate claims.
 
+\subsection*{Can a sensor packet identify the exception?}
+A \study{revision/packet.md}{follow-up} chooses a primary command and a fallback on the 16 fitting families. The first maximizes success and the second covers the most additional failures. At the fork, compare the standardized 60 numbers to the fitting packets. Switch only if the fallback does better on the nearest records, averaging exact ties. The pair is now shared across families. The earlier oracle used a different, family-specific pair and no-message reference.
+
+On 92,160 dependent state--query comparisons after the arc, this rule switches 443 times. It rescues 76 failures and spoils 82 successes. The difference against masking is $-0.0065$ points with a descriptive 95\% interval of $[-0.0488,+0.0347]$ from 5,000 family resamples. Perfect selection within the fitted pair could rescue 591. On forward motion no switch changes binary success.
+
+Leave-one-family-out prediction on the fitting starts selects the arc on 108 of 720 queries at five points. The resulting selector gains 9.492 points over always going forward, yet loses 21.969 points to the fitted uninterrupted command. Selection between movements can look successful even as the packet fails to improve correction. This experiment uses no JEPA forecast.
+
 \subsection*{Relation to prior work}
 \href{https://jmlr.org/papers/v17/15-162.html}{Klenske and Hennig (2016)} address dual control and the information consequences of an action. \href{https://proceedings.mlr.press/v305/aoyama25a.html}{Poke and Strike} (Aoyama et al., CoRL 2025) uses task-informed exploration. \href{https://arxiv.org/abs/2505.14266}{SPI-Active} (Sobanbabu et al., 2025) seeks informative legged system identification. These precedents rule out a broad claim to introducing task-directed probing. Our narrower question is whether a quoted net gain before the first movement agrees with paired outcomes, which part comes from the packet and how much is lost at the resulting decision threshold.
 

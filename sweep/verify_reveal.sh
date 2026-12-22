@@ -11,3 +11,9 @@ for name in cells summary goals shared; do
     cmp "reveal/$name.csv" "$out/$name.csv"
 done
 echo 'All four oracle tables match byte for byte.'
+python -m unittest -v test_packet
+python packet.py "$out"
+for name in packet calibration selector; do
+    cmp "packet/$name.csv" "$out/$name.csv"
+done
+echo 'The packet, selector and calibration tables match byte for byte.'

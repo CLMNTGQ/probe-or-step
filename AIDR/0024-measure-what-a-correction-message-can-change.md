@@ -19,3 +19,7 @@ At a fixed historical fork enumerate the optimal correction after revealing neit
 This measures the finite benefit of privileged messages. The best binary message after the arc misses nine additional successes. Even the fully informed maximum over five-goal averages falls short of five points. Preserve A1. No transfer from the current JEPA.
 
 [Design](../revision/reveal_design.md) · [Results](../revision/reveal.md) · [Two-draw robustness](../revision/radius_robustness.md)
+
+## Sensor follow-up · 23 December 2026
+
+A [separate decision rule](../revision/packet_design.md) fixed the two commands on fitting families and selected between them by the nearest observed packet. The [result](../revision/packet.md) fails against masking after the arc. Retain the oracle comparison and the failed retrieval baseline separately.

@@ -173,3 +173,7 @@ The original four radii and all five goals remain in the tables. No use of new s
 The [four-state comparison](reveal.md) uses all five goals and all archived two-tile launches. Even with both labels the largest goal-averaged arc gain is 2.8125 points. A perfect binary message covers 320 of 329 extra successful states. Nine rows disprove exact sufficiency. At a single goal, 23 cells cross five points, so the negative goal-averaged result cannot be applied to every task. See [AIDR-0024](../AIDR/0024-measure-what-a-correction-message-can-change.md).
 
 The manuscript now presents the two-draw sensitivity and this oracle comparison as exploratory limitations. A1, original outcomes, stopping rules, seed exclusions and the scorecard remain unchanged. No confirmation, transfer, neural training or hardware trial.
+
+## 2026-12-23 · From perfect messages to a sensor-based switch
+
+The [packet design](packet_design.md) followed the privileged calculation. One pair selected on other families and one nearest packet at the fork yielded [76 improvements and 82 harmful switches](packet.md) after the arc. The first selector gains over forward while losing to the fitted uninterrupted command at every tested price. The manuscript distinguishes this rule from the historical classifier and preserves the earlier primary. No new families, model transfer, hardware, formal registration or score change.

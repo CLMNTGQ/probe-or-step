@@ -12,6 +12,8 @@
 
 **Failures and limitations.** Even perfect information gains only **0.357 percentage points** on average. Its best setting averaged over the five goals reaches **2.8125 points**, below the five-point fee. A single goal exceeds the fee in 23 of 144 settings. Two corrections fall short in nine rows. No message has been inferred from real sensors on new starts.
 
+**Observed packet test.** On separate exposed families, the [nearest matching start](revision/packet.md) prompted 443 switches after the arc. It rescued 76 failures and spoiled 82 successes. The oracle result has not transferred to this sensor rule.
+
 [Information by source](revision/reveal.md) · [Sensitivity to the radius](revision/radius_robustness.md) · [Executable checks](sweep/verify_reveal.sh) · [Next experiments](nextstep.md)
 
 ## Original comparison
