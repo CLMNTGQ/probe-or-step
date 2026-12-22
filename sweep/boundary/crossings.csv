@@ -1,0 +1,2 @@
+fee_pts,load_g,tile,radius_mm,active_net_pts,masked_net_pts,families_changed,goals_changed,positive_leave_family_out,masked_positive_leave_family_out,probe_packet_pts,direct_packet_pts,vs_fixed_pts
+5,120,2,10,0.46875,-0.15625,5,2,32,0,0.625,0,-21.875

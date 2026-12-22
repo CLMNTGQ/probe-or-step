@@ -155,3 +155,9 @@ At the five-point fee, mean predicted and observed gains were −7.19 and −7.6
 Both repositories reproduce the same physical and joint tables. The Study 02 wrapper independently reproduced families 256 and 351. Three manuscript views use family 320 and verify the two sensor packets. References were checked against the [primary records](../sweep/REFERENCES.md). See the [decision and remaining work](../nextstep.md).
 
 **Stop before confirmation.** No primary change, test allocation, transfer training, registration, hardware exercise, external submission or rating increase.
+
+## 2026-12-22 · Floor identity and the correction boundary
+
+The requested development follow-up replayed the frozen two-tile archive and all original scores. The [post hoc audit](decision_boundary.md) found disjoint successful corrections in 88 of 46,080 dependent comparisons after the arc and one after forward motion. Of 84 arc rows affected on either reset, four were affected on both. At five points, 61 of 62 goal-averaged advantages over forward remain with both packets masked. The only reversal trails the fitted uninterrupted command by 21.875 points.
+
+[ADR-0016](../ADR/0016-isolate-the-packet-at-the-correction-boundary.md) separates the prospective 50 + 70 interface from the historical 60 + 20 collector. All 65,536 binary outcome pairs and the time-cutoff controls passed. These checks used archived or constructed data. The 50 + 70 decision policy has not been evaluated on a new robot bank. No change to A1, test allocation, registration, transfer training, hardware trial or score.

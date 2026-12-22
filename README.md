@@ -16,7 +16,9 @@
 
 **[Study 01 · Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA)** predicts the effect of a floor change before the first crossing. We share its simulation bank and evaluate the decision independently. [Read the paper (PDF)](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/paper/main.pdf)
 
-**[Démiurge](https://github.com/CLMNTGQ/Demiurge)** is the shared MuJoCo simulator for the next experiments. Its [plate with mechanical memory](https://github.com/CLMNTGQ/Demiurge/blob/main/docs/MicroDuck-Specification.pdf) has been tested in isolation. The results above use the original two-tile setup.
+**[22 December · Development audit](revision/decision_boundary.md)** — After the arc, successful corrections differ enough to make floor identity valuable in **88 of 46,080** dependent comparisons. Only four of the 84 affected rows repeat across both launches. The prospective interface excludes measurements after tick 50.
+
+**[Démiurge](https://github.com/CLMNTGQ/Demiurge)** has completed its [first articulated crossing](https://github.com/CLMNTGQ/Demiurge/blob/main/CROSSING.md). The simulator reproduces fixed-step runs but fails its 5 mm terminal drift criterion. All study scores here still use the original two-tile setup. No new plate trajectories enter these models.
 
 [Paper source](paper/main.tex) · [Future protocol and limits](nextstep.md) · [Research archive](revision/README.md)
 
