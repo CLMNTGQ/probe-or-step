@@ -6,6 +6,16 @@
 **Result.** At a five-point cost, predicted gain averaged −7.19 points and observed gain −7.61. The arc beat forward motion in 62 of 144 settings and a fitted fixed command in **none**.<br>
 **Limit.** Only 32 evaluation families were reused across the grid. No untouched confirmation or hardware trial was run.
 
+**Simulation limitation.** The [motor audit](sweep/MOTOR-AUDIT.md) found a friction indexing error in the original dynamics. All 16 sampled trajectories changed under the corrected lookup. The scores below describe the historical version only.
+
+## Why the first choice matters · 26 December 2026
+
+**The movement explains most of the gain.** A [post hoc policy](revision/switch.md) can choose an uninterrupted command, a forward prefix or a paid arc. At a five-point charge it gains **2.055 points** over the fitted free option. Reading the arc packet contributes **0.067 points** with the initial choices fixed. All 68 selected arcs still win without the reading and target the same location.
+
+**Physical limitation.** The ridge forecast improves arc endpoint error from 9.364 to 7.335 mm but worsens relative displacement error from 3.604 to 4.283 mm. The evidence supports a small correction benefit on the historical bank. The specific action-response hypothesis fails.
+
+[Two-option ceiling](revision/ceiling.md) · [Results and uncertainty](revision/switch.md) · [Reproduce](sweep/verify_switch.sh) · [Decision](AIDR/0025-separate-correction-from-first-choice.md)
+
 ## What information would change the correction? · 23 December 2026
 
 **Verified progress.** After the arc, an oracle choosing between two corrections captures **320 of 329** extra successful states available with perfect knowledge of floor and launch. This is a calculation with all outcomes known. The best binary message can group different floors together.

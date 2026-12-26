@@ -177,3 +177,13 @@ The manuscript now presents the two-draw sensitivity and this oracle comparison 
 ## 2026-12-23 · From perfect messages to a sensor-based switch
 
 The [packet design](packet_design.md) followed the privileged calculation. One pair selected on other families and one nearest packet at the fork yielded [76 improvements and 82 harmful switches](packet.md) after the arc. The first selector gains over forward while losing to the fitted uninterrupted command at every tested price. The manuscript distinguishes this rule from the historical classifier and preserves the earlier primary. No new families, model transfer, hardware, formal registration or score change.
+
+## 2026-12-26 · Cycle 04 · What changes the initial choice?
+
+Reproduced the draft [switch experiment](switch_design.md) and its [all-pairs audit](switch_audit.md) on the same exposed two-tile bank. A fixed ridge rescued 136 failures and spoiled 66 successes after the arc. Relative displacement RMSE increased from 3.604 to 4.283 mm. The [floor-matching diagnostic](attribution_design.md) found a small conditional effect. The intended physical claim stops.
+
+The [two-prefix ceiling](ceiling.md) motivated a [separate post hoc policy comparison](menu_design.md) with the fitted uninterrupted command available at the initial choice. At five points, the [three-option policy](switch.md) gained 2.055 points over the fitted free option. Masking the arc packet at fixed choices cost 0.067 points. Every selected arc still beat its free alternative without the reading, and all 68 arcs targeted the same goal. See [AIDR-0025](../AIDR/0025-separate-correction-from-first-choice.md) and [verification](../sweep/verify_switch.sh). No new families, hardware, transferred model, score change or amendment to A1.
+
+### Engineering limitation · legacy motor mapping
+
+The independent [two-tile check](../sweep/MOTOR-AUDIT.md) matched the 16 sampled reference trajectories. Their packets and endpoints changed under the DOF correction. All decision tables above remain tied to the legacy mapping. Revalidate on a complete corrected bank before carrying over physical interpretations.
