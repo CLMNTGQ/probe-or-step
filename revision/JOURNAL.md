@@ -187,3 +187,9 @@ The [two-prefix ceiling](ceiling.md) motivated a [separate post hoc policy compa
 ### Engineering limitation · legacy motor mapping
 
 The independent [two-tile check](../sweep/MOTOR-AUDIT.md) matched the 16 sampled reference trajectories. Their packets and endpoints changed under the DOF correction. All decision tables above remain tied to the legacy mapping. Revalidate on a complete corrected bank before carrying over physical interpretations.
+
+## 2026-12-27 · Can a different price make the reading decisive?
+
+The [grid replay](break_even.md) and [continuous interval audit](price_intervals.md) use the same historical menu and families. No query has a shared fee within 0–10 points meeting both packet controls in both blocks. Two qualify in the pooled data alone, with neither selected. One selected interval survives outside this range on one target. The separate perfect-floor diagnostic exceeds five points in both blocks on one different query. Keep the menu fixed under [AIDR-0026](../AIDR/0026-test-intervals-at-fixed-motion.md).
+
+The new 50 + 70 branch underwent synthetic packet-access checks only. All evidence on decision value comes from the earlier 60 + 20 archive and remains conditional on that motor implementation. No new simulation, neural training, random streams, confirmation, model transfer, hardware, manuscript or A1 change.

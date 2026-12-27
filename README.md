@@ -8,6 +8,10 @@
 
 **Simulation limitation.** The [motor audit](sweep/MOTOR-AUDIT.md) found a friction indexing error in the original dynamics. All 16 sampled trajectories changed under the corrected lookup. The scores below describe the historical version only.
 
+## Did the price grid miss a useful reading? · 27 December 2026
+
+**Across the entire 0–10 point range, no query has a common price at which the reading makes an otherwise unprofitable arc win in both family blocks.** Two of 720 queries qualify when pooled. The initial selector declines both at the relevant prices. [The interval check](revision/price_intervals.md) preserves ties, masked and shuffled controls, and an out-of-range exception. Keep the menu and fees unchanged.
+
 ## When the reading changes the decision · 27 December 2026
 
 **At a five-point price the reading changes whether the mean arc advantage is positive in 0 of 720 queries.** The [break-even check](revision/break_even.md) holds motion and price fixed. At ten points, one unselected query crosses the threshold in the pooled data. No crossing repeats on both family blocks at any of the four prices. Preserve the free uninterrupted command and freeze this menu.
