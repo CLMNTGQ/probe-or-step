@@ -8,6 +8,10 @@
 
 **Simulation limitation.** The [motor audit](sweep/MOTOR-AUDIT.md) found a friction indexing error in the original dynamics. All 16 sampled trajectories changed under the corrected lookup. The scores below describe the historical version only.
 
+## When the reading changes the decision · 27 December 2026
+
+**At a five-point price the reading changes whether the mean arc advantage is positive in 0 of 720 queries.** The [break-even check](revision/break_even.md) holds motion and price fixed. At ten points, one unselected query crosses the threshold in the pooled data. No crossing repeats on both family blocks at any of the four prices. Preserve the free uninterrupted command and freeze this menu.
+
 ## Why the first choice matters · 26 December 2026
 
 **The movement explains most of the gain.** A [post hoc policy](revision/switch.md) can choose an uninterrupted command, a forward prefix or a paid arc. At a five-point charge it gains **2.055 points** over the fitted free option. Reading the arc packet contributes **0.067 points** with the initial choices fixed. All 68 selected arcs still win without the reading and target the same location.
