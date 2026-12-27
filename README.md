@@ -10,6 +10,6 @@ Can the robot tell before moving whether the information gained from a test step
 
 ## Current status
 
-**The movement itself explains most of the benefit.** At a five-point cost, [all 68 selected turns](revision/switch.md) still beat the free alternative when we withheld the reading.
+**The value of the reading remains unproven.** In the [historical study](revision/switch.md), all 68 selected turns still beat the free alternative when the reading was withheld.
 
-A [motor friction error](sweep/MOTOR-AUDIT.md) limits these findings. The [benefit of paying for the reading](revision/price_intervals.md) remains unconfirmed.
+On [one simulator test start](revision/resolution.md), changing the integration step changed which corrections succeeded in 22 of 60 contexts. New policy evaluation awaits validation of [Démiurge](https://github.com/CLMNTGQ/Demiurge/blob/main/CONTACT.md).

@@ -193,3 +193,11 @@ The independent [two-tile check](../sweep/MOTOR-AUDIT.md) matched the 16 sampled
 The [grid replay](break_even.md) and [continuous interval audit](price_intervals.md) use the same historical menu and families. No query has a shared fee within 0–10 points meeting both packet controls in both blocks. Two qualify in the pooled data alone, with neither selected. One selected interval survives outside this range on one target. The separate perfect-floor diagnostic exceeds five points in both blocks on one different query. Keep the menu fixed under [AIDR-0026](../AIDR/0026-test-intervals-at-fixed-motion.md).
 
 The new 50 + 70 branch underwent synthetic packet-access checks only. All evidence on decision value comes from the earlier 60 + 20 archive and remains conditional on that motor implementation. No new simulation, neural training, random streams, confirmation, model transfer, hardware, manuscript or A1 change.
+
+## 2026-12-27 · Can a correction remain optimal when its score changes?
+
+The [independent engineering audit](resolution.md) recovered all 180 pairs of public success masks from 144 held traces. In 22 of the 60 paired-support contexts the sets changed. The best common-command score changed in nine. At least one correction remained optimal at both resolutions in every context, including 28 where all corrections failed. Perfect identity at this fixed launch adds zero points throughout. This retrospective calculation used one exposed engineering start and no learned selector. The new [boundary and fee tests](../sweep/test_resolution.py) use synthetic controls. Keep the paid decision, forecast exchange and confirmation on hold. No new families, A1 change or manuscript revision.
+
+### Relevance of INTACT and SADL
+
+The [companion review](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/intact-sadl.md) examines two ways to improve a world model for control. Action prediction from a visual goal and encoder regularization do not isolate the value of the reading. Retain the same first movement and reveal, mask or shuffle only its sensor packet. Charge once. Report all-fail and all-success ties separately. A common optimal correction can exist even when every continuation fails. Keep the best free and uninterrupted controls. No model or decision interface changed.

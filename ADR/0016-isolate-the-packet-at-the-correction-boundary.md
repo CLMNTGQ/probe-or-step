@@ -32,3 +32,9 @@ Synthetic tests exercised all ten first choices and corrupted later timestamps a
 - [Mutation tests](../sweep/test_boundary.py)
 - [Evidence and limitations](../revision/decision_boundary.md)
 - [Cutoff tests for all ten choices](../sweep/test_price_intervals.py) · [Reviewed revision](https://github.com/CLMNTGQ/probe-or-step/commit/5544c76954df8cbfa9459b9600df53ce211152da)
+
+### Paired engineering audit · 27 December 2026
+
+Keep [resolution scoring](../sweep/resolution.py) separate from the correction interface. The offline evaluator can check digest-pinned traces against public success masks. It never invokes a policy on the held packs. A standalone replay uses the public masks alone. Test decision sensitivity by mutating synthetic sensor samples and timestamps either side of tick 50. For fixed rules, bound paid and free outcomes per case across both resolutions before averaging, with a single fee in points. Keep those bounds separate from statistical uncertainty.
+
+[Engineering audit](../revision/resolution.md) · [Controls](../sweep/test_resolution.py) · [Verification](../sweep/verify_resolution.sh)
