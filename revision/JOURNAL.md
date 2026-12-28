@@ -205,3 +205,11 @@ The [companion review](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/resear
 ## 2026-12-28 · Where do useful corrections disappear?
 
 The [channel diagnostic](channels.md) replays the original archived binary decoder independently of the later ridge study. Of 46,080 paired launch and query comparisons after the arc, 88 need different successful corrections. The packets differ in 77, the decoded bits in 31 and the actions in 21. Nine pairs succeed in both worlds. At five points, an evaluator with launch and family identity gains more than the fee in 38/720 queries in both blocks. Floor identity alone does so in zero. The actual arc packet beats both fixed-motion controls after this fee in zero. One ten-point decision changes under the movement charge on a single goal. The reading alone cannot repay that fee there. Keep [AIDR-0027](../AIDR/0027-separate-launch-floor-and-packet.md) separate from the 50 + 70 engineering replay and A1. No new starts, training, primary change or confirmation.
+
+## 2026-12-28 · Is the packet useful at a fixed floor?
+
+In the [conditional swaps](launch.md), the archived arc rule solves both starts in 0/203 launch conflicts on the same floor. The first stored readings already differ in all 203. In 188 the difference precedes contact with the far tile. A post hoc coverage check limits even a perfect binary assignment to 30/203 under the fixed lookup. All 70 five-point arc wins survive either within-family permutation separately. Keep [AIDR-0027](../AIDR/0027-separate-launch-floor-and-packet.md). This archive lacks a pre-movement observation. No pre-action sensing claim, new policy, training, fresh family, A1 change, confirmation or transfer.
+
+## 2026-12-28 · Correction capacity on exposed cases
+
+The [complete subset comparison](menu-capacity.md) enumerates 255 nonempty menus per query after the binary-rule analysis. At perfect information, the historical arc choices cover 30/203 same-floor launch conflicts, the best two per query 124/203 and the best three 184/203. The five-point oracle ceiling is 38/720 queries even with all eight actions. Preserve the actual zero resolutions, historical motor limitation, paid-information hold and frozen choices. An independent set-based implementation verified all 1,440 records. No selection, policy fit, new trajectories or change to the manuscript.
