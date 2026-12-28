@@ -13,3 +13,7 @@ Keep the saved actions and decoder frozen. Compare their coverage to an oracle f
 ## Consequences
 
 The [complete diagnostic](../revision/menu-capacity.md) shows that the saved choice of actions and the two-action restriction both lose coverage. These are optimistic bounds over exposed historical states. No new correction architecture, training or policy evaluation on the proposed simulator is authorized.
+
+## 28 December 2026 · Selection check
+
+The [transfer audit](../revision/menu-transfer.md) excludes evaluation outcomes from selecting action subsets. Preserve all ties or use an independently specified tie rule. Three actions match the full hindsight query count only with access to evaluation outcomes under the tested selection rule. This provides no basis to expand the deployed choices.

@@ -213,3 +213,11 @@ In the [conditional swaps](launch.md), the archived arc rule solves both starts 
 ## 2026-12-28 · Correction capacity on exposed cases
 
 The [complete subset comparison](menu-capacity.md) enumerates 255 nonempty menus per query after the binary-rule analysis. At perfect information, the historical arc choices cover 30/203 same-floor launch conflicts, the best two per query 124/203 and the best three 184/203. The five-point oracle ceiling is 38/720 queries even with all eight actions. Preserve the actual zero resolutions, historical motor limitation, paid-information hold and frozen choices. An independent set-based implementation verified all 1,440 records. No selection, policy fit, new trajectories or change to the manuscript.
+
+## 2026-12-28 · Does the last sample add a useful distinction?
+
+The [fixed timing design](increment-design.md) varies sensor access while preserving the original 1,200 ms movement and saved choices. The [archive replay](increment.md) finds 159 recoveries and 52 losses after the last arc reading. Relative to exact histories through 1,000 ms, the conditional exchange and the optimal common-choice comparison both give zero gain in every query and block. Only 66 of 4,608 arc states belong to histories split by that sample. For the longer comparison from 800 ms, six queries beat the early rule by more than five points across blocks and none beat the conditional exchange at this fee. No observation before movement is available. Keep [AIDR-0027](../AIDR/0027-separate-launch-floor-and-packet.md), the legacy motor limitation and the payment hold. No new starts, training, selection, A1 change, confirmation or transfer.
+
+## 2026-12-28 · Transfer of correction sets
+
+The [fitting-only selection check](menu-transfer.md) retains all ties from the original 16 fitting families. Of 38 arc queries above five points with all corrections and perfect state information, three actions retain 32 for every fitting tie and 36 for at least one. All 38 concern a single goal. No action table has been exported. Keep the two saved actions, separate the value of measurements from movement, and retain the independent study and simulator holds.
