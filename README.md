@@ -10,6 +10,4 @@ Can the robot tell before moving whether the information gained from a test step
 
 ## Current status
 
-**The value of the reading remains unproven.** In the [historical study](revision/switch.md), all 68 selected turns still beat the free alternative when the reading was withheld.
-
-On [one simulator test start](revision/resolution.md), changing the integration step changed which corrections succeeded in 22 of 60 contexts. New policy evaluation awaits validation of [Démiurge](https://github.com/CLMNTGQ/Demiurge/blob/main/CONTACT.md).
+**The value of the reading remains unproven.** At a five-point cost, the [historical sensor rule](revision/channels.md) beat both controls at identical motion in 0 of 720 queries across both blocks. New policy evaluation awaits [stable corrections](revision/resolution.md) in [Démiurge](https://github.com/CLMNTGQ/Demiurge/blob/main/nextstep.md).

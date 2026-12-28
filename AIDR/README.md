@@ -32,6 +32,7 @@ This register covers model choices, observations, learning objectives, metrics a
 | [AIDR-0024](0024-measure-what-a-correction-message-can-change.md) | Measure what a correction message can change | Accepted for development |
 | [AIDR-0025](0025-separate-correction-from-first-choice.md) | Separate the value of correction from the first movement | Accepted for development |
 | [AIDR-0026](0026-test-intervals-at-fixed-motion.md) | Check the full price range at fixed motion | Diagnostic accepted, payment claim stopped on this archive |
+| [AIDR-0027](0027-separate-launch-floor-and-packet.md) | Separate launch, floor and packet information at a fixed motion | Diagnostic accepted, payment claim on hold |
 
 ## Add a decision
 
