@@ -35,6 +35,7 @@ This register covers model choices, observations, learning objectives, metrics a
 | [AIDR-0027](0027-separate-launch-floor-and-packet.md) | Separate launch, floor and packet information at a fixed motion | Diagnostic accepted, payment claim on hold |
 | [AIDR-0028](0028-bound-correction-capacity.md) | Check available corrections before attributing failure to sensors | Development ceiling only |
 | [AIDR-0029](0029-value-a-bit-at-fixed-launch.md) | Value a second observation after a free reading | Controlled decision diagnostic only |
+| [AIDR-0030](0030-retain-free-launch-ties.md) | Retain every optimal free launch | Decision diagnostic only |
 
 ## Add a decision
 

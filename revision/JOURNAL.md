@@ -225,3 +225,9 @@ The [fitting-only selection check](menu-transfer.md) retains all ties from the o
 ## 2026-12-29 · Does a noisy displacement bit pay on the controlled guide?
 
 The [prespecified development calculation](../fixtures/DESIGN.md) used two known candidate worlds, a free 40 ms bit, an optional 100 ms bit and 25 velocity corrections. The [results](../fixtures/README.md) give 10/24 stiffness wins and 0/24 relaxation wins over the best free launch and conditional exchange at equal prior and five points. No level passes both goals at all masses. Relaxation already has perfect free success in 23/24 contexts. All 9,600 goal labels and all 144 five-point decisions survive step refinement. This is a controlled bound under known mechanics. No new robot observations, fit, change of A1, transfer or confirmation.
+
+## 2026-12-29 · Value of changing the first movement
+
+[Controlled guide](../active_test/README.md) · [AIDR 30](../AIDR/0030-retain-free-launch-ties.md)
+
+Recounting all ties preserves ten stiffness purchases but removes any necessity to change motion. In the new threshold panel a blind plan attains the perfect-information bound in every primary context. Stop this branch. No A1 use, robot experiment, transfer or manuscript revision.

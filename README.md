@@ -10,4 +10,4 @@ Can the robot tell before moving whether the information gained from a test step
 
 ## Current status
 
-In a [controlled experiment](fixtures/README.md) with known mechanics, a paid reading helped in 10 of 24 stiffness cases and none of 24 relaxation cases. **Its value for MicroDuck remains unproven.**
+A [controlled study](active_test/README.md) found that buying a reading helped in 10 of 24 stiffness cases. All ten allowed the same initial movement as a free optimum. **The need for an exploratory step remains unproven.**
