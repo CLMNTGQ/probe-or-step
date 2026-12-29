@@ -10,4 +10,4 @@ Can the robot tell before moving whether the information gained from a test step
 
 ## Current status
 
-**The value of a paid reading remains unproven.** On the historical arc, [later readings](revision/increment.md) changed the correction but did not justify a five-point fee against all controls. Even [perfect information](revision/menu-transfer.md) could clear that fee over a constant correction for only one of five goals.
+In a [controlled experiment](fixtures/README.md) with known mechanics, a paid reading helped in 10 of 24 stiffness cases and none of 24 relaxation cases. **Its value for MicroDuck remains unproven.**

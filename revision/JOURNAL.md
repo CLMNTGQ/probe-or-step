@@ -221,3 +221,7 @@ The [fixed timing design](increment-design.md) varies sensor access while preser
 ## 2026-12-28 · Transfer of correction sets
 
 The [fitting-only selection check](menu-transfer.md) retains all ties from the original 16 fitting families. Of 38 arc queries above five points with all corrections and perfect state information, three actions retain 32 for every fitting tie and 36 for at least one. All 38 concern a single goal. No action table has been exported. Keep the two saved actions, separate the value of measurements from movement, and retain the independent study and simulator holds.
+
+## 2026-12-29 · Does a noisy displacement bit pay on the controlled guide?
+
+The [prespecified development calculation](../fixtures/DESIGN.md) used two known candidate worlds, a free 40 ms bit, an optional 100 ms bit and 25 velocity corrections. The [results](../fixtures/README.md) give 10/24 stiffness wins and 0/24 relaxation wins over the best free launch and conditional exchange at equal prior and five points. No level passes both goals at all masses. Relaxation already has perfect free success in 23/24 contexts. All 9,600 goal labels and all 144 five-point decisions survive step refinement. This is a controlled bound under known mechanics. No new robot observations, fit, change of A1, transfer or confirmation.
