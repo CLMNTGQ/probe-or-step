@@ -231,3 +231,7 @@ The [prespecified development calculation](../fixtures/DESIGN.md) used two known
 [Controlled guide](../active_test/README.md) · [AIDR 30](../AIDR/0030-retain-free-launch-ties.md)
 
 Recounting all ties preserves ten stiffness purchases but removes any necessity to change motion. In the new threshold panel a blind plan attains the perfect-information bound in every primary context. Stop this branch. No A1 use, robot experiment, transfer or manuscript revision.
+
+## 2026-12-29 · Cycle 22 sensor review
+
+[Single-bit audit](../measurement22/README.md) checks 90 distinct physical pairs without duplicating goals. The 100 ms reading can distinguish the hidden spring more reliably than the 40 ms reading. Perfect information still has no marginal decision value at the primary setting. Keep A1, learned selection, transfer and both manuscripts unchanged.
