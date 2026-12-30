@@ -10,4 +10,4 @@ Can the robot tell before moving whether the information gained from a test step
 
 ## Current status
 
-A [controlled study](active_test/README.md) found that buying a reading helped in 10 of 24 stiffness cases. All ten allowed the same initial movement as a free optimum. **The need for an exploratory step remains unproven.**
+A paid reading helped in 10 of 24 stiffness cases at equal odds and a five-point fee. Across [78 controlled contexts](headroom23/README.md), at least one optimal free movement stays optimal with both readings. **None requires a different first step.**
