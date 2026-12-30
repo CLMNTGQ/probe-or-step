@@ -1,6 +1,6 @@
-# ADR-0011 · Own sensing costs, permissions and correction decisions
+# ADR-07 · Own sensing costs, permissions and correction decisions
 
-Study boundary · First recorded 21 December 2026 · Reviewed 30 December 2026
+Study boundary · 21 December 2026
 
 ## Context
 
@@ -16,6 +16,4 @@ A transfer requires matching action sequences, clocks and a decision that benefi
 
 ## Evidence
 
-[Companion boundary](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/ADR/0012-keep-prediction-and-paid-measurement-as-separate-studies.md) · [Shared file contract](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/ADR/0016-share-mujoco-outcomes-without-a-runtime-dependency.md) · [Local replay](../sweep/README.md)
-
-Original records · [ADR-0011](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0011-separate-the-measurement-study-from-the-prediction-study.md)
+[Companion boundary](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/ADR/06-keep-prediction-and-paid-measurement-as-separate-studies.md) · [Shared file contract](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/ADR/07-share-mujoco-outcomes-without-a-runtime-dependency.md) · [Local replay](../sweep/README.md)

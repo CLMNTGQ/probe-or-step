@@ -1,6 +1,6 @@
-# ADR-0016 · Enforce the sensor cutoff at the correction interface
+# ADR-08 · Enforce the sensor cutoff at the correction interface
 
-Development contract · robot evaluation on hold · First recorded 22 December 2026 · Reviewed 30 December 2026
+Development contract · robot evaluation on hold · 22 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ Keep the historical 60 + 20 bank separate. Later samples must not affect either 
 ## Evidence
 
 [Interface](../revision/decision_boundary.md) · [Implementation](../sweep/decision_boundary.py) · [Cutoff tests](../sweep/test_boundary.py)
-
-Original records · [ADR-0016](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0016-isolate-the-packet-at-the-correction-boundary.md)

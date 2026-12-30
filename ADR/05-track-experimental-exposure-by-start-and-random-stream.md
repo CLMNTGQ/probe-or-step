@@ -1,6 +1,6 @@
-# ADR-0008 · Track exposure by start, ancestry and random stream
+# ADR-05 · Track exposure by start, ancestry and random stream
 
-Evidence policy · First recorded 21 December 2026 · Reviewed 30 December 2026
+Evidence policy · 21 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ Mark unresolved ancestry as uncertain. Reuse remains development work. Verify li
 ## Evidence
 
 [Seed register](../revision/SEEDS.md) · [Calibration record](../revision/CALIBRATION.md)
-
-Original records · [ADR-0008](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0008-track-experimental-exposure-by-start-and-random-stream.md)

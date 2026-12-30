@@ -1,6 +1,6 @@
 # Does numerical drift change the best available correction?
 
-27 December 2026 · Engineering audit before evaluating the additional minimax diagnostic · [Packet contract](../ADR/0016-isolate-the-packet-at-the-correction-boundary.md)
+27 December 2026 · Engineering audit before evaluating the additional minimax diagnostic · [Packet contract](../ADR/08-isolate-the-packet-at-the-correction-boundary.md)
 
 The [published stability audit](https://github.com/CLMNTGQ/Demiurge/blob/b702d51f29fa0d252a9340f708a3e3f25c32804d/REFRESH.md) already reports changing success sets and no disjoint pair on one exposed start. Reproduce these counts independently. A changed label may still leave a common best command. Test that explanation on every context using a retrospective diagnostic defined here. No new starts, solver selection, policy fit or change to A1.
 

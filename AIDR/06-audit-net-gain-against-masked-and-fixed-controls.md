@@ -1,6 +1,6 @@
-# AIDR-0023 · Require matched controls for net information value
+# AIDR-06 · Require matched controls for net information value
 
-Evaluation rule · First recorded 21 December 2026 · Reviewed 30 December 2026
+Evaluation rule · 21 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ Report calibration, regret and effects by goal and family block. Distinguish for
 ## Evidence
 
 [Design](../sweep/DESIGN.md) · [Numerical audit](../revision/AUDIT.md) · [Feedback controls](../revision/FEEDBACK.md) · [Original scores](../sweep/results/summary.csv)
-
-Original records · [AIDR-0023](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0023-audit-net-gain-against-masked-and-fixed-controls.md) · [AIDR-0005](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0005-vary-goal-geometry-and-prior-information-before-attributing-a-probe.md) · [AIDR-0010](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0010-audit-the-numerical-planner-before-interpreting-gesture-counts.md) · [AIDR-0015](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0015-separate-consequence-prediction-from-corrective-feedback.md)

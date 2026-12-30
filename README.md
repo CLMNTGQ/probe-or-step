@@ -12,4 +12,4 @@ Can the robot tell before moving whether the information gained from a test step
 
 A paid reading helped in 10 of 24 stiffness cases at equal odds and a five-point fee. Across [78 controlled contexts](headroom23/README.md), at least one optimal free movement stays optimal with both readings. **None requires a different first step.**
 
-[ADR](ADR/README.md) · [AIDR](AIDR/README.md) · [Decision history](docs/decision-history.md)
+[ADR](ADR/README.md) · [AIDR](AIDR/README.md)

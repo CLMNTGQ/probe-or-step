@@ -140,7 +140,7 @@ The development review remains open. A1 is still the draft primary. The proposed
 
 The user requested 1A and 1B. The [prospective 1B amendment](https://github.com/CLMNTGQ/probe-or-step/commit/a4834d7204675f4ffcef6c89688f279773b25aa3) was recorded after reproducing the five original files. The [companion projection audit](https://github.com/CLMNTGQ/Physical-JEPA/blob/6ac6cec4adcc26e63da463faf4e7f34fdce43f10/research/projection-audit.md) uses its own earlier bank. No forecast or target trajectory entered this planner.
 
-[Results](correction_window.md) · [Corrections by start](correction_masks.csv) · [Replay](correction_data.md) · [Decision](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0022-keep-measurement-purchase-separate-from-a-longer-turn.md). Reused the 64 calibration starts. The 82,944 walking branches include the original 31,104 outcomes. Fixed an indexing error in archive validation and reran collection. Original outcomes and 128 uninterrupted boundary replays agree exactly. Eight additional uninterrupted case checks document the two disjoint starts. The mask-based check verified 1,280 validation decisions across dependent comparisons. Six tables and the geometry figure matched on replay. The pushing control is analytic and unchanged.
+[Results](correction_window.md) · [Corrections by start](correction_masks.csv) · [Replay](correction_data.md) · [AIDR-04](../AIDR/04-make-measurement-purchase-the-draft-primary-a1.md). Reused the 64 calibration starts. The 82,944 walking branches include the original 31,104 outcomes. Fixed an indexing error in archive validation and reran collection. Original outcomes and 128 uninterrupted boundary replays agree exactly. Eight additional uninterrupted case checks document the two disjoint starts. The mask-based check verified 1,280 validation decisions across dependent comparisons. Six tables and the geometry figure matched on replay. The pushing control is analytic and unchanged.
 
 With free waiting, the paired planner switches on 0/32 under the original duration and 1/32 or 2/32 with the extension. The four-neighbor rule gains zero at 1.3 s. The literal zero-opportunity stopping rule is not met. The prior two-task failure stands.
 
@@ -160,7 +160,7 @@ Both repositories reproduce the same physical and joint tables. The Study 02 wra
 
 The requested development follow-up replayed the frozen two-tile archive and all original scores. The [post hoc audit](decision_boundary.md) found disjoint successful corrections in 88 of 46,080 dependent comparisons after the arc and one after forward motion. Of 84 arc rows affected on either reset, four were affected on both. At five points, 61 of 62 goal-averaged advantages over forward remain with both packets masked. The only reversal trails the fitted uninterrupted command by 21.875 points.
 
-[ADR-0016](../ADR/0016-isolate-the-packet-at-the-correction-boundary.md) separates the prospective 50 + 70 interface from the historical 60 + 20 collector. All 65,536 binary outcome pairs and the time-cutoff controls passed. These checks used archived or constructed data. The 50 + 70 decision policy has not been evaluated on a new robot bank. No change to A1, test allocation, registration, transfer training, hardware trial or score.
+[ADR-08](../ADR/08-isolate-the-packet-at-the-correction-boundary.md) separates the prospective 50 + 70 interface from the historical 60 + 20 collector. All 65,536 binary outcome pairs and the time-cutoff controls passed. These checks used archived or constructed data. The 50 + 70 decision policy has not been evaluated on a new robot bank. No change to A1, test allocation, registration, transfer training, hardware trial or score.
 
 ## 2026-12-22 · Cycle 02 · Robustness of floor-specific corrections
 
@@ -170,7 +170,7 @@ The original four radii and all five goals remain in the tables. No use of new s
 
 ## 2026-12-23 · Which information could change a correction?
 
-The [four-state comparison](reveal.md) uses all five goals and all archived two-tile launches. Even with both labels the largest goal-averaged arc gain is 2.8125 points. A perfect binary message covers 320 of 329 extra successful states. Nine rows disprove exact sufficiency. At a single goal, 23 cells cross five points, so the negative goal-averaged result cannot be applied to every task. See [AIDR-0024](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0024-measure-what-a-correction-message-can-change.md).
+The [four-state comparison](reveal.md) uses all five goals and all archived two-tile launches. Even with both labels the largest goal-averaged arc gain is 2.8125 points. A perfect binary message covers 320 of 329 extra successful states. Nine rows disprove exact sufficiency. At a single goal, 23 cells cross five points, so the negative goal-averaged result cannot be applied to every task. See [the correction message comparison](experiment-notes.md#privileged-correction-messages).
 
 The manuscript now presents the two-draw sensitivity and this oracle comparison as exploratory limitations. A1, original outcomes, stopping rules, seed exclusions and the scorecard remain unchanged. No confirmation, transfer, neural training or hardware trial.
 
@@ -182,7 +182,7 @@ The [packet design](packet_design.md) followed the privileged calculation. One p
 
 Reproduced the draft [switch experiment](switch_design.md) and its [all-pairs audit](switch_audit.md) on the same exposed two-tile bank. A fixed ridge rescued 136 failures and spoiled 66 successes after the arc. Relative displacement RMSE increased from 3.604 to 4.283 mm. The [floor-matching diagnostic](attribution_design.md) found a small conditional effect. The intended physical claim stops.
 
-The [two-prefix ceiling](ceiling.md) motivated a [separate post hoc policy comparison](menu_design.md) with the fitted uninterrupted command available at the initial choice. At five points, the [three-option policy](switch.md) gained 2.055 points over the fitted free option. Masking the arc packet at fixed choices cost 0.067 points. Every selected arc still beat its free alternative without the reading, and all 68 arcs targeted the same goal. See [AIDR-0025](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0025-separate-correction-from-first-choice.md) and [verification](../sweep/verify_switch.sh). No new families, hardware, transferred model, score change or amendment to A1.
+The [two-prefix ceiling](ceiling.md) motivated a [separate post hoc policy comparison](menu_design.md) with the fitted uninterrupted command available at the initial choice. At five points, the [three-option policy](switch.md) gained 2.055 points over the fitted free option. Masking the arc packet at fixed choices cost 0.067 points. Every selected arc still beat its free alternative without the reading, and all 68 arcs targeted the same goal. See [AIDR-05](../AIDR/05-compare-keeping-correcting-and-probing-as-separate-interventions.md) and [verification](../sweep/verify_switch.sh). No new families, hardware, transferred model, score change or amendment to A1.
 
 ### Engineering limitation · legacy motor mapping
 
@@ -190,7 +190,7 @@ The independent [two-tile check](../sweep/MOTOR-AUDIT.md) matched the 16 sampled
 
 ## 2026-12-27 · Can a different price make the reading decisive?
 
-The [grid replay](break_even.md) and [continuous interval audit](price_intervals.md) use the same historical menu and families. No query has a shared fee within 0–10 points meeting both packet controls in both blocks. Two qualify in the pooled data alone, with neither selected. One selected interval survives outside this range on one target. The separate perfect-floor diagnostic exceeds five points in both blocks on one different query. Keep the menu fixed under [AIDR-0026](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0026-test-intervals-at-fixed-motion.md).
+The [grid replay](break_even.md) and [continuous interval audit](price_intervals.md) use the same historical menu and families. No query has a shared fee within 0–10 points meeting both packet controls in both blocks. Two qualify in the pooled data alone, with neither selected. One selected interval survives outside this range on one target. The separate perfect-floor diagnostic exceeds five points in both blocks on one different query. Keep the menu fixed as specified in [the price interval protocol](price_intervals.md).
 
 The new 50 + 70 branch underwent synthetic packet-access checks only. All evidence on decision value comes from the earlier 60 + 20 archive and remains conditional on that motor implementation. No new simulation, neural training, random streams, confirmation, model transfer, hardware, manuscript or A1 change.
 
@@ -204,11 +204,11 @@ The [companion review](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/resear
 
 ## 2026-12-28 · Where do useful corrections disappear?
 
-The [channel diagnostic](channels.md) replays the original archived binary decoder independently of the later ridge study. Of 46,080 paired launch and query comparisons after the arc, 88 need different successful corrections. The packets differ in 77, the decoded bits in 31 and the actions in 21. Nine pairs succeed in both worlds. At five points, an evaluator with launch and family identity gains more than the fee in 38/720 queries in both blocks. Floor identity alone does so in zero. The actual arc packet beats both fixed-motion controls after this fee in zero. One ten-point decision changes under the movement charge on a single goal. The reading alone cannot repay that fee there. Keep [AIDR-0027](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0027-separate-launch-floor-and-packet.md) separate from the 50 + 70 engineering replay and A1. No new starts, training, primary change or confirmation.
+The [channel diagnostic](channels.md) replays the original archived binary decoder independently of the later ridge study. Of 46,080 paired launch and query comparisons after the arc, 88 need different successful corrections. The packets differ in 77, the decoded bits in 31 and the actions in 21. Nine pairs succeed in both worlds. At five points, an evaluator with launch and family identity gains more than the fee in 38/720 queries in both blocks. Floor identity alone does so in zero. The actual arc packet beats both fixed-motion controls after this fee in zero. One ten-point decision changes under the movement charge on a single goal. The reading alone cannot repay that fee there. Keep [the distinction between launch, surface and packet identity](experiment-notes.md#launch-surface-and-packet-identity) separate from the 50 + 70 engineering replay and A1. No new starts, training, primary change or confirmation.
 
 ## 2026-12-28 · Is the packet useful at a fixed floor?
 
-In the [conditional swaps](launch.md), the archived arc rule solves both starts in 0/203 launch conflicts on the same floor. The first stored readings already differ in all 203. In 188 the difference precedes contact with the far tile. A post hoc coverage check limits even a perfect binary assignment to 30/203 under the fixed lookup. All 70 five-point arc wins survive either within-family permutation separately. Keep [AIDR-0027](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0027-separate-launch-floor-and-packet.md). This archive lacks a pre-movement observation. No pre-action sensing claim, new policy, training, fresh family, A1 change, confirmation or transfer.
+In the [conditional swaps](launch.md), the archived arc rule solves both starts in 0/203 launch conflicts on the same floor. The first stored readings already differ in all 203. In 188 the difference precedes contact with the far tile. A post hoc coverage check limits even a perfect binary assignment to 30/203 under the fixed lookup. All 70 five-point arc wins survive either within-family permutation separately. Keep [the distinction between launch, surface and packet identity](experiment-notes.md#launch-surface-and-packet-identity). This archive lacks a pre-movement observation. No pre-action sensing claim, new policy, training, fresh family, A1 change, confirmation or transfer.
 
 ## 2026-12-28 · Correction capacity on exposed cases
 
@@ -216,7 +216,7 @@ The [complete subset comparison](menu-capacity.md) enumerates 255 nonempty menus
 
 ## 2026-12-28 · Does the last sample add a useful distinction?
 
-The [fixed timing design](increment-design.md) varies sensor access while preserving the original 1,200 ms movement and saved choices. The [archive replay](increment.md) finds 159 recoveries and 52 losses after the last arc reading. Relative to exact histories through 1,000 ms, the conditional exchange and the optimal common-choice comparison both give zero gain in every query and block. Only 66 of 4,608 arc states belong to histories split by that sample. For the longer comparison from 800 ms, six queries beat the early rule by more than five points across blocks and none beat the conditional exchange at this fee. No observation before movement is available. Keep [AIDR-0027](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0027-separate-launch-floor-and-packet.md), the legacy motor limitation and the payment hold. No new starts, training, selection, A1 change, confirmation or transfer.
+The [fixed timing design](increment-design.md) varies sensor access while preserving the original 1,200 ms movement and saved choices. The [archive replay](increment.md) finds 159 recoveries and 52 losses after the last arc reading. Relative to exact histories through 1,000 ms, the conditional exchange and the optimal common-choice comparison both give zero gain in every query and block. Only 66 of 4,608 arc states belong to histories split by that sample. For the longer comparison from 800 ms, six queries beat the early rule by more than five points across blocks and none beat the conditional exchange at this fee. No observation before movement is available. Keep [the distinction between launch, surface and packet identity](experiment-notes.md#launch-surface-and-packet-identity), the legacy motor limitation and the payment hold. No new starts, training, selection, A1 change, confirmation or transfer.
 
 ## 2026-12-28 · Transfer of correction sets
 
@@ -228,7 +228,7 @@ The [prespecified development calculation](../fixtures/DESIGN.md) used two known
 
 ## 2026-12-29 · Value of changing the first movement
 
-[Controlled guide](../active_test/README.md) · [AIDR 30](../AIDR/0030-retain-free-launch-ties.md)
+[Controlled guide](../active_test/README.md) · [AIDR-07](../AIDR/07-retain-free-launch-ties.md)
 
 Recounting all ties preserves ten stiffness purchases but removes any necessity to change motion. In the new threshold panel a blind plan attains the perfect-information bound in every primary context. Stop this branch. No A1 use, robot experiment, transfer or manuscript revision.
 
@@ -238,8 +238,4 @@ Recounting all ties preserves ten stiffness purchases but removes any necessity 
 
 ## 2026-12-30 · Cycle 23 decision feasibility
 
-The [archive audit](../headroom23/README.md) covers 78 nominal full-menu contexts. A shared correction exists in 58. In nine no launch can reach the goal in both worlds even with separate corrections. In the remaining 11 stiffness contexts, one launch maximizes the displacement gap at both observation times among launches with conflicting successful corrections. Under the original independent midpoint bits this excludes a need to change launch at every prior and nonnegative common fee. At equal prior and five points, 11 contexts allow enough perfect-information gain and ten justify the actual purchase. Retain [AIDR 31](../AIDR/0031-bound-sensing-before-changing-motion.md). No new dynamics, seeds, training, A1 change, robot claim, transfer or manuscript revision.
-
-## 2026-12-30 · Decision register review
-
-The [decision history](../docs/decision-history.md) links earlier entries to their current scope. See the [experiment notes](experiment-notes.md) for individual tests. The draft A1, failed screens, exposure ledger and evidence remain unchanged.
+The [archive audit](../headroom23/README.md) covers 78 nominal full-menu contexts. A shared correction exists in 58. In nine no launch can reach the goal in both worlds even with separate corrections. In the remaining 11 stiffness contexts, one launch maximizes the displacement gap at both observation times among launches with conflicting successful corrections. Under the original independent midpoint bits this excludes a need to change launch at every prior and nonnegative common fee. At equal prior and five points, 11 contexts allow enough perfect-information gain and ten justify the actual purchase. Retain [AIDR-08](../AIDR/08-bound-sensing-before-changing-motion.md). No new dynamics, seeds, training, A1 change, robot claim, transfer or manuscript revision.

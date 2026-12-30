@@ -1,6 +1,6 @@
 # Why a better reading cannot require a different launch here
 
-30 December 2026 · Cycle 23 · [Development plan](DESIGN.md) · [Decision record](../AIDR/0031-bound-sensing-before-changing-motion.md) · [All contexts](results/primary.csv)
+30 December 2026 · Cycle 23 · [Development plan](DESIGN.md) · [Decision record](../AIDR/08-bound-sensing-before-changing-motion.md) · [All contexts](results/primary.csv)
 
 **Keep the exploration study closed on these guides.** In all 78 nominal contexts, some launch that is optimal with free sensing remains optimal if both bits are available. This holds for **every prior and every nonnegative fixed fee** under the specified two-world observation model. It follows from the correction sets and the ordering of the two channels. The archived fee grid alone could not establish it.
 

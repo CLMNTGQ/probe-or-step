@@ -1,6 +1,6 @@
-# AIDR-0001 · Distinguish useful feedback from deliberate exploration
+# AIDR-01 · Distinguish useful feedback from deliberate exploration
 
-Research question · First recorded 21 December 2026 · Reviewed 30 December 2026
+Research question · 21 December 2026
 
 ## Context
 
@@ -16,6 +16,4 @@ A useful reading supports a sensing claim. A movement claim additionally needs a
 
 ## Evidence
 
-[Initial experiment](../research/microduck-sim/README.md) · [Interventions](0016-compare-keeping-correcting-and-probing-as-separate-interventions.md) · [Free ties](0030-retain-free-launch-ties.md)
-
-Original records · [AIDR-0001](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0001-separate-the-value-of-history-from-the-value-of-exploration.md)
+[Initial experiment](../research/microduck-sim/README.md) · [Interventions](05-compare-keeping-correcting-and-probing-as-separate-interventions.md) · [Free ties](07-retain-free-launch-ties.md)

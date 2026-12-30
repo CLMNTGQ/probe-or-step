@@ -1,6 +1,6 @@
-# ADR-0002 · Keep evidence from distinct physical domains separate
+# ADR-01 · Keep evidence from distinct physical domains separate
 
-Study scope · First recorded 21 December 2026 · Reviewed 30 December 2026
+Study scope · 21 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ A successful control cannot validate a different domain. The proposed hardware a
 ## Evidence
 
 [Pushing](../research/sequential-pushing/README.md) · [Walking](../research/microduck-sim/README.md) · [Evidence audit](../revision/AUDIT.md)
-
-Original records · [ADR-0002](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0002-use-different-physical-systems-for-distinct-controls.md) · [ADR-0010](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0010-keep-the-physical-pilot-separate-from-simulation.md)

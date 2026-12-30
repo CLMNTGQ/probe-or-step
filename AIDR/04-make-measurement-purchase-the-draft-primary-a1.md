@@ -1,6 +1,6 @@
-# AIDR-0012 · Use fixed-motion measurement purchase as the A1 draft primary
+# AIDR-04 · Use fixed-motion measurement purchase as the A1 draft primary
 
-Selected draft · confirmation open · First recorded 21 December 2026 · Reviewed 30 December 2026
+Selected draft · confirmation open · 21 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ This replaces the earlier movement-first draft. Preserve the original duration a
 ## Evidence
 
 [Draft protocol](../revision/A1.md) · [Original screen](../revision/PHASE2.md) · [Duration controls](../revision/correction_window.md)
-
-Original records · [AIDR-0012](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0012-make-measurement-purchase-the-draft-primary-a1.md) · [AIDR-0022](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0022-keep-measurement-purchase-separate-from-a-longer-turn.md)

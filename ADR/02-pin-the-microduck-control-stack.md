@@ -1,6 +1,6 @@
-# ADR-0003 · Pin the robot and walking controller as a single reference
+# ADR-02 · Pin the robot and walking controller as a single reference
 
-Robot reference · First recorded 21 December 2026 · Reviewed 30 December 2026
+Robot reference · 21 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ A stack change requires matched replay before sharing outcomes. The historical c
 ## Evidence
 
 [Robot setup](../research/microduck-sim/README.md) · [Historical motor audit](../sweep/MOTOR-AUDIT.md) · [Replay](../sweep/README.md)
-
-Original records · [ADR-0003](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0003-pin-the-microduck-control-stack.md)

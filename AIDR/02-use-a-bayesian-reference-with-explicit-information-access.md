@@ -1,6 +1,6 @@
-# AIDR-0002 · Match information access in the Bayesian comparison
+# AIDR-02 · Match information access in the Bayesian comparison
 
-Baseline policy · First recorded 21 December 2026 · Reviewed 30 December 2026
+Baseline policy · 21 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ Keep privileged bounds apart from deployable rankings. A saturated free controll
 ## Evidence
 
 [Walking controls](../research/microduck-sim/README.md) · [Controlled decisions](../fixtures/README.md)
-
-Original records · [AIDR-0002](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0002-use-a-bayesian-reference-with-explicit-information-access.md)

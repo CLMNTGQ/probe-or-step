@@ -1,6 +1,6 @@
 # Does paying for a reading require moving differently?
 
-29 December 2026 · [Design](DESIGN.md) · [Decision record](../AIDR/0030-retain-free-launch-ties.md)
+29 December 2026 · [Design](DESIGN.md) · [Decision record](../AIDR/07-retain-free-launch-ties.md)
 
 **Stop this exploration claim.** In all 30 nominal contexts, waiting and correcting at 100 ms matches the best possible result with perfect knowledge at correction. The hidden variable is the presence of a spring engaging above 10 mm. The observations are noisy bits at 40 and 100 ms. The second costs five percentage points of success probability at the primary setting.
 

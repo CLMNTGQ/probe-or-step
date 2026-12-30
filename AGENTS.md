@@ -8,6 +8,6 @@ Follow the [active next steps](nextstep.md). Démiurge supplies MuJoCo engineeri
 
 Preserve the question of when an exploratory step is worth its cost. Isolate the reading from the movement at identical first choices, charge once and retain the strongest free and uninterrupted controls. Require reproducible net benefit across goals and blocks. Keep the [A1 protocol](revision/A1.md) separate. Never infer decision value from prediction accuracy alone.
 
-## Decision records · 30 December 2026
+## Decision records
 
-Follow the [recording rules](CONTRIBUTING.md). Reserve ADR or AIDR for consequential choices with a durable effect on architecture, evidence or permission to proceed. Update an existing decision when its scope already covers the change. Put experiments and outcomes in [the notes](revision/experiment-notes.md) or the relevant study journal. Keep proposals in [the plan](nextstep.md). A research cycle does not require a new decision record. Preserve earlier evidence and retired numbers.
+Follow the [recording rules](CONTRIBUTING.md). Reserve ADR or AIDR for consequential choices with a durable effect on architecture, evidence or permission to proceed. Update an existing decision when its scope already covers the change. Put experiments and outcomes in [the notes](revision/experiment-notes.md) or the relevant study journal. Keep proposals in [the plan](nextstep.md). A research cycle does not require a new decision record. Keep the evidence. Number each register consecutively from `01` and update filenames, headings, indexes and links together.

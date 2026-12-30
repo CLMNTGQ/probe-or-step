@@ -1,6 +1,6 @@
-# AIDR-0003 · Separate predictive dynamics from the goal reader
+# AIDR-03 · Separate predictive dynamics from the goal reader
 
-Learned-model branch · First recorded 21 December 2026 · Reviewed 30 December 2026
+Learned-model branch · 21 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ Report transition and ranking errors separately. A reader refit alone cannot est
 ## Evidence
 
 [Reader transfer](../research/reader-transfer/README.md) · [Attribution audit](../revision/AUDIT.md)
-
-Original records · [AIDR-0003](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0003-predict-future-embeddings-before-fitting-a-goal-reader.md) · [AIDR-0004](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0004-train-decision-readers-on-the-states-used-at-deployment.md)

@@ -1,6 +1,6 @@
-# ADR-0004 · Branch from complete state and retain uninterrupted controls
+# ADR-03 · Branch from complete state and retain uninterrupted controls
 
-Simulation contract · First recorded 21 December 2026 · Reviewed 30 December 2026
+Simulation contract · 21 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ Treat branches as repeated outcomes and resample whole starts or missions. Reche
 ## Evidence
 
 [Fork controls](../revision/CALIBRATION.md) · [Correction protocol](../revision/correction_design.md) · [Continuous missions](../research/active-route/README.md)
-
-Original records · [ADR-0004](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0004-fork-action-and-continuation-trajectories-from-saved-state.md) · [ADR-0006](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0006-preserve-uninterrupted-missions-alongside-restored-branches.md) · [ADR-0014](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0014-reuse-physical-prefixes-and-archive-correction-outcomes.md)
