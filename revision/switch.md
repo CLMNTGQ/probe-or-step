@@ -1,6 +1,6 @@
 # What does a sensor packet change after the arc?
 
-26 December 2026 · Development replay on the historical two-tile bank · [Design](switch_design.md) · [Decision](../AIDR/0025-separate-correction-from-first-choice.md) · [Reproduce](../sweep/verify_switch.sh)
+26 December 2026 · Development replay on the historical two-tile bank · [Design](switch_design.md) · [Decision](../AIDR/0016-compare-keeping-correcting-and-probing-as-separate-interventions.md) · [Reproduce](../sweep/verify_switch.sh)
 
 **Simulation limitation.** The [motor audit](../sweep/MOTOR-AUDIT.md) found a friction indexing error in the original dynamics. All 16 sampled trajectories changed under the corrected lookup. The scores below describe the historical version only.
 

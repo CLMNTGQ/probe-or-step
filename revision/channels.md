@@ -1,6 +1,6 @@
 # Which uncertainty can a correction packet resolve?
 
-28 December 2026 · [Design before scoring](channels_design.md) · [Evaluator](../sweep/channels.py) · [Decision](../AIDR/0027-separate-launch-floor-and-packet.md)
+28 December 2026 · [Design before scoring](channels_design.md) · [Evaluator](../sweep/channels.py) · [Experiment note](experiment-notes.md#launch-surface-and-packet-identity)
 
 **The original packet rule solves both floors in nine of 88 arc cases that require incompatible corrections.** At five points, the arc beats both free alternatives on 70 of 720 queries in both family blocks. In zero of those queries does withholding or shuffling the packet bring the arc back to a tie or loss under both controls in both blocks. The paid-information claim remains on hold.
 

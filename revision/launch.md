@@ -1,6 +1,6 @@
 # When the same floor requires different corrections
 
-28 December 2026 · [Design and follow-up](launch_design.md) · [Frozen binary rule](channels.md) · [Decision record](../AIDR/0027-separate-launch-floor-and-packet.md)
+28 December 2026 · [Design and follow-up](launch_design.md) · [Frozen binary rule](channels.md) · [Experiment note](experiment-notes.md#launch-surface-and-packet-identity)
 
 **Two different starts required incompatible corrections after the same arc in 203 of 46,080 paired comparisons. The archived rule solved both starts in zero of those pairs.** Even an omniscient binary message could resolve at most 30 of the 203 with the two suffixes already chosen for each query. Improving recognition alone has limited scope under this rule.
 

@@ -1,19 +1,21 @@
-# 31. Bound the value of sensing before changing the first movement
+# AIDR-0031 · Stop exploration studies when sensing cannot change reachable success
 
-30 December 2026 · Accepted for controlled development · [Earlier decision](0030-retain-free-launch-ties.md)
+Controlled guides · movement claim stopped · First recorded 30 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-A high-quality reading can arrive at a launch with no successful correction. Conversely, perfect identity at all launches can mask differences in sensor quality between movements. A launch change requires a separate comparison against every free optimum.
+A perfect reading can be useless when corrections miss the target. Giving perfect information to all launches can also erase a real tradeoff between sensors.
 
 ## Decision
 
-Use the known two-world laws to enumerate successful corrections per launch before observing either bit. Bound purchases by the value of perfect identity revealed only at correction. When both outcomes are reachable with disjoint corrections, compare the free and late channels across those launches. Retain every free tie, charge once and require a strict advantage over optional sensing at those ties and over conditional exchange.
+Before fitting a policy, enumerate the successful corrections at each launch. Bound gross purchase value by optimal success with identity revealed at correction minus optimal free success. Check action coverage separately from sensor quality. Compare the order of the free and paid channels across conflicting launches and retain all free ties.
 
-## Consequences
+## Consequences and review
 
-The [cycle 23 derivation](../headroom23/README.md) rules out a required launch change at every prior and nonnegative common fee in the nominal guide archives. The ten stiffness purchases at equal prior and five points remain valid. No additional policy fit or sensor tuning is warranted on these tables. Reconsider only with an independent movement constraint and a prespecified feasibility check on both goals. Keep A1, robot data, confirmation and prediction transfer separate.
+Stop the movement claim on the current nominal guides. Reopen only for an independently justified movement constraint, attainable outcomes, headroom above the fee on both goals and a prespecified comparison that can distinguish the channels. Keep the existing payment results and A1 separate.
 
-**Evidence and related documents**
+## Evidence
 
-- [Design](../headroom23/DESIGN.md) · [Independent scorer](../headroom23/bounds.py) · [Full and capped menus](../headroom23/results/primary.csv)
+[All-prior argument](../headroom23/README.md) · [Action capacity](../revision/menu-capacity.md) · [Earlier bounds](../revision/WINDOW.md) · [Tie rule](0030-retain-free-launch-ties.md)
+
+Original records · [AIDR-0031](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0031-bound-sensing-before-changing-motion.md) · [AIDR-0019](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0019-bound-the-value-of-the-current-menu-before-further-training.md) · [AIDR-0028](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0028-bound-correction-capacity.md)

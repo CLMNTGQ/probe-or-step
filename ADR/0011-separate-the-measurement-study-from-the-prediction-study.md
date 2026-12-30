@@ -1,26 +1,21 @@
-# 11. Separate the measurement study from the prediction study
+# ADR-0011 · Own sensing costs, permissions and correction decisions
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Study boundary · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-Physical-JEPA withholds the queried pair. Probe-or-Step deliberately asks whether observing a first movement improves the next choice.
+Study 01 must forecast without a target trial. Study 02 must define when a measurement from a chosen action can legally inform the following decision.
 
 ## Decision
 
-Keep this repository responsible for sensor permissions, opportunity cost, continuations and net utility. Link the companion study for prior prediction and the common MicroDuck conventions. Preserve the baseline controllers and the distinct pushing task.
+Keep the public context, prior, observation permissions, prices, feasible continuations and net utility in Probe-or-Step. Keep the companion forecast model independent. Preserve separate exposure ledgers and domain-specific baselines. Use the shared snapshot contract for physical outcomes.
 
-## Consequences
+## Consequences and review
 
-The current controller does not import a Physical-JEPA checkpoint. Performance and seeds remain study-specific. A future interface needs tests before it can support a transfer claim.
+A transfer requires matching action sequences, clocks and a decision that benefits from information. Constant-command endpoints alone cannot authorize it. Reconsider joint execution only after both studies have independent evidence.
 
-**Evidence and related documents**
+## Evidence
 
-- [revision/FORK.md](../revision/FORK.md)
-- [revision/CALIBRATION.md](../revision/CALIBRATION.md)
-- [e4e3565 · 2026-12-13](https://github.com/CLMNTGQ/probe-or-step/commit/e4e3565f5c1bf00171681fa7ab2e402791969276)
-- [4a4796e · 2026-12-16](https://github.com/CLMNTGQ/probe-or-step/commit/4a4796e710e795c8fb3599c0a7a5bb3cfc6e6acb)
+[Companion boundary](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/ADR/0012-keep-prediction-and-paid-measurement-as-separate-studies.md) · [Shared file contract](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/ADR/0016-share-mujoco-outcomes-without-a-runtime-dependency.md) · [Local replay](../sweep/README.md)
+
+Original records · [ADR-0011](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0011-separate-the-measurement-study-from-the-prediction-study.md)

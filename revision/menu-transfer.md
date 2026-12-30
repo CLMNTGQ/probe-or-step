@@ -25,7 +25,7 @@ All fee counts use 720 queries. The mean is over the smaller gain of each tied s
 
 The loss of six queries for three actions has two components. For four of them the result depends on the fitting tie. For two, no maximizer on the fitting families passes. The large number of ties also includes queries where no action succeeds. This result rules out equivalence under the stated selector. It does not establish a minimum number of actions for a realizable policy or an advantage of paying for access.
 
-Keep [the decoder and control sets frozen](../AIDR/0028-bound-correction-capacity.md). The [incremental reading check](increment.md) found no five-point wins against all controls. The 60 + 20 archive uses the old motor mapping and lacks a pre-movement packet. Before considering a different policy, require stable outcomes on the 50 + 70 branches, useful distinctions relative to the settled observation, and reproducible gains across goals at fixed movement. Preserve the separate first-choice comparison.
+Keep [the decoder and control sets frozen](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0028-bound-correction-capacity.md). The [incremental reading check](increment.md) found no five-point wins against all controls. The 60 + 20 archive uses the old motor mapping and lacks a pre-movement packet. Before considering a different policy, require stable outcomes on the 50 + 70 branches, useful distinctions relative to the settled observation, and reproducible gains across goals at fixed movement. Preserve the separate first-choice comparison.
 
 ## Reproduction
 

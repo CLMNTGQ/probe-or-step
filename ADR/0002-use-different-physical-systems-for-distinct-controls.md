@@ -1,27 +1,21 @@
-# 2. Use different physical systems for distinct controls
+# ADR-0002 · Keep evidence from distinct physical domains separate
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Study scope · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-A walking policy can learn from ordinary motion, making a deliberately informative movement difficult to identify. A tractable comparator needs simpler mechanics.
+Locomotion, pushing, delayed-release examples and hardware expose different mechanisms. Simulated state restoration has no exact counterpart in repeated physical trials.
 
 ## Decision
 
-Run MicroDuck in MuJoCo for locomotion. Use a sliding-object simulator for pushing and a delayed-release analytical example as a positive control for information persistence and cost. Preserve separate metrics and domains.
+Use MuJoCo MicroDuck for gait, sliding-object dynamics for pushing and an analytical example for persistence and cost. Report each domain separately. A physical pilot needs its own randomized blocks, independent motion scoring and session-level uncertainty.
 
-## Consequences
+## Consequences and review
 
-The comparison can reveal task-specific failures. Pushing is not a MuJoCo MicroDuck result, and a positive analytical example does not validate the biped controller.
+A successful control cannot validate a different domain. The proposed hardware allocation supplies no measured trials. Review transfer only with a corresponding protocol and evidence from the receiving domain.
 
-**Evidence and related documents**
+## Evidence
 
-- [paper/main.tex](../paper/main.tex)
-- [research/sequential-pushing/README.md](../research/sequential-pushing/README.md)
-- [3132343 · 2026-12-11](https://github.com/CLMNTGQ/probe-or-step/commit/313234340bd9fb1fc5337dcd8e20bce44ec0dc1d)
-- [a5d1709 · 2026-12-11](https://github.com/CLMNTGQ/probe-or-step/commit/a5d17098d4336a967d05c1312012f62a8cafa0b3)
-- [ba8f1d0 · 2026-12-12](https://github.com/CLMNTGQ/probe-or-step/commit/ba8f1d0134bbde6e83dea4c23342d569879581b2)
+[Pushing](../research/sequential-pushing/README.md) · [Walking](../research/microduck-sim/README.md) · [Evidence audit](../revision/AUDIT.md)
+
+Original records · [ADR-0002](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0002-use-different-physical-systems-for-distinct-controls.md) · [ADR-0010](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0010-keep-the-physical-pilot-separate-from-simulation.md)

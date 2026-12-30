@@ -1,25 +1,21 @@
-# 3. Pin the MicroDuck control stack
+# ADR-0003 · Pin the robot and walking controller as a single reference
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Robot reference · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-A change in motor response, walking policy or command delay would change both the information in a gesture and its mechanical cost.
+The gait checkpoint, actuator dynamics and command delay can change both what a movement reveals and what remains correctable.
 
 ## Decision
 
-Use the Pollen ground-contact model, the pinned velstand v10 ONNX checkpoint and BAM M6. Run physics at 200 Hz, control at 50 Hz and seed the 3–6 substep delay. The walking policy drives 14 joints with the mouth held fixed.
+Use the pinned ground-contact MicroDuck, velstand policy and BAM M6 stack for the historical walking comparison. Freeze model assets, mappings, clock rates and delay streams together for each bank. Keep later simulator variants distinguishable from the archived controller.
 
-## Consequences
+## Consequences and review
 
-Pinning makes paired rollouts comparable. Onboard filtering, communications and real hardware latency remain outside the experiment. Other projects may share these pins while defining different tasks.
+A stack change requires matched replay before sharing outcomes. The historical controller cannot establish onboard latency or hardware behavior. Keep the original motor mapping identifiable in all rescoring.
 
-**Evidence and related documents**
+## Evidence
 
-- [research/microduck-sim/README.md](../research/microduck-sim/README.md)
-- [paper/main.tex](../paper/main.tex)
-- [30fc84e · 2026-12-12](https://github.com/CLMNTGQ/probe-or-step/commit/30fc84eca3a39ec48fb4bf0fb73cf411869cd30a)
+[Robot setup](../research/microduck-sim/README.md) · [Historical motor audit](../sweep/MOTOR-AUDIT.md) · [Replay](../sweep/README.md)
+
+Original records · [ADR-0003](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0003-pin-the-microduck-control-stack.md)

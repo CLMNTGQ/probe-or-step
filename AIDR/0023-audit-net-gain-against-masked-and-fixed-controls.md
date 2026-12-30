@@ -1,25 +1,21 @@
-# 23. Audit net gain against masked and fixed controls
+# AIDR-0023 · Require matched controls for net information value
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Evaluation rule · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-A maneuver can gain by changing pose even if the reading has no value. Conversely, ordinary motion may already provide useful evidence. The failed two-task pilot and the earlier continuation-only improvements make a weak reference especially misleading.
+A movement can help because of goal geometry rather than sensing. Discretization of a posterior or an unusually weak free baseline can also change the apparent winner.
 
 ## Decision
 
-Use the exact two-state check and the shared MicroDuck bank to test predicted net gain before choosing a first movement. Keep the probe-only packet contrast and subtract the matching direct contrast for the excess comparison. Report the four prices, signed calibration error, mean absolute error, reliability bins, regret and the strongest fitted uninterrupted command. Keep A1 separate. Archive unrelated studies and earlier proposed hardware experiments.
+Compare net success against the strongest fitted free alternative and an uninterrupted command. Hold movement fixed when masking or conditionally exchanging the packet. Subtract the matching free-branch access gain when estimating excess information value. Keep prior, goal, deadline and price matched. Check planner resolution before interpreting gesture counts.
 
-## Consequences
+## Consequences and review
 
-The arc never beats the fitted fixed command on the goal-averaged grid. The lookup gives zero empirical two-arm regret at five points even after removing regime dependence from the first choice. Document that coarsening as post hoc. Stop before confirmation or hardware efficacy work.
+Report calibration, regret and effects by goal and family block. Distinguish forecast error from feedback failure and charge the fee once even in a masked paid arm. Reassess the controls when the planner, action menu or prior changes. Preserve A1 separately.
 
-**Evidence and related documents**
+## Evidence
 
-- [Design recorded before integration](../sweep/DESIGN.md)
-- [Calibration by price](../sweep/results/summary.csv) and [joint grid](../sweep/results/joint.csv)
-- [Historical studies](../paper/appendix.md) and [journal](../revision/JOURNAL.md)
+[Design](../sweep/DESIGN.md) · [Numerical audit](../revision/AUDIT.md) · [Feedback controls](../revision/FEEDBACK.md) · [Original scores](../sweep/results/summary.csv)
+
+Original records · [AIDR-0023](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0023-audit-net-gain-against-masked-and-fixed-controls.md) · [AIDR-0005](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0005-vary-goal-geometry-and-prior-information-before-attributing-a-probe.md) · [AIDR-0010](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0010-audit-the-numerical-planner-before-interpreting-gesture-counts.md) · [AIDR-0015](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0015-separate-consequence-prediction-from-corrective-feedback.md)

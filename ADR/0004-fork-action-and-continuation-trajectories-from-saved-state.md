@@ -1,26 +1,21 @@
-# 4. Fork action and continuation trajectories from saved state
+# ADR-0004 · Branch from complete state and retain uninterrupted controls
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Simulation contract · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-A pivot and a direct step cannot be compared fairly if reset variation or control memory changes between them.
+Counterfactual actions need a common history. Resetting at every gesture would erase the memory and accumulated errors needed to evaluate a continuous mission.
 
 ## Decision
 
-Settle on the common floor and restore MuJoCo, torque, targets, delay queue, random generator, policy memory, damping and friction before each branch. Restore again before each suffix in the original paired design.
+Restore physical state, mutable terms, torque and target memory, policy state, delays and random streams before each paired branch. Share the complete prefix up to the intervention. Replay the uninterrupted path through each fork and save success and failure masks. Retain continuous missions separately for persistence and adaptation.
 
-## Consequences
+## Consequences and review
 
-Alternative actions share one initial state. They remain correlated outcomes. Resample whole starts and preserve an uninterrupted replay check rather than treating branches as independent trials.
+Treat branches as repeated outcomes and resample whole starts or missions. Recheck uninterrupted equivalence and phase counters when changing the fork, suffix or restoration scheme.
 
-**Evidence and related documents**
+## Evidence
 
-- [research/microduck-sim/README.md](../research/microduck-sim/README.md)
-- [revision/CALIBRATION.md](../revision/CALIBRATION.md)
-- [30fc84e · 2026-12-12](https://github.com/CLMNTGQ/probe-or-step/commit/30fc84eca3a39ec48fb4bf0fb73cf411869cd30a)
-- [3eb4fa5 · 2026-12-16](https://github.com/CLMNTGQ/probe-or-step/commit/3eb4fa587eea4bfc13931a6c76765884f1761a73)
+[Fork controls](../revision/CALIBRATION.md) · [Correction protocol](../revision/correction_design.md) · [Continuous missions](../research/active-route/README.md)
+
+Original records · [ADR-0004](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0004-fork-action-and-continuation-trajectories-from-saved-state.md) · [ADR-0006](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0006-preserve-uninterrupted-missions-alongside-restored-branches.md) · [ADR-0014](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0014-reuse-physical-prefixes-and-archive-correction-outcomes.md)

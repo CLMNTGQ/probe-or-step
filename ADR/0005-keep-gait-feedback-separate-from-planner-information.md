@@ -1,26 +1,21 @@
-# 5. Keep gait feedback separate from planner information
+# ADR-0005 · Keep gait feedback independent of planner access
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Information boundary · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-Masking the low-level stabilizing loop would change both the movement and the available evidence. A reported information effect would then include a controller intervention.
+Disabling low-level feedback changes the movement as well as the evidence available to the decision maker. A comparison under that intervention would confound sensing and control.
 
 ## Decision
 
-Leave the gait controller active. Change only what the high-level planner can see or anticipate. Record before-action information, the first command, the observation and the resulting suffix as separate stages.
+Keep gait feedback active in every arm. Change only what the planner may anticipate or observe. Separate the public initial context, movement, observation and correction in the interface. Preserve the information obtained through ordinary direct movement.
 
-## Consequences
+## Consequences and review
 
-A masked packet can be compared on the same physical movement. Ordinary direct motion may remain informative. A benefit on that branch is a real competing explanation.
+A packet contrast must use identical movement up to the correction. Review the boundary if a new controller has shared memory between the gait loop and planner or if masking changes the trajectory.
 
-**Evidence and related documents**
+## Evidence
 
-- [research/availability-gate/README.md](../research/availability-gate/README.md)
-- [revision/FORK.md](../revision/FORK.md)
-- [8455d82 · 2026-12-13](https://github.com/CLMNTGQ/probe-or-step/commit/8455d82668083c8ea3221dacf3843e054d7fefa9)
-- [e4e3565 · 2026-12-13](https://github.com/CLMNTGQ/probe-or-step/commit/e4e3565f5c1bf00171681fa7ab2e402791969276)
+[Permission test](../revision/FORK.md) · [Availability study](../research/availability-gate/README.md) · [Packet boundary](0016-isolate-the-packet-at-the-correction-boundary.md)
+
+Original records · [ADR-0005](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0005-keep-gait-feedback-separate-from-planner-information.md)

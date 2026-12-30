@@ -1,25 +1,21 @@
-# 2. Use a Bayesian reference with explicit information access
+# AIDR-0002 · Match information access in the Bayesian comparison
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Baseline policy · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-A learned rollout may beat a weak controller simply because it receives more information. A physical reference helps quantify how much room remains.
+An apparent gain can arise from extra observations or from an unusually weak free policy. A model that knows the candidate laws also has a structural advantage.
 
 ## Decision
 
-Compare with a Bayesian planner on the same branch menu. Report whether it sees the same observations, explicit response hypotheses or privileged outcomes. Include a continuation fixed from training and report the two branch forecasts separately.
+Compare on the same action menu with a Bayesian reference. Disclose whether the reference receives the same histories, known response hypotheses or privileged outcomes. Include a continuation selected on fitting data and report separate forecasts for the paid and free branches.
 
-## Consequences
+## Consequences and review
 
-Direct motion already succeeded on all 128 held-out trials in the initial setup. The Bayesian reference matched or exceeded the latent planner on both reported goals. A ceiling limits conclusions about selective tests.
+Keep privileged bounds apart from deployable rankings. A saturated free controller limits what the study can demonstrate. Recheck access and reachable success whenever a new baseline or sensor is added.
 
-**Evidence and related documents**
+## Evidence
 
-- [research/microduck-sim/README.md](../research/microduck-sim/README.md)
-- [paper/main.tex](../paper/main.tex)
-- [30fc84e · 2026-12-12](https://github.com/CLMNTGQ/probe-or-step/commit/30fc84eca3a39ec48fb4bf0fb73cf411869cd30a)
+[Walking controls](../research/microduck-sim/README.md) · [Controlled decisions](../fixtures/README.md)
+
+Original records · [AIDR-0002](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0002-use-a-bayesian-reference-with-explicit-information-access.md)

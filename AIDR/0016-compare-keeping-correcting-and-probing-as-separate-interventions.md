@@ -1,26 +1,21 @@
-# 16. Compare keeping, correcting and probing as separate interventions
+# AIDR-0016 · Separate keeping, correcting and probing as interventions
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Attribution rule · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-A corrective pulse can improve position even if the packet is hidden. A controller may also benefit from a better suffix library.
+A corrective pulse can improve position even when its reading is hidden. Information that helps a later correction may never justify selecting the movement.
 
 ## Decision
 
-Score keep, correct and probe branches from common histories. Mask the added pulse reading at fixed motion. Cross purchase and continuation policies and compare a hybrid physical predictor with and without the embedding term.
+Compare keep, correct and probe branches from matched histories. Vary anticipated permission before the initial choice, then separately vary actual packet access at fixed motion. Cross first-choice and continuation policies and report both fixed and reselected first choices. Keep gait feedback intact.
 
-## Consequences
+## Consequences and review
 
-The selector fell behind the training-best constant under shift. A useful fixed pulse under known physics is compatible with a failed selector. A wider control grid changes the available suffixes too.
+Separate mechanical gain, correction value and initial selection. Any new deadline, information channel or action that alters more than one component requires a matched control before attribution.
 
-**Evidence and related documents**
+## Evidence
 
-- [revision/BRANCHES.md](../revision/BRANCHES.md)
-- [revision/HYBRID.md](../revision/HYBRID.md)
-- [c602530 · 2026-12-12](https://github.com/CLMNTGQ/probe-or-step/commit/c602530c1d2e2b9fdcc7c955d75f17fcafadec2d)
-- [6c836a2 · 2026-12-12](https://github.com/CLMNTGQ/probe-or-step/commit/6c836a29e2517b8b043303e018dfad2b664ce553)
+[Branches](../revision/BRANCHES.md) · [Permission study](../revision/FORK.md) · [Historical policy](../revision/switch.md) · [Planner boundary](../ADR/0005-keep-gait-feedback-separate-from-planner-information.md)
+
+Original records · [AIDR-0016](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0016-compare-keeping-correcting-and-probing-as-separate-interventions.md) · [AIDR-0018](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0018-intervene-on-permission-to-use-a-future-packet.md) · [AIDR-0025](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0025-separate-correction-from-first-choice.md)

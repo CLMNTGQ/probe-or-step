@@ -1,15 +1,21 @@
-# 30. Compare against every free optimum
+# AIDR-0030 · Test every tied free optimum before claiming exploration
 
-29 December 2026 · Accepted for decision diagnostics · [Evidence](../active_test/README.md)
+Decision criterion · First recorded 29 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-A reading can improve the correction at a chosen launch even when an equally good free movement exists. Breaking a free tie by index can manufacture a need to explore.
+An arbitrary tie-break among free launches can make a change of movement appear necessary even when another equally good launch supports the paid reading.
 
 ## Decision
 
-Enumerate the complete set of optimal free launches. Allow a purchase at each of them. Require extra value beyond this enlarged alternative and beyond conditional exchange before claiming that changing motion is necessary. Test feasibility with perfect information at correction before training any policy.
+Enumerate every optimal free launch. Allow the same optional purchase at each. Require a strict improvement over the best of these alternatives, the free optimum and conditional exchange before claiming that sensing requires a different first move.
 
-## Consequences
+## Consequences and review
 
-The earlier stiffness purchases still have value within their finite model. All can retain a free optimum. The new spring panel fails the exploration criterion. Keep the existing action menu, timings and costs in the record. No learned selector, transfer or robot trial follows.
+Payment can help without a movement change. Keep the tie tolerance and the fee identical across arms. Revisit the criterion if sensing changes the feasible corrections, timing or price of a launch.
+
+## Evidence
+
+[Matched launches](../active_test/README.md) · [Feasibility rule](0031-bound-sensing-before-changing-motion.md)
+
+Original records · [AIDR-0030](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0030-retain-free-launch-ties.md)

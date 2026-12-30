@@ -1,6 +1,6 @@
 # Can any price in the original range make the reading decisive?
 
-27 December 2026 · [Development design and reporting note](price_intervals_design.md) · [Decision](../AIDR/0026-test-intervals-at-fixed-motion.md) · [Reproduction](../sweep/verify_switch.sh)
+27 December 2026 · [Development design and reporting note](price_intervals_design.md) · [Experiment note](experiment-notes.md#price-intervals) · [Reproduction](../sweep/verify_switch.sh)
 
 **No query out of 720 has a common price between 0 and 10 points at which reading the packet makes the arc profitable in both blocks.** The fitted selector would also decline every such pooled opportunity in range. This result is specific to the archived motion, decoder, success rule and exposed families. The [friction indexing error](../sweep/MOTOR-AUDIT.md) limits physical interpretation.
 

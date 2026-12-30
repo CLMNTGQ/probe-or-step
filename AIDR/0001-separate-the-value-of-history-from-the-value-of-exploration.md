@@ -1,25 +1,21 @@
-# 1. Separate the value of history from the value of exploration
+# AIDR-0001 · Distinguish useful feedback from deliberate exploration
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Research question · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-A controller may exploit a past contact even when a dedicated test step wastes the available time.
+A robot can benefit from its previous contact even when a dedicated test step wastes time. Better continuation accuracy alone cannot justify the initial motion.
 
 ## Decision
 
-Measure pre-action forecasts for direct and exploratory branches, then score each against restored outcomes. Allow direct control to use its ordinary feedback. Evaluate the signed gain for the same goal and deadline.
+Estimate direct and exploratory values before motion. Score both against matched outcomes at the same goal and deadline. Allow ordinary feedback on the free branch. Require benefit after cost, and evaluate separately whether acquiring information required a different first move.
 
-## Consequences
+## Consequences and review
 
-A higher continuation success rate supports use of feedback. Evidence for exploration additionally requires a justified first movement and a gain after costs.
+A useful reading supports a sensing claim. A movement claim additionally needs a gain over the best free first choices with sensing available. Revisit this distinction when new actions alter the timing or cost of access.
 
-**Evidence and related documents**
+## Evidence
 
-- [paper/main.tex](../paper/main.tex)
-- [research/microduck-sim/README.md](../research/microduck-sim/README.md)
-- [30fc84e · 2026-12-12](https://github.com/CLMNTGQ/probe-or-step/commit/30fc84eca3a39ec48fb4bf0fb73cf411869cd30a)
+[Initial experiment](../research/microduck-sim/README.md) · [Interventions](0016-compare-keeping-correcting-and-probing-as-separate-interventions.md) · [Free ties](0030-retain-free-launch-ties.md)
+
+Original records · [AIDR-0001](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0001-separate-the-value-of-history-from-the-value-of-exploration.md)

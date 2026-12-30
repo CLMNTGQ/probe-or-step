@@ -1,29 +1,21 @@
-# 12. Make measurement purchase the draft primary A1
+# AIDR-0012 · Use fixed-motion measurement purchase as the A1 draft primary
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
-
-Supersedes [AIDR-0011](0011-screen-a-movement-first-primary-with-a-secondary-model-comparison.md)
+Selected draft · confirmation open · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-Changing the first motion entangles mechanics with information. A price-sensitive control can already decline an expensive reading without reasoning about the prior.
+A different first movement changes both mechanics and information. A price-only policy can also decline expensive access without using the context.
 
 ## Decision
 
-At a fixed physical fork compare a prior-dependent Bayesian purchase threshold with a price-only threshold calibrated on separate data. Hold trajectory and reader fixed. Charge access once. Integrate price over the stated range and score success minus price. Keep B secondary.
+For A1, compare a prior-dependent Bayesian purchase threshold with a price-only rule calibrated on separate data at the same physical fork. Hold movement, reader and deadline fixed. Charge access once and integrate success minus cost over the declared price range. Keep model comparison secondary.
 
-## Consequences
+## Consequences and review
 
-The observed development gain is close to an ideal binary example. This narrows the claim. A1 is the selected draft question, with confirmation and any replacement still open for review.
+This replaces the earlier movement-first draft. Preserve the original duration and free waiting alternative in movement diagnostics. A longer turn cannot silently replace A1. Reopen the primary only through a separate protocol review. Confirmation remains unapproved.
 
-**Evidence and related documents**
+## Evidence
 
-- [revision/A1.md](../revision/A1.md)
-- [revision/PLAN_4.md](../revision/PLAN_4.md)
-- [revision/CALIBRATION.md](../revision/CALIBRATION.md)
-- [785f862 · 2026-12-12](https://github.com/CLMNTGQ/probe-or-step/commit/785f862ca57a75085becbded735274c54e0055b2)
-- [4a4796e · 2026-12-16](https://github.com/CLMNTGQ/probe-or-step/commit/4a4796e710e795c8fb3599c0a7a5bb3cfc6e6acb)
+[Draft protocol](../revision/A1.md) · [Original screen](../revision/PHASE2.md) · [Duration controls](../revision/correction_window.md)
+
+Original records · [AIDR-0012](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0012-make-measurement-purchase-the-draft-primary-a1.md) · [AIDR-0022](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/AIDR/0022-keep-measurement-purchase-separate-from-a-longer-turn.md)
